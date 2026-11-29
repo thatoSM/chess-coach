@@ -1,0 +1,23 @@
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/jRKKSDdI"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "TZUNAMl"]
+[Result "1-0"]
+[GameId "jRKKSDdI"]
+[UTCDate "2026.11.28"]
+[UTCTime "11:54:56"]
+[WhiteElo "1105"]
+[BlackElo "983"]
+[WhiteRatingDiff "+22"]
+[BlackRatingDiff "-4"]
+[Variant "Standard"]
+[TimeControl "180+0"]
+[ECO "C42"]
+[Opening "Petrov's Defense"]
+[Termination "Time forfeit"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nf6 { [%eval 0.34] } 3. Nxe5 { [%eval 0.29] } 3... Qe7 { [%eval 0.69] } 4. d4 { [%eval 0.67] } 4... Nxe4 { [%eval 1.1] } 5. Qg4 { [%eval -0.04] } 5... Nf6 { [%eval -0.06] } 6. Qg3 { [%eval -3.74] } 6... d6 { [%eval -2.29] } 7. Bg5 { [%eval -5.86] } 7... dxe5 { [%eval -5.93] } 8. dxe5 { [%eval -5.73] } 8... Qb4+ { [%eval -2.54] } 9. Qc3 { [%eval -6.35] } 9... Qxc3+ { [%eval -2.72] } 10. Nxc3 { [%eval -2.75] } 10... Ng4 { [%eval -0.11] } 11. f3 { [%eval -5.1] } 11... Nxe5 { [%eval -5.08] } 12. Bf4 { [%eval -5.91] } 12... Bb4 { [%eval 0.72] } 13. Bxe5 { [%eval 0.51] } 13... f6 { [%eval 0.87] } 14. Bxc7 { [%eval 0.86] } 14... Na6 { [%eval 1.48] } 15. Bg3 { [%eval 1.09] } 15... Bxc3+ { [%eval 1.47] } 16. bxc3 { [%eval 1.45] } 16... Bf5 { [%eval 1.75] } 17. Bxa6 { [%eval 0.29] } 17... bxa6 { [%eval 0.44] } 18. Rc1 { [%eval -0.03] } 18... O-O { [%eval 0.21] } 19. O-O { [%eval 0.0] } 19... Rfc8 { [%eval 0.0] } 20. Be1 { [%eval 0.02] } 20... a5 { [%eval 0.07] } 21. g4 { [%eval 0.04] } 21... Bg6 { [%eval 0.04] } 22. h4 { [%eval 0.01] } 22... a4 { [%eval 0.1] } 23. a3 { [%eval 0.04] } 1-0
+
+

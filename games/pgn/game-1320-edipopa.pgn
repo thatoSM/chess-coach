@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/pG5rn4yM"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "EdiPopa"]
+[Result "0-1"]
+[GameId "pG5rn4yM"]
+[UTCDate "2026.11.28"]
+[UTCTime "06:02:40"]
+[WhiteElo "1548"]
+[BlackElo "1477"]
+[WhiteRatingDiff "-7"]
+[BlackRatingDiff "+7"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "C02"]
+[Opening "French Defense: Advance Variation"]
+[Termination "Normal"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 cxd4 5. cxd4 Nc6 6. Bb5 Qa5+ 7. Nc3 Bb4 8. Bd2 Bxc3 9. Bxc6+ bxc6 10. Bxc3 Qb6 11. Nf3 Ba6 12. Qd2 f6 13. b3 Qb5 14. Rb1 Nh6 15. h3 g6 16. g4 O-O-O 17. Qxh6 Qe2# 0-1
+
+

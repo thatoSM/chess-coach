@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/COZqHnsi"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "juriy25"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "COZqHnsi"]
+[UTCDate "2026.11.28"]
+[UTCTime "06:48:38"]
+[WhiteElo "1603"]
+[BlackElo "1541"]
+[WhiteRatingDiff "+9"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense: Hillbilly Attack"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c6 { [%eval 0.31] } 2. Bc4 { [%eval -0.28] } 2... d5 { [%eval -0.2] } 3. exd5 { [%eval -0.29] } 3... cxd5 { [%eval -0.27] } 4. Bb5+ { [%eval -0.34] } 4... Bd7 { [%eval -0.34] } 5. Bxd7+ { [%eval -0.24] } 5... Qxd7 { [%eval -0.28] } 6. d4 { [%eval -0.31] } 6... e6 { [%eval -0.32] } 7. Nf3 { [%eval -0.35] } 7... Ne7 { [%eval -0.16] } 8. O-O { [%eval -0.42] } 8... Nf5 { [%eval -0.23] } 9. c3 { [%eval -0.39] } 9... Be7 { [%eval -0.02] } 10. b3 { [%eval -0.52] } 10... b5 { [%eval -0.21] } 11. b4 { [%eval -1.18] } 11... a5 { [%eval -1.21] } 12. Bf4 { [%eval -1.79] } 12... axb4 { [%eval -1.85] } 13. Bxb8 { [%eval -2.19] } 13... Rxb8 { [%eval -2.16] } 14. Ne5 { [%eval -2.5] } 14... Qc7 { [%eval -2.68] } 15. cxb4 { [%eval -2.49] } 15... Bxb4 { [%eval -2.62] } 16. Qb3 { [%eval -3.27] } 16... Be7 { [%eval -2.81] } 17. Qd3 { [%eval -2.92] } 17... O-O { [%eval -2.69] } 18. a3 { [%eval -3.3] } 18... Bf6 { [%eval -3.23] } 19. f4 { [%eval -3.93] } 19... Bxe5 { [%eval -4.05] } 20. fxe5 { [%eval -3.93] } 20... f6 { [%eval -2.41] } 21. exf6 { [%eval -2.55] } 21... Rxf6 { [%eval -1.43] } 22. Nd2 { [%eval -1.53] } 22... b4 { [%eval -0.66] } 23. axb4 { [%eval -0.77] } 23... Rxb4 { [%eval -0.67] } 24. Nf3 { [%eval -0.64] } 24... Rf8 { [%eval 0.0] } 25. Rfe1 { [%eval -0.88] } 25... Re8 { [%eval -0.19] } 26. Ng5 { [%eval -0.2] } 26... Rxd4 { [%eval 6.6] } 27. Qb1 { [%eval -2.49] } 27... Rd2 { [%eval 4.04] } 28. Rxe6 { [%eval 0.08] } 28... Qc5+ { [%eval 3.56] } 29. Kh1 { [%eval 3.47] } 29... Rxe6 { [%eval #12] } 30. Ra8+ { [%eval 5.89] } 30... Qf8 { [%eval 5.98] } 31. Rxf8+ { [%eval 5.9] } 31... Kxf8 { [%eval 5.68] } 32. Nxe6+ { [%eval 5.58] } 1-0
+
+

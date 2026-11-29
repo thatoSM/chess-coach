@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/3YKjx8nQ"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Atlassubluxation"]
+[Result "0-1"]
+[GameId "3YKjx8nQ"]
+[UTCDate "2026.11.28"]
+[UTCTime "11:04:35"]
+[WhiteElo "1185"]
+[BlackElo "1047"]
+[WhiteRatingDiff "-244"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C42"]
+[Opening "Petrov's Defense"]
+[Termination "Time forfeit"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nf6 { [%eval 0.34] } 3. Nxe5 { [%eval 0.29] } 3... d6 { [%eval 0.3] } 4. Nf3 { [%eval 0.31] } 4... Nxe4 { [%eval 0.27] } 5. d3 { [%eval 0.17] } 5... Qe7 { [%eval 4.34] } 6. dxe4 { [%eval 4.35] } 6... Qxe4+ { [%eval 4.32] } 7. Be2 { [%eval 4.46] } 7... d5 { [%eval 7.34] } 8. O-O { [%eval 7.46] } 8... Bd6 { [%eval 7.3] } 9. h3 { [%eval 7.05] } 9... Bxh3 { [%eval 8.2] } 10. gxh3 { [%eval 8.15] } 10... Nd7 { [%eval 8.44] } 11. Kh1 { [%eval 7.86] } 11... Nf6 { [%eval 7.79] } 12. Rg1 { [%eval 7.75] } 12... Nh5 { [%eval 8.86] } 13. Bg5 { [%eval 8.01] } 13... d4 { [%eval 8.28] } 14. Bh4 { [%eval 8.3] } 14... Nf4 { [%eval 8.14] } 15. Bd3 { [%eval 8.08] } 15... Qe6 { [%eval 9.15] } 16. Bg3 { [%eval 7.46] } 16... Qxh3+ { [%eval 7.36] } 17. Nh2 { [%eval 7.5] } 17... Nh5 { [%eval 9.16] } 18. Qe2+ { [%eval 8.71] } 18... Kd7 { [%eval 8.55] } 19. Bxd6 { [%eval 8.34] } 19... Rae8 { [%eval 8.41] } 20. Rg3 { [%eval -2.02] } 20... Nxg3+ { [%eval -1.56] } 21. fxg3 { [%eval -5.43] } 21... Rxe2 { [%eval -6.04] } 22. Bxe2 { [%eval -4.97] } 22... Re8 { [%eval 4.77] } 23. Nd2 { [%eval #-2] } 23... Rxe2 { [%eval #-1] } 24. Nf3 { [%eval #-1] } 24... Kxd6 { [%eval #-7] } 25. a3 { [%eval #-1] } 25... Rf2 { [%eval #-5] } 26. b4 { [%eval #-1] } 26... Rxc2 { [%eval #-6] } 27. b5 { [%eval #-1] } 27... c6 { [%eval #-6] } 28. bxc6 { [%eval #-1] } 28... bxc6 { [%eval #-5] } 0-1
+
+

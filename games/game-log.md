@@ -25,6 +25,26 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1339 | LOSS | White | Alihuen_11 (1344) | *pending* |
+| 1338 | LOSS | Black | t_simas (1632) | *pending* |
+| 1337 | WIN | Black | Denkovich (1143) | *pending* |
+| 1336 | LOSS | White | DJ_Bustanut (1040) | *pending* |
+| 1335 | LOSS | White | Kennet_denmark (1209) | *pending* |
+| 1334 | WIN | Black | pbar (1037) | *pending* |
+| 1333 | LOSS | White | thienhoan (1170) | *pending* |
+| 1332 | WIN | Black | AnuelRojas (1092) | *pending* |
+| 1331 | WIN | White | TZUNAMl (983) | *pending* |
+| 1330 | WIN | Black | itvyzz (1087) | *pending* |
+| 1329 | WIN | Black | Sergeys_Teams (984) | *pending* |
+| 1328 | LOSS | White | nungrata15 (848) | *pending* |
+| 1327 | LOSS | White | behzadb2025 (1084) | *pending* |
+| 1326 | WIN | Black | paruschess (1053) | *pending* |
+| 1325 | LOSS | White | Atlassubluxation (1047) | *pending* |
+| 1324 | LOSS | Black | Neilmp (1616) | *pending* |
+| 1323 | WIN | White | Makson2018 (1316) | *pending* |
+| 1322 | WIN | Black | Ilya_Karasev (1434) | *pending* |
+| 1321 | LOSS | Black | juriy25 (1603) | *pending* |
+| 1320 | LOSS | White | EdiPopa (1477) | *pending* |
 | 1319 | WIN | Black | staff2018 (1437) | *pending* |
 | 1318 | LOSS | Black | Alimjan1962 (1545) | *pending* |
 | 1317 | WIN | White | wed29 (1550) | *pending* |
@@ -205,26 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1142 | LOSS | Black | Bela_Fera (1399) | *pending* |
 | 1141 | LOSS | White | Charles-gong (1313) | *pending* |
 | 1140 | WIN | White | Dmitry_Kovalev (1332) | *pending* |
-| 1139 | DRAW | Black | ED_Salk (1338) | *pending* |
-| 1138 | WIN | Black | Aslan_Pro_07 (1356) | *pending* |
-| 1137 | WIN | White | a6a7 (1248) | *pending* |
-| 1136 | LOSS | White | ThrimurthiGamya (1257) | *pending* |
-| 1135 | LOSS | White | Fedor_Pak17 (1261) | *pending* |
-| 1134 | WIN | White | Selda12 (1301) | *pending* |
-| 1133 | WIN | Black | Fernando_Bravoc (1411) | *pending* |
-| 1132 | WIN | White | RomanMihan (1257) | *pending* |
-| 1131 | WIN | Black | Herzlos (1291) | *pending* |
-| 1130 | LOSS | White | aysanheidari1403 (1341) | *pending* |
-| 1129 | LOSS | Black | venkateshsriram1947 (1261) | *pending* |
-| 1128 | LOSS | White | abdalsalam84 (1228) | *pending* |
-| 1127 | LOSS | White | Quocccc (1329) | *pending* |
-| 1126 | LOSS | White | Sarastrino (1339) | *pending* |
-| 1125 | WIN | Black | Flaeppi (1230) | *pending* |
-| 1124 | LOSS | Black | Almaz1503 (1298) | *pending* |
-| 1123 | WIN | White | laurentboye (1290) | *pending* |
-| 1122 | WIN | Black | Njandini (1309) | *pending* |
-| 1121 | LOSS | White | NotTooSerious (1282) | *pending* |
-| 1120 | WIN | White | Josag_chess (1325) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
