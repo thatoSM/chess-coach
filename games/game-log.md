@@ -25,6 +25,10 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1343 | LOSS | White | hardik262 (1576) | *pending* |
+| 1342 | WIN | White | Leo716916 (1307) | *pending* |
+| 1341 | WIN | Black | guitarman44 (1345) | *pending* |
+| 1340 | LOSS | White | ayanshjaiswal2016 (1640) | *pending* |
 | 1339 | LOSS | White | Alihuen_11 (1344) | *pending* |
 | 1338 | LOSS | Black | t_simas (1632) | *pending* |
 | 1337 | WIN | Black | Denkovich (1143) | *pending* |
@@ -221,10 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1146 | LOSS | White | gao_tulinh (1373) | *pending* |
 | 1145 | LOSS | Black | Yanuchkrut (1302) | *pending* |
 | 1144 | WIN | Black | hed32 (1188) | *pending* |
-| 1143 | LOSS | White | Divyamsingh020317 (1190) | *pending* |
-| 1142 | LOSS | Black | Bela_Fera (1399) | *pending* |
-| 1141 | LOSS | White | Charles-gong (1313) | *pending* |
-| 1140 | WIN | White | Dmitry_Kovalev (1332) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
