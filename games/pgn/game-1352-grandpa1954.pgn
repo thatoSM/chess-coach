@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/FHbU9Ivx"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "Grandpa1954"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "FHbU9Ivx"]
+[UTCDate "2026.12.01"]
+[UTCTime "08:15:47"]
+[WhiteElo "1540"]
+[BlackElo "1504"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+7"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "B13"]
+[Opening "Caro-Kann Defense: Exchange Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c6 { [%eval 0.31] } 2. d4 { [%eval 0.24] } 2... d5 { [%eval 0.24] } 3. exd5 { [%eval 0.08] } 3... cxd5 { [%eval 0.18] } 4. Nf3 { [%eval 0.0] } 4... Nc6 { [%eval 0.13] } 5. c3 { [%eval 0.08] } 5... Nf6 { [%eval 0.18] } 6. Nbd2 { [%eval 0.0] } 6... Bg4 { [%eval 0.12] } 7. Be2 { [%eval -0.08] } 7... e6 { [%eval -0.11] } 8. a4 { [%eval -0.3] } 8... a5 { [%eval 0.15] } 9. Ne5 { [%eval 0.01] } 9... Bxe2 { [%eval 0.0] } 10. Qxe2 { [%eval 0.05] } 10... Bd6 { [%eval 0.04] } 11. Ndf3 { [%eval -0.02] } 11... Bxe5 { [%eval 0.03] } 12. Nxe5 { [%eval 0.0] } 12... Nd7 { [%eval 0.26] } 13. Nxd7 { [%eval 0.04] } 13... Qxd7 { [%eval 0.0] } 14. Bf4 { [%eval 0.0] } 14... O-O { [%eval 0.04] } 15. O-O { [%eval -0.03] } 15... Rfe8 { [%eval 0.12] } 16. Rfe1 { [%eval 0.02] } 16... h6 { [%eval 0.18] } 17. Qg4 { [%eval 0.25] } 17... Re7 { [%eval 2.31] } 18. Bxh6 { [%eval 2.37] } 18... g6 { [%eval 7.33] } 19. Qg5 { [%eval 7.21] } 19... Kh7 { [%eval 7.01] } 20. Qe3 { [%eval 1.65] } 20... e5 { [%eval 1.41] } 21. dxe5 { [%eval 1.37] } 21... Rxe5 { [%eval 1.26] } 22. Qd2 { [%eval 1.4] } 22... Rae8 { [%eval 1.31] } 23. Rxe5 { [%eval 1.32] } 23... Rxe5 { [%eval 1.91] } 24. Bf4 { [%eval 1.96] } 24... Re4 { [%eval 2.14] } 25. f3 { [%eval 2.28] } 25... Re6 { [%eval 2.1] } 26. Rd1 { [%eval 1.05] } 26... Kg8 { [%eval 2.04] } 27. Qxd5 { [%eval -6.93] } 27... Re1+ { [%eval -6.86] } 0-1
+
+

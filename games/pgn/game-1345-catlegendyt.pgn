@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/sJAcXdFp"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "CATLegendYT"]
+[Result "0-1"]
+[GameId "sJAcXdFp"]
+[UTCDate "2026.11.30"]
+[UTCTime "09:32:15"]
+[WhiteElo "1525"]
+[BlackElo "1500"]
+[WhiteRatingDiff "-3"]
+[BlackRatingDiff "+267"]
+[Variant "Standard"]
+[TimeControl "900+20"]
+[ECO "C45"]
+[Opening "Scotch Game: Schmidt Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Nf6 { [%eval 0.1] } 5. Nxc6 { [%eval 0.05] } 5... bxc6 { [%eval 0.15] } 6. Nc3 { [%eval 0.13] } 6... Bb4 { [%eval 0.08] } 7. Bd2 { [%eval -0.12] } 7... Qe7 { [%eval -0.12] } 8. f3 { [%eval -0.32] } 8... d5 { [%eval -0.24] } 9. a3 { [%eval -0.64] } 9... Bd6 { [%eval -0.69] } 10. Bd3 { [%eval -2.1] } 10... dxe4 { [%eval -1.96] } 11. Nxe4 { [%eval -2.07] } 11... Nxe4 { [%eval -1.98] } 12. Bxe4 { [%eval -5.49] } 12... f5 { [%eval -4.68] } 13. O-O { [%eval -6.14] } 13... fxe4 { [%eval -6.05] } 14. Re1 { [%eval -6.32] } 14... O-O { [%eval -6.35] } 15. Rxe4 { [%eval -6.21] } 15... Qf6 { [%eval -6.05] } 16. Bc3 { [%eval -6.12] } 16... Qg6 { [%eval -5.87] } 17. Qe2 { [%eval -6.08] } 17... Bf5 { [%eval -6.17] } 18. Rc4 { [%eval -6.48] } 18... Rae8 { [%eval -6.53] } 19. Qf2 { [%eval -6.75] } 19... c5 { [%eval -6.66] } 20. Ba5 { [%eval -6.82] } 20... Re6 { [%eval -6.76] } 21. b4 { [%eval -7.54] } 21... cxb4 { [%eval -6.84] } 22. axb4 { [%eval -7.68] } 22... Rfe8 { [%eval -7.91] } 23. Bxc7 { [%eval -8.45] } 23... Re2 { [%eval -9.54] } 24. Qxa7 { [%eval #-1] } 24... Qxg2# { [%eval #0] } 0-1
+
+

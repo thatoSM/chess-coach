@@ -1,0 +1,23 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/CC1YUbrC"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "ampelofilosofos"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "CC1YUbrC"]
+[UTCDate "2026.11.30"]
+[UTCTime "10:42:15"]
+[WhiteElo "1277"]
+[BlackElo "1376"]
+[WhiteRatingDiff "+16"]
+[BlackRatingDiff "-8"]
+[Variant "Standard"]
+[TimeControl "720+10"]
+[ECO "B11"]
+[Opening "Caro-Kann Defense: Two Knights Attack, Mindeno Variation"]
+[Termination "Normal"]
+
+1. e4 c6 2. Nf3 d5 3. Nc3 Bg4 4. d4 e6 5. h3 dxe4 6. hxg4 exf3 7. gxf3 Bb4 8. Qd3 Nd7 9. Bf4 Nb6 10. O-O-O Nd5 11. Nxd5 exd5 12. c3 Bd6 13. Re1+ Ne7 14. Be5 h6 15. Bxg7 Rg8 16. Qh7 Kd7 17. Bxh6 Kc7 18. Qxf7 Rh8 19. g5 Qf8 20. Bxf8 Raxf8 21. Rxe7+ Bxe7 22. Qxe7+ Kb8 23. Rxh8 Rxh8 24. Qe5+ Kc8 25. Qxh8+ 1-0
+
+

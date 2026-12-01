@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/LrzZMea2"]
+[Date "2026.11.30"]
+[Round "-"]
+[White "lur3"]
+[Black "ThatoSM"]
+[Result "1/2-1/2"]
+[GameId "LrzZMea2"]
+[UTCDate "2026.11.30"]
+[UTCTime "09:58:14"]
+[WhiteElo "1322"]
+[BlackElo "1523"]
+[WhiteRatingDiff "+26"]
+[BlackRatingDiff "-2"]
+[Variant "Standard"]
+[TimeControl "900+20"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[Termination "Normal"]
+
+1. d4 Nf6 2. Bf4 d5 3. e3 e6 4. Bd3 b6 5. c3 Bb7 6. Nf3 Nbd7 7. Ne5 c5 8. Nd2 c4 9. Bc2 Bd6 10. Bg3 Qc7 11. Qf3 Nxe5 12. dxe5 Bxe5 13. O-O-O Bxg3 14. hxg3 O-O-O 15. g4 h6 16. Qe2 Kb8 17. f4 Rh7 18. g5 hxg5 19. fxg5 Rdh8 20. Bxh7 Rxh7 21. gxf6 Rxh1 22. Rxh1 gxf6 23. Nf3 Qg3 24. Rh8+ Kc7 25. Rf8 Qg7 26. Re8 Kd7 27. Rb8 Kc7 28. Rxb7+ Kxb7 29. Nd2 b5 30. b3 f5 31. bxc4 Qxc3+ 32. Kd1 bxc4 33. Nf3 Kb6 34. Qd2 Qa1+ 35. Ke2 Kb5 36. Nd4+ Ka4 37. Qc2+ Ka3 38. Nb5+ Kb4 39. Nxa7 Qc3 40. Qxc3+ Kxc3 41. Nb5+ Kb4 42. Nd6 f6 43. Kf3 c3 44. Ke2 c2 45. Kd2 Ka3 46. Nb5+ Kxa2 47. Kxc2 e5 48. g3 f4 49. gxf4 exf4 50. exf4 f5 51. Nc3+ Ka3 52. Nxd5 Ka4 53. Kc3 Kb5 54. Ne7 Kc5 55. Nxf5 Kd5 56. Nh4 Ke4 57. Ng6 Kf5 58. Kd4 Kxg6 59. Ke5 Kf7 60. f5 Ke7 61. f6+ Kf7 62. Kf5 Kf8 63. Kg6 Kg8 64. f7+ Kf8 65. Kf6 1/2-1/2
+
+
