@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/YsnS9V8P"]
+[Date "2026.12.02"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Scotty228"]
+[Result "1/2-1/2"]
+[GameId "YsnS9V8P"]
+[UTCDate "2026.12.02"]
+[UTCTime "08:20:50"]
+[WhiteElo "1505"]
+[BlackElo "1516"]
+[WhiteRatingDiff "+0"]
+[BlackRatingDiff "+0"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "C41"]
+[Opening "Philidor Defense: Exchange Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... d6 { [%eval 0.55] } 3. d4 { [%eval 0.58] } 3... exd4 { [%eval 0.45] } 4. Nxd4 { [%eval 0.5] } 4... Be7 { [%eval 0.5] } 5. Nc3 { [%eval 0.47] } 5... Bf6 { [%eval 0.87] } 6. Bb5+ { [%eval 0.56] } 6... Bd7 { [%eval 0.59] } 7. Bxd7+ { [%eval 0.61] } 7... Nxd7 { [%eval 0.67] } 8. Be3 { [%eval 0.76] } 8... Bxd4 { [%eval 1.64] } 9. Bxd4 { [%eval 1.53] } 9... Ngf6 { [%eval 1.51] } 10. Qf3 { [%eval 1.46] } 10... O-O { [%eval 1.89] } 11. Bxf6 { [%eval 0.23] } 11... Nxf6 { [%eval 0.44] } 12. O-O { [%eval -0.1] } 12... Re8 { [%eval -0.1] } 13. Rfe1 { [%eval -0.23] } 13... a6 { [%eval 0.03] } 14. Nd5 { [%eval -0.07] } 14... Nxd5 { [%eval 0.0] } 15. exd5 { [%eval 0.0] } 15... Qd7 { [%eval 0.0] } 16. c4 { [%eval -0.13] } 16... c6 { [%eval 0.0] } 17. dxc6 { [%eval 0.02] } 17... bxc6 { [%eval 0.07] } 18. b3 { [%eval -0.01] } 18... a5 { [%eval 0.05] } 19. a4 { [%eval -0.17] } 19... c5 { [%eval 0.02] } 20. g3 { [%eval 0.0] } 20... Re7 { [%eval #3] } 21. Re2 { [%eval -0.04] } 21... Rae8 { [%eval 0.15] } 22. Rae1 { [%eval 0.0] } 22... Rxe2 { [%eval 0.0] } 23. Rxe2 { [%eval 0.0] } 23... Rxe2 { [%eval 0.0] } 24. Qxe2 { [%eval 0.0] } 24... h6 { [%eval 0.0] } 25. h4 { [%eval 0.0] } 25... Qb7 { [%eval 0.0] } 26. Qe3 { [%eval 0.0] } 26... Kh7 { [%eval 0.0] } 27. f3 { [%eval 0.0] } 27... f6 { [%eval 0.22] } 28. g4 { [%eval 0.37] } 28... d5 { [%eval 4.66] } 29. Qd3+ { [%eval 5.04] } 29... Kh8 { [%eval 4.75] } 30. Qxd5 { [%eval 0.0] } 30... Qxb3 { [%eval 0.0] } 31. Qxc5 { [%eval 0.0] } 31... Qxa4 { [%eval 0.0] } 32. Qb5 { [%eval 0.0] } 32... Qd1+ { [%eval 0.0] } 33. Kg2 { [%eval 0.0] } 33... a4 { [%eval 0.0] } 34. c5 { [%eval 0.0] } 34... a3 { [%eval 0.0] } 35. c6 { [%eval -9.69] } 35... a2 { [%eval -9.6] } 36. c7 { [%eval -9.76] } 36... Qd2+ { [%eval 0.0] } 37. Kg3 { [%eval -0.94] } 37... Qd6+ { [%eval -1.7] } 38. f4 { [%eval -9.15] } 38... Qxc7 { [%eval -8.79] } 39. Qa4 { [%eval -10.02] } 39... Qc3+ { [%eval -10.01] } 40. Kg2 { [%eval -10.0] } 40... Qb2+ { [%eval -9.47] } 41. Kf3 { [%eval -9.54] } 41... a1=Q { [%eval -10.42] } 42. Qe8+ { [%eval -10.37] } 42... Kh7 { [%eval -10.03] } 43. Qe4+ { [%eval -9.75] } 43... g6 { [%eval 0.0] } 44. Qe7+ { [%eval 0.0] } 44... Kg8 { [%eval 0.0] } 45. Qe8+ { [%eval 0.0] } 45... Kg7 { [%eval 0.0] } 46. Qe7+ { [%eval 0.0] } 46... Kg8 { [%eval 0.0] } 47. Qe8+ { [%eval 0.0] } 47... Kg7 { [%eval 0.0] } 48. Qe7+ { [%eval 0.0] } 48... Kg8 { [%eval 0.0] } 1/2-1/2
+
+
