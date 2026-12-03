@@ -25,6 +25,7 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1358 | LOSS | Black | dimkov14 (1354) | *pending* |
 | 1357 | DRAW | White | Scotty228 (1516) | *pending* |
 | 1356 | LOSS | Black | Francis17101954 (1439) | *pending* |
 | 1355 | LOSS | White | erxciv94 (1519) | *pending* |
@@ -224,7 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1161 | WIN | Black | nagibator3400 (1286) | *pending* |
 | 1160 | WIN | White | denizden1 (1269) | *pending* |
 | 1159 | LOSS | Black | patrick851 (1378) | *pending* |
-| 1158 | LOSS | White | Granddragons-097 (1335) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
