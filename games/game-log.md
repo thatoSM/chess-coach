@@ -25,6 +25,20 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1357 | DRAW | White | Scotty228 (1516) | *pending* |
+| 1356 | LOSS | Black | Francis17101954 (1439) | *pending* |
+| 1355 | LOSS | White | erxciv94 (1519) | *pending* |
+| 1354 | LOSS | White | Grandpa1954 (1540) | *pending* |
+| 1353 | WIN | Black | Passtime731 (1497) | *pending* |
+| 1352 | WIN | Black | Grandpa1954 (1540) | *pending* |
+| 1351 | LOSS | Black | SUBODHKANNAUJIYA (1291) | *pending* |
+| 1350 | LOSS | Black | ampelofilosofos (1277) | *pending* |
+| 1349 | WIN | White | Grisha2282 (1084) | *pending* |
+| 1348 | LOSS | Black | Grisha2282 (1071) | *pending* |
+| 1347 | DRAW | Black | lur3 (1322) | *pending* |
+| 1346 | WIN | White | Ernest-Auguste (1216) | *pending* |
+| 1345 | LOSS | White | CATLegendYT (1500) | *pending* |
+| 1344 | WIN | Black | Prima_59 (1465) | *pending* |
 | 1343 | LOSS | White | hardik262 (1576) | *pending* |
 | 1342 | WIN | White | Leo716916 (1307) | *pending* |
 | 1341 | WIN | Black | guitarman44 (1345) | *pending* |
@@ -211,20 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1160 | WIN | White | denizden1 (1269) | *pending* |
 | 1159 | LOSS | Black | patrick851 (1378) | *pending* |
 | 1158 | LOSS | White | Granddragons-097 (1335) | *pending* |
-| 1157 | WIN | Black | zoro39150 (1432) | *pending* |
-| 1156 | LOSS | White | MiguelAngelGomez7824 (1323) | *pending* |
-| 1155 | WIN | Black | thelostboy00 (1317) | *pending* |
-| 1154 | WIN | White | MagnusNakamura231 (1307) | *pending* |
-| 1153 | WIN | Black | Oliverus2 (1309) | *pending* |
-| 1152 | WIN | White | chessLover_69420 (1336) | *pending* |
-| 1151 | WIN | Black | mkhabrai (1275) | *pending* |
-| 1150 | WIN | White | Vaunandrei (1380) | *pending* |
-| 1149 | LOSS | Black | JensHanf (1335) | *pending* |
-| 1148 | WIN | White | Proplayer1212 (1301) | *pending* |
-| 1147 | WIN | Black | glucomannano (1298) | *pending* |
-| 1146 | LOSS | White | gao_tulinh (1373) | *pending* |
-| 1145 | LOSS | Black | Yanuchkrut (1302) | *pending* |
-| 1144 | WIN | Black | hed32 (1188) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
