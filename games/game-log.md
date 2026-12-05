@@ -25,6 +25,11 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1363 | WIN | Black | Springtrap02 (1481) | *pending* |
+| 1362 | WIN | White | leonruben (1492) | *pending* |
+| 1361 | WIN | White | joachimhof (1540) | *pending* |
+| 1360 | LOSS | Black | ar0109 (1573) | *pending* |
+| 1359 | WIN | Black | fun07 (1422) | *pending* |
 | 1358 | LOSS | Black | dimkov14 (1354) | *pending* |
 | 1357 | DRAW | White | Scotty228 (1516) | *pending* |
 | 1356 | LOSS | Black | Francis17101954 (1439) | *pending* |
@@ -220,11 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1166 | LOSS | Black | salvawagner (1381) | *pending* |
 | 1165 | WIN | White | NicoPotato (1387) | *pending* |
 | 1164 | WIN | Black | Conan302 (1316) | *pending* |
-| 1163 | WIN | White | yamorasu (1320) | *pending* |
-| 1162 | WIN | White | taraneh04 (1324) | *pending* |
-| 1161 | WIN | Black | nagibator3400 (1286) | *pending* |
-| 1160 | WIN | White | denizden1 (1269) | *pending* |
-| 1159 | LOSS | Black | patrick851 (1378) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
