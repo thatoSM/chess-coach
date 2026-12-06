@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/IT19RWKh"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "AK7995"]
+[Result "1-0"]
+[GameId "IT19RWKh"]
+[UTCDate "2026.12.05"]
+[UTCTime "05:46:58"]
+[WhiteElo "1512"]
+[BlackElo "1498"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-14"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "C44"]
+[Opening "Scotch Game"]
+[Termination "Time forfeit"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Bd6 4. d5 Na5 5. Bd2 b6 6. b4 Nb7 7. c4 c5 8. b5 Nf6 9. Be2 Nxe4 10. Bc3 Ke7 11. Bxe5 Bxe5 12. Nxe5 Re8 13. Bd3 Kf8 14. Nxf7 Kxf7 15. Qf3+ Kg8 16. Bxe4 Nd6 17. Nd2 Qh4 18. g3 Rxe4+ 19. Nxe4 Qxe4+ 20. Qxe4 Nxe4 21. O-O-O Nxf2 22. Rde1 Nd3+ 23. Kd2 Nxe1 24. Rxe1 d6 25. Ke3 Bh3 26. Kf4 Rf8+ 27. Kg5 Bd7 28. Re7 Rf5+ 29. Kh4 Rf7 30. Re3 g6 31. Kg5 Kg7 32. h4 Rf5+ 33. Kg4 h5+ 34. Kh3 Rf3+ 35. Re6 Bxe6+ 36. dxe6 Re3 37. a4 Rxe6 38. g4 Re4 39. gxh5 1-0
+
+

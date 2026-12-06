@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/y0cOiVMH"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "Teshaa"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "y0cOiVMH"]
+[UTCDate "2026.12.05"]
+[UTCTime "06:18:09"]
+[WhiteElo "1441"]
+[BlackElo "1512"]
+[WhiteRatingDiff "+22"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "B12"]
+[Opening "Caro-Kann Defense: Advance Variation, Short Variation"]
+[Termination "Normal"]
+
+1. e4 c6 2. Nf3 d5 3. e5 Bf5 4. d4 e6 5. Nc3 c5 6. dxc5 Bxc5 7. Bb5+ Nc6 8. O-O Ne7 9. Bg5 O-O 10. Bxc6 bxc6 11. Na4 h6 12. Bh4 g5 13. Bg3 Qa5 14. Nxc5 Qxc5 15. Rc1 h5 16. Nxg5 Bg4 17. Qd3 Rab8 18. Qh7# 1-0
+
+

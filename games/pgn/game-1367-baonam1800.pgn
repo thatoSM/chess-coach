@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/e5NNm1Tf"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "BaoNam1800"]
+[Result "0-1"]
+[GameId "e5NNm1Tf"]
+[UTCDate "2026.12.05"]
+[UTCTime "06:16:08"]
+[WhiteElo "1517"]
+[BlackElo "1552"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+37"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nxc6 Qf6 6. Nxa7 Qxf2# 0-1
+
+

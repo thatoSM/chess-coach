@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/WvNm7EYn"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Bahdoon453"]
+[Result "0-1"]
+[GameId "WvNm7EYn"]
+[UTCDate "2026.12.05"]
+[UTCTime "07:04:27"]
+[WhiteElo "1506"]
+[BlackElo "1500"]
+[WhiteRatingDiff "-4"]
+[BlackRatingDiff "+252"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "D20"]
+[Opening "Queen's Gambit Accepted: Schwartz Defense"]
+[Termination "Time forfeit"]
+
+1. d4 { [%eval 0.15] } 1... d5 { [%eval 0.27] } 2. c4 { [%eval 0.22] } 2... dxc4 { [%eval 0.28] } 3. e4 { [%eval 0.22] } 3... f5 { [%eval 1.41] } 4. Nc3 { [%eval 0.94] } 4... fxe4 { [%eval 0.9] } 5. Nxe4 { [%eval 0.39] } 5... Nf6 { [%eval 0.37] } 6. f3 { [%eval -1.64] } 6... e6 { [%eval -0.58] } 7. Bxc4 { [%eval -0.86] } 7... Bb4+ { [%eval 0.38] } 8. Bd2 { [%eval -1.7] } 8... Bxd2+ { [%eval 0.27] } 9. Qxd2 { [%eval 0.3] } 9... O-O { [%eval 0.96] } 10. Ne2 { [%eval 0.76] } 10... Nxe4 { [%eval 0.63] } 11. fxe4 { [%eval 0.61] } 11... Qh4+ { [%eval 0.59] } 12. g3 { [%eval 0.14] } 12... Qxe4 { [%eval 0.16] } 13. O-O-O { [%eval 0.14] } 13... Nc6 { [%eval 0.87] } 14. d5 { [%eval -8.05] } 14... Ne7 { [%eval -0.3] } 15. Bd3 { [%eval -0.39] } 15... Qxd5 { [%eval -0.47] } 16. Nc3 { [%eval -0.77] } 16... Qc6 { [%eval 0.0] } 17. Kb1 { [%eval -1.5] } 17... Nd5 { [%eval -0.55] } 18. Be4 { [%eval -7.86] } 18... Nxc3+ { [%eval -7.83] } 19. Qxc3 { [%eval -7.86] } 19... Qxe4+ { [%eval -7.6] } 20. Ka1 { [%eval -7.64] } 20... c6 { [%eval -7.24] } 21. Rhe1 { [%eval -7.23] } 21... Qg6 { [%eval -7.24] } 22. Qb3 { [%eval -7.5] } 22... Kh8 { [%eval -7.6] } 0-1
+
+

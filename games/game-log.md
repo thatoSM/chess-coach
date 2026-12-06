@@ -25,6 +25,15 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1372 | LOSS | Black | shakerybardia822a (888) | *pending* |
+| 1371 | LOSS | Black | archibass84 (1511) | *pending* |
+| 1370 | WIN | White | alvarouncastillo (1548) | *pending* |
+| 1369 | LOSS | White | Bahdoon453 (1500) | *pending* |
+| 1368 | LOSS | Black | Teshaa (1441) | *pending* |
+| 1367 | LOSS | White | BaoNam1800 (1552) | *pending* |
+| 1366 | WIN | White | AK7995 (1498) | *pending* |
+| 1365 | LOSS | White | banwari8623 (1575) | *pending* |
+| 1364 | LOSS | Black | nsdsujatha1 (1566) | *pending* |
 | 1363 | WIN | Black | Springtrap02 (1481) | *pending* |
 | 1362 | WIN | White | leonruben (1492) | *pending* |
 | 1361 | WIN | White | joachimhof (1540) | *pending* |
@@ -216,15 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1175 | LOSS | Black | xhbwzjg (1123) | *pending* |
 | 1174 | WIN | White | musicgonnasaveus (1500) | *pending* |
 | 1173 | WIN | Black | cyrinekatej (1285) | *pending* |
-| 1172 | LOSS | White | Trichur (1347) | *pending* |
-| 1171 | LOSS | Black | Proplayer1212 (1293) | *pending* |
-| 1170 | WIN | White | fedyok_98 (1343) | *pending* |
-| 1169 | WIN | White | Thapsus-cz (1388) | *pending* |
-| 1168 | WIN | Black | Suffering83 (1319) | *pending* |
-| 1167 | WIN | White | Vertenz (1415) | *pending* |
-| 1166 | LOSS | Black | salvawagner (1381) | *pending* |
-| 1165 | WIN | White | NicoPotato (1387) | *pending* |
-| 1164 | WIN | Black | Conan302 (1316) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
