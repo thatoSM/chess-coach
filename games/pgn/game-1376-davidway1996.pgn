@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/Y8l4WYO2"]
+[Date "2026.12.06"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "davidway1996"]
+[Result "0-1"]
+[GameId "Y8l4WYO2"]
+[UTCDate "2026.12.06"]
+[UTCTime "09:30:26"]
+[WhiteElo "1519"]
+[BlackElo "1525"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+46"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "C42"]
+[Opening "Petrov's Defense"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nf6 { [%eval 0.34] } 3. Nxe5 { [%eval 0.29] } 3... d6 { [%eval 0.3] } 4. Nf3 { [%eval 0.31] } 4... Nxe4 { [%eval 0.27] } 5. Qe2 { [%eval 0.0] } 5... Qe7 { [%eval 0.01] } 6. d3 { [%eval 0.1] } 6... Nf6 { [%eval 0.0] } 7. Bg5 { [%eval 0.01] } 7... Qxe2+ { [%eval 0.05] } 8. Bxe2 { [%eval 0.03] } 8... Be7 { [%eval 0.08] } 9. Nc3 { [%eval 0.03] } 9... a6 { [%eval 0.13] } 10. h3 { [%eval 0.04] } 10... O-O { [%eval 0.13] } 11. Kf1 { [%eval -0.25] } 11... Nc6 { [%eval -0.19] } 12. g4 { [%eval -0.2] } 12... Be6 { [%eval -0.2] } 13. d4 { [%eval -0.39] } 13... Nd5 { [%eval -0.31] } 14. Bxe7 { [%eval -0.62] } 14... Ncxe7 { [%eval -0.55] } 15. Ng5 { [%eval -1.33] } 15... Bd7 { [%eval -1.16] } 16. h4 { [%eval -1.59] } 16... h6 { [%eval -0.4] } 17. Nge4 { [%eval -1.88] } 17... Nxc3 { [%eval -0.13] } 18. bxc3 { [%eval -1.75] } 18... Bc6 { [%eval -1.33] } 19. f3 { [%eval -2.69] } 19... f5 { [%eval -2.62] } 20. gxf5 { [%eval -2.59] } 20... Rxf5 { [%eval -1.64] } 21. Kf2 { [%eval -6.81] } 21... Bxe4 { [%eval -6.7] } 22. Ke3 { [%eval -6.92] } 22... Bc6 { [%eval -6.72] } 23. Rag1 { [%eval -6.98] } 23... Raf8 { [%eval -7.1] } 24. Rg3 { [%eval -7.08] } 24... Nd5+ { [%eval -6.97] } 25. Kd3 { [%eval -8.54] } 25... Nf4+ { [%eval -8.41] } 26. Ke3 { [%eval -8.96] } 26... Nxe2 { [%eval -8.27] } 27. Kxe2 { [%eval -8.28] } 27... Rxf3 { [%eval -7.65] } 28. Rxf3 { [%eval -9.08] } 28... Bxf3+ { [%eval -8.65] } 0-1
+
+

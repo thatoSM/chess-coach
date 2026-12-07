@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/ymuA9zCM"]
+[Date "2026.12.06"]
+[Round "-"]
+[White "Olivierfrance"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "ymuA9zCM"]
+[UTCDate "2026.12.06"]
+[UTCTime "12:32:31"]
+[WhiteElo "1481"]
+[BlackElo "1506"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "E20"]
+[Opening "Nimzo-Indian Defense: Kmoch Variation"]
+[Termination "Normal"]
+
+1. d4 { [%eval 0.15] } 1... Nf6 { [%eval 0.15] } 2. c4 { [%eval 0.16] } 2... e6 { [%eval 0.14] } 3. Nc3 { [%eval 0.09] } 3... Bb4 { [%eval 0.15] } 4. f3 { [%eval 0.0] } 4... Bxc3+ { [%eval 0.46] } 5. bxc3 { [%eval 0.44] } 5... O-O { [%eval 0.67] } 6. e4 { [%eval 0.77] } 6... d5 { [%eval 1.16] } 7. e5 { [%eval 1.04] } 7... Nfd7 { [%eval 1.18] } 8. c5 { [%eval -0.01] } 8... b6 { [%eval -0.04] } 9. Ba3 { [%eval -0.31] } 9... bxc5 { [%eval -0.32] } 10. dxc5 { [%eval -3.55] } 10... c6 { [%eval -1.73] } 11. Qe2 { [%eval -4.7] } 11... Qa5 { [%eval -3.42] } 12. Bb2 { [%eval -6.3] } 12... Qxc5 { [%eval -4.41] } 13. f4 { [%eval -5.15] } 13... Ba6 { [%eval -5.17] } 14. Qd2 { [%eval -5.52] } 14... Bxf1 { [%eval -5.52] } 15. Kxf1 { [%eval -5.66] } 15... Nb6 { [%eval -5.56] } 16. a4 { [%eval -6.12] } 16... Qc4+ { [%eval -4.66] } 17. Ne2 { [%eval -4.51] } 17... Nxa4 { [%eval -4.46] } 18. g3 { [%eval -6.0] } 18... Nxb2 { [%eval -5.57] } 19. Qxb2 { [%eval -5.6] } 19... Qb5 { [%eval -2.7] } 20. Qc1 { [%eval -5.22] } 20... Nd7 { [%eval -5.05] } 21. Kg2 { [%eval -8.25] } 21... Qxe2+ { [%eval -8.36] } 22. Kh3 { [%eval -8.26] } 22... Qb5 { [%eval -7.98] } 23. Rb1 { [%eval -8.33] } 23... Qc5 { [%eval -7.64] } 24. Qd2 { [%eval -7.98] } 24... Nb6 { [%eval -7.9] } 25. Qe1 { [%eval -8.09] } 25... Nc4 { [%eval -8.13] } 26. Qe2 { [%eval -8.47] } 26... Rfb8 { [%eval -8.47] } 27. Rhc1 { [%eval -8.7] } 27... Rxb1 { [%eval -8.81] } 28. Rxb1 { [%eval -8.51] } 28... h6 { [%eval -8.46] } 29. Rb7 { [%eval -8.27] } 29... Qa5 { [%eval -8.32] } 30. Qh5 { [%eval -8.42] } 30... Rf8 { [%eval -8.18] } 31. Qh4 { [%eval -12.14] } 31... Qd8 { [%eval -7.55] } 32. Qg4 { [%eval -8.44] } 32... Qa8 { [%eval -8.37] } 33. Rb1 { [%eval -8.06] } 33... Rb8 { [%eval -8.25] } 34. Rxb8+ { [%eval -8.75] } 34... Qxb8 { [%eval -8.41] } 35. Qe2 { [%eval -8.73] } 35... a5 { [%eval -8.44] } 36. Qc2 { [%eval -10.23] } 36... Qb2 { [%eval -9.51] } 37. Qa4 { [%eval #-4] } 37... Qb5 { [%eval -9.72] } 38. Qc2 { [%eval -9.35] } 38... a4 { [%eval -10.32] } 39. g4 { [%eval -11.67] } 39... a3 { [%eval -11.02] } 40. Qa2 { [%eval #-9] } 40... Qb2 { [%eval -17.31] } 0-1
+
+
