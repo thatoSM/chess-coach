@@ -25,6 +25,14 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1380 | LOSS | Black | Geronimo64 (1413) | *pending* |
+| 1379 | LOSS | White | thxw15 (1465) | *pending* |
+| 1378 | WIN | Black | Olivierfrance (1481) | *pending* |
+| 1377 | LOSS | White | Timur_ekb66 (1393) | *pending* |
+| 1376 | LOSS | White | davidway1996 (1525) | *pending* |
+| 1375 | WIN | Black | DanielRD (1476) | *pending* |
+| 1374 | WIN | White | Cristo_Pyro (1473) | *pending* |
+| 1373 | WIN | White | DHANVIK2026 (1520) | *pending* |
 | 1372 | LOSS | Black | shakerybardia822a (888) | *pending* |
 | 1371 | LOSS | Black | archibass84 (1511) | *pending* |
 | 1370 | WIN | White | alvarouncastillo (1548) | *pending* |
@@ -217,14 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1183 | WIN | Black | DmitriyV39 (1426) | *pending* |
 | 1182 | WIN | Black | assiszin012 (1287) | *pending* |
 | 1181 | WIN | Black | alvarete1663 (1293) | *pending* |
-| 1180 | WIN | White | vimpa (1344) | *pending* |
-| 1179 | WIN | White | mehrsahi (1162) | *pending* |
-| 1178 | WIN | White | LowOrbitPawn (1171) | *pending* |
-| 1177 | WIN | Black | NurfarqainJ (1269) | *pending* |
-| 1176 | WIN | White | pro1393 (1191) | *pending* |
-| 1175 | LOSS | Black | xhbwzjg (1123) | *pending* |
-| 1174 | WIN | White | musicgonnasaveus (1500) | *pending* |
-| 1173 | WIN | Black | cyrinekatej (1285) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
