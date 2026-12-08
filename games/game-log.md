@@ -25,6 +25,15 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1389 | LOSS | White | qianqian0702 (1474) | *pending* |
+| 1388 | LOSS | White | El_presi_3 (1500) | *pending* |
+| 1387 | WIN | Black | MV1709 (1513) | *pending* |
+| 1386 | LOSS | White | BobbyFisher71 (1569) | *pending* |
+| 1385 | WIN | Black | Ojtam (1471) | *pending* |
+| 1384 | WIN | Black | yash_chesschess (1577) | *pending* |
+| 1383 | DRAW | White | OGBANANA1st (1548) | *pending* |
+| 1382 | WIN | Black | Renchinkhand (1379) | *pending* |
+| 1381 | WIN | White | Saro79 (1502) | *pending* |
 | 1380 | LOSS | Black | Geronimo64 (1413) | *pending* |
 | 1379 | LOSS | White | thxw15 (1465) | *pending* |
 | 1378 | WIN | Black | Olivierfrance (1481) | *pending* |
@@ -216,15 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1192 | WIN | White | Alexey747474 (1335) | *pending* |
 | 1191 | WIN | Black | Raffi_81_PL (1278) | *pending* |
 | 1190 | LOSS | White | Sakthivelsuryah (1356) | *pending* |
-| 1189 | LOSS | Black | sansau (1374) | *pending* |
-| 1188 | WIN | Black | kridayC (1325) | *pending* |
-| 1187 | LOSS | White | BlueRocketShooter (1318) | *pending* |
-| 1186 | DRAW | White | Adaniy (1500) | *pending* |
-| 1185 | LOSS | Black | sashwingeetha (1278) | *pending* |
-| 1184 | LOSS | White | Albin8340 (1460) | *pending* |
-| 1183 | WIN | Black | DmitriyV39 (1426) | *pending* |
-| 1182 | WIN | Black | assiszin012 (1287) | *pending* |
-| 1181 | WIN | Black | alvarete1663 (1293) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
