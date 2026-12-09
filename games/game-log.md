@@ -25,6 +25,15 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1398 | LOSS | White | zoren_vy (1500) | *pending* |
+| 1397 | WIN | White | imran_Khatai053 (1500) | *pending* |
+| 1396 | LOSS | White | dumboplayer (1500) | *pending* |
+| 1395 | LOSS | Black | Albin8340 (1523) | *pending* |
+| 1394 | WIN | White | makukama (1580) | *pending* |
+| 1393 | LOSS | Black | Passtime731 (1515) | *pending* |
+| 1392 | WIN | White | Ovinov (1527) | *pending* |
+| 1391 | LOSS | Black | Omosa (1483) | *pending* |
+| 1390 | WIN | Black | ChrisRonney (1500) | *pending* |
 | 1389 | LOSS | White | qianqian0702 (1474) | *pending* |
 | 1388 | LOSS | White | El_presi_3 (1500) | *pending* |
 | 1387 | WIN | Black | MV1709 (1513) | *pending* |
@@ -216,15 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1201 | WIN | White | hcda2018 (1386) | *pending* |
 | 1200 | WIN | White | cptamerica84 (1351) | *pending* |
 | 1199 | WIN | Black | Pfeni (1318) | *pending* |
-| 1198 | WIN | Black | PrItEEsH_SiVaM (1352) | *pending* |
-| 1197 | LOSS | White | ajedrezcofre (1500) | *pending* |
-| 1196 | WIN | Black | brunogpunto (1388) | *pending* |
-| 1195 | WIN | White | cploton (1287) | *pending* |
-| 1194 | LOSS | White | trg789986 (1349) | *pending* |
-| 1193 | WIN | Black | Alexey747474 (1308) | *pending* |
-| 1192 | WIN | White | Alexey747474 (1335) | *pending* |
-| 1191 | WIN | Black | Raffi_81_PL (1278) | *pending* |
-| 1190 | LOSS | White | Sakthivelsuryah (1356) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
