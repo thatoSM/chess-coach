@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/PxHu55oZ"]
+[Date "2026.12.08"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "makukama"]
+[Result "1-0"]
+[GameId "PxHu55oZ"]
+[UTCDate "2026.12.08"]
+[UTCTime "12:21:27"]
+[WhiteElo "1510"]
+[BlackElo "1580"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-68"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Valencian Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... d5 { [%eval 0.54] } 2. exd5 { [%eval 0.51] } 2... Qxd5 { [%eval 0.52] } 3. Nc3 { [%eval 0.47] } 3... Qd8 { [%eval 0.58] } 4. d4 { [%eval 0.51] } 4... Nf6 { [%eval 0.61] } 5. Nf3 { [%eval 0.69] } 5... e6 { [%eval 0.76] } 6. Bd3 { [%eval 0.61] } 6... g6 { [%eval 0.96] } 7. h4 { [%eval 0.97] } 7... Bg7 { [%eval 1.23] } 8. Ne5 { [%eval 0.45] } 8... O-O { [%eval 0.67] } 9. h5 { [%eval -0.03] } 9... Qxd4 { [%eval 0.0] } 10. Nxg6 { [%eval -3.66] } 10... fxg6 { [%eval -3.51] } 11. hxg6 { [%eval -2.83] } 11... Nbd7 { [%eval -2.51] } 12. gxh7+ { [%eval -3.52] } 12... Kh8 { [%eval -3.33] } 13. Be3 { [%eval -3.73] } 13... Qe5 { [%eval -3.58] } 14. Qf3 { [%eval -6.44] } 1-0
+
+

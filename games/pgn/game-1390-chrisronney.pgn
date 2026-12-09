@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/JLBPBH08"]
+[Date "2026.12.08"]
+[Round "-"]
+[White "ChrisRonney"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "JLBPBH08"]
+[UTCDate "2026.12.08"]
+[UTCTime "05:49:42"]
+[WhiteElo "1500"]
+[BlackElo "1513"]
+[WhiteRatingDiff "-235"]
+[BlackRatingDiff "+3"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "D01"]
+[Opening "Rapport-Jobava System"]
+[Termination "Normal"]
+
+1. d4 { [%eval 0.15] } 1... Nf6 { [%eval 0.15] } 2. Nc3 { [%eval -0.02] } 2... e6 { [%eval 0.43] } 3. Bf4 { [%eval 0.0] } 3... d5 { [%eval -0.05] } 4. e3 { [%eval -0.22] } 4... Bb4 { [%eval -0.2] } 5. Bd3 { [%eval -0.31] } 5... Bxc3+ { [%eval 0.17] } 6. bxc3 { [%eval 0.2] } 6... Nbd7 { [%eval 0.31] } 7. Nf3 { [%eval 0.17] } 7... c5 { [%eval 0.08] } 8. O-O { [%eval -0.42] } 8... O-O { [%eval 0.22] } 9. c4 { [%eval 0.15] } 9... b6 { [%eval 0.57] } 10. cxd5 { [%eval 0.65] } 10... exd5 { [%eval 0.54] } 11. c3 { [%eval 0.52] } 11... Re8 { [%eval 0.58] } 12. a4 { [%eval 0.55] } 12... Bb7 { [%eval 0.66] } 13. a5 { [%eval 0.43] } 13... h6 { [%eval 1.11] } 14. Ne5 { [%eval 0.77] } 14... c4 { [%eval 0.83] } 15. Bc2 { [%eval 0.54] } 15... b5 { [%eval 0.86] } 16. a6 { [%eval 0.89] } 16... Bc8 { [%eval 1.02] } 17. Qb1 { [%eval 0.58] } 17... Qb6 { [%eval 0.7] } 18. Qa2 { [%eval 0.28] } 18... Nxe5 { [%eval 0.44] } 19. Bxe5 { [%eval 0.46] } 19... Nd7 { [%eval 0.56] } 20. Bg3 { [%eval 0.55] } 20... Nb8 { [%eval 1.65] } 21. Bb1 { [%eval -0.11] } 21... Nxa6 { [%eval -0.16] } 22. Qc2 { [%eval -0.57] } 22... g6 { [%eval -0.06] } 23. Be5 { [%eval -0.61] } 23... Bf5 { [%eval -0.24] } 24. Qd2 { [%eval -1.18] } 24... Bxb1 { [%eval -1.08] } 25. Rfxb1 { [%eval -1.29] } 25... Nc7 { [%eval 0.31] } 26. e4 { [%eval 0.06] } 26... dxe4 { [%eval 0.69] } 27. Qxh6 { [%eval 0.85] } 27... Rxe5 { [%eval 0.65] } 28. dxe5 { [%eval 0.68] } 28... Qc5 { [%eval 0.89] } 29. Rd1 { [%eval 0.06] } 29... Qxe5 { [%eval 0.05] } 30. Rd7 { [%eval -2.34] } 30... Qxc3 { [%eval -2.45] } 31. Rad1 { [%eval -2.04] } 31... Ne6 { [%eval -2.15] } 32. Qh4 { [%eval -2.13] } 32... e3 { [%eval 2.16] } 33. fxe3 { [%eval -2.84] } 33... Qxe3+ { [%eval -2.43] } 34. Kh1 { [%eval -2.03] } 34... a5 { [%eval 6.6] } 35. Rf1 { [%eval -0.24] } 35... Rf8 { [%eval -0.06] } 36. Qf6 { [%eval -0.09] } 36... Qg5 { [%eval -0.16] } 37. Qb2 { [%eval -2.81] } 37... Nf4 { [%eval -0.11] } 38. Rd2 { [%eval -5.74] } 38... Rc8 { [%eval -3.51] } 39. Qa1 { [%eval -5.75] } 39... c3 { [%eval -5.38] } 40. Rdf2 { [%eval -4.87] } 40... c2 { [%eval -0.51] } 41. g3 { [%eval #-5] } 41... Nh3 { [%eval -11.26] } 42. Rxf7 { [%eval #-8] } 42... Qd5+ { [%eval #-7] } 43. R7f3 { [%eval #-7] } 43... c1=Q { [%eval #-6] } 44. Qxc1 { [%eval #-6] } 44... Rxc1 { [%eval #-5] } 45. Kg2 { [%eval #-5] } 45... Rxf1 { [%eval #-5] } 46. Kxf1 { [%eval #-5] } 46... Qxf3+ { [%eval #-4] } 47. Ke1 { [%eval #-4] } 0-1
+
+
