@@ -1,0 +1,23 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/zoi28Ytl"]
+[Date "2026.12.09"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Wolle_111"]
+[Result "1-0"]
+[GameId "zoi28Ytl"]
+[UTCDate "2026.12.09"]
+[UTCTime "17:14:41"]
+[WhiteElo "1358"]
+[BlackElo "1341"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "900+10"]
+[ECO "C45"]
+[Opening "Scotch Game"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... d6 { [%eval 0.63] } 5. Nxc6 { [%eval 0.54] } 5... bxc6 { [%eval 0.52] } 6. Nc3 { [%eval 0.56] } 6... Be7 { [%eval 0.56] } 7. Be2 { [%eval 0.41] } 7... Nf6 { [%eval 0.44] } 8. O-O { [%eval 0.46] } 8... O-O { [%eval 0.49] } 9. Bg5 { [%eval -0.45] } 9... h6 { [%eval 0.16] } 10. Bh4 { [%eval -0.74] } 10... Be6 { [%eval 0.19] } 11. Re1 { [%eval 0.04] } 11... Qc8 { [%eval 0.4] } 12. a4 { [%eval 0.07] } 12... Bg4 { [%eval 6.54] } 13. Bxg4 { [%eval 6.63] } 13... g5 { [%eval 9.78] } 1-0
+
+

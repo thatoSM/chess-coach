@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/0cr9xjrb"]
+[Date "2026.12.10"]
+[Round "-"]
+[White "iplaychess877"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "0cr9xjrb"]
+[UTCDate "2026.12.10"]
+[UTCTime "05:08:23"]
+[WhiteElo "1627"]
+[BlackElo "1512"]
+[WhiteRatingDiff "-141"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "1020+12"]
+[ECO "B13"]
+[Opening "Caro-Kann Defense: Exchange Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c6 { [%eval 0.31] } 2. d4 { [%eval 0.24] } 2... d5 { [%eval 0.24] } 3. exd5 { [%eval 0.08] } 3... cxd5 { [%eval 0.18] } 4. Nc3 { [%eval -0.07] } 4... Nf6 { [%eval 0.06] } 5. Bb5+ { [%eval -0.17] } 5... Bd7 { [%eval -0.14] } 6. Bxd7+ { [%eval -0.17] } 6... Qxd7 { [%eval -0.03] } 7. Nf3 { [%eval -0.12] } 7... e6 { [%eval 0.0] } 8. O-O { [%eval -0.02] } 8... Be7 { [%eval 0.0] } 9. Ne5 { [%eval -0.06] } 9... Qc8 { [%eval 0.01] } 10. Bf4 { [%eval -0.06] } 10... O-O { [%eval 0.0] } 11. Qe2 { [%eval -0.19] } 11... Nc6 { [%eval -0.24] } 12. Rfd1 { [%eval -0.31] } 12... Rd8 { [%eval -0.05] } 13. Qf3 { [%eval -0.4] } 13... Bd6 { [%eval -0.05] } 14. Qg3 { [%eval -3.11] } 14... Nh5 { [%eval -3.23] } 15. Qg4 { [%eval -2.98] } 15... Nxf4 { [%eval -3.16] } 16. Qxf4 { [%eval -2.83] } 16... Nxe5 { [%eval -0.99] } 17. dxe5 { [%eval -1.1] } 17... Bc7 { [%eval -0.3] } 18. Rd3 { [%eval -2.57] } 18... Rd7 { [%eval -0.09] } 19. Rg3 { [%eval -0.63] } 19... Qb8 { [%eval -0.46] } 20. Re1 { [%eval -0.4] } 20... a6 { [%eval -0.2] } 21. Qg5 { [%eval -0.91] } 21... g6 { [%eval -0.34] } 22. Qf4 { [%eval -0.58] } 22... b5 { [%eval -0.53] } 23. Rg5 { [%eval -2.06] } 23... Bd8 { [%eval -1.31] } 24. Rg4 { [%eval -1.28] } 24... Be7 { [%eval -0.36] } 25. Nd1 { [%eval -1.51] } 25... Qc7 { [%eval -1.56] } 26. c3 { [%eval -1.56] } 26... Bf8 { [%eval -1.03] } 27. Ne3 { [%eval -1.32] } 27... Bg7 { [%eval -1.09] } 28. Nf1 { [%eval -2.18] } 28... Rb8 { [%eval -0.87] } 29. Rg3 { [%eval -2.51] } 29... a5 { [%eval -0.96] } 30. Ree3 { [%eval -5.02] } 30... b4 { [%eval -2.05] } 31. Nd2 { [%eval -5.96] } 31... bxc3 { [%eval -5.54] } 32. Nf3 { [%eval -10.25] } 32... cxb2 { [%eval -10.28] } 33. Nd2 { [%eval #-6] } 33... b1=Q+ { [%eval #-5] } 34. Nf1 { [%eval #-5] } 34... Qcc1 { [%eval #-4] } 35. Kh1 { [%eval #-1] } 35... Qxf1# { [%eval #0] } 0-1
+
+

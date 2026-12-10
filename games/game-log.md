@@ -25,6 +25,14 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1406 | LOSS | Black | YetusDeletusMyFetus (1395) | *pending* |
+| 1405 | WIN | Black | iplaychess877 (1627) | *pending* |
+| 1404 | WIN | White | Angen-ghatram (1235) | *pending* |
+| 1403 | WIN | Black | bilgisayar123321 (1500) | *pending* |
+| 1402 | WIN | White | BKLM (1488) | *pending* |
+| 1401 | WIN | White | Wolle_111 (1341) | *pending* |
+| 1400 | LOSS | Black | Priya2908 (1446) | *pending* |
+| 1399 | WIN | Black | Lidmren (1501) | *pending* |
 | 1398 | LOSS | White | zoren_vy (1500) | *pending* |
 | 1397 | WIN | White | imran_Khatai053 (1500) | *pending* |
 | 1396 | LOSS | White | dumboplayer (1500) | *pending* |
@@ -217,14 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1209 | WIN | Black | ssj4goku (1043) | *pending* |
 | 1208 | WIN | Black | pappamolla (1354) | *pending* |
 | 1207 | WIN | White | yasinduyash (1387) | *pending* |
-| 1206 | LOSS | White | janmichalak (1396) | *pending* |
-| 1205 | LOSS | Black | Emidio42 (1477) | *pending* |
-| 1204 | LOSS | Black | Aakash0409 (1397) | *pending* |
-| 1203 | WIN | White | Juako05 (1130) | *pending* |
-| 1202 | WIN | Black | AL-14 (1434) | *pending* |
-| 1201 | WIN | White | hcda2018 (1386) | *pending* |
-| 1200 | WIN | White | cptamerica84 (1351) | *pending* |
-| 1199 | WIN | Black | Pfeni (1318) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

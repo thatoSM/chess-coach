@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/sHI81OK6"]
+[Date "2026.12.10"]
+[Round "-"]
+[White "YetusDeletusMyFetus"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "sHI81OK6"]
+[UTCDate "2026.12.10"]
+[UTCTime "05:36:52"]
+[WhiteElo "1395"]
+[BlackElo "1518"]
+[WhiteRatingDiff "+10"]
+[BlackRatingDiff "-7"]
+[Variant "Standard"]
+[TimeControl "1020+12"]
+[ECO "A45"]
+[Opening "Indian Defense: Accelerated London System"]
+[Termination "Normal"]
+
+1. d4 Nf6 2. Bf4 d5 3. e3 e6 4. Nf3 b6 5. Bd3 Nbd7 6. O-O Be7 7. c3 O-O 8. Ne5 Nxe5 9. dxe5 Ne4 10. Nd2 Nxd2 11. Qxd2 Bb7 12. Rfe1 a5 13. Qc2 Bg5 14. Bxh7+ Kh8 15. Bxg5 Qxg5 16. g3 Qxe5 17. Rad1 Qh5 18. Bd3 Qh3 19. e4 dxe4 20. Bxe4 Bxe4 21. Rxe4 Rad8 22. Rh4+ Qxh4 23. gxh4 Rd5 24. Rxd5 exd5 25. Qf5 c6 26. Qh5+ Kg8 27. a4 Re8 28. Qd1 Re4 29. b3 Rxh4 30. Kg2 Rh5 31. Qxh5 1-0
+
+
