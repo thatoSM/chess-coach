@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/ev4ehRlW"]
+[Date "2026.12.11"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Alexandr1955"]
+[Result "1-0"]
+[GameId "ev4ehRlW"]
+[UTCDate "2026.12.11"]
+[UTCTime "08:45:51"]
+[WhiteElo "1527"]
+[BlackElo "1557"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "C45"]
+[Opening "Scotch Game"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Nxd4 { [%eval 0.63] } 5. Qxd4 { [%eval 0.54] } 5... d6 { [%eval 0.91] } 6. Nc3 { [%eval 0.97] } 6... Qf6 { [%eval 1.6] } 7. Qxf6 { [%eval 0.23] } 7... Nxf6 { [%eval 0.19] } 8. Bd3 { [%eval 0.19] } 8... Bd7 { [%eval 0.24] } 9. Bg5 { [%eval 0.18] } 9... Be7 { [%eval 0.18] } 10. Be3 { [%eval 0.0] } 10... O-O { [%eval 0.34] } 11. O-O { [%eval -0.03] } 11... c5 { [%eval 0.5] } 12. Rfe1 { [%eval 0.48] } 12... b6 { [%eval 0.77] } 13. Bg5 { [%eval 0.46] } 13... h6 { [%eval 0.51] } 14. Bh4 { [%eval 0.38] } 14... g5 { [%eval 0.43] } 15. Bg3 { [%eval 0.68] } 15... Nh5 { [%eval 3.39] } 16. Nd5 { [%eval 3.46] } 16... Bd8 { [%eval 3.96] } 17. Bxd6 { [%eval 3.95] } 17... Re8 { [%eval 3.93] } 18. f3 { [%eval 3.16] } 18... Be6 { [%eval 6.24] } 19. Nc7 { [%eval 3.71] } 19... Bxc7 { [%eval 3.55] } 20. Bxc7 { [%eval 3.4] } 20... Rac8 { [%eval 4.02] } 21. Be5 { [%eval 4.2] } 21... c4 { [%eval 4.47] } 22. Bf1 { [%eval 4.43] } 22... f6 { [%eval 4.49] } 23. Bc3 { [%eval 4.67] } 23... b5 { [%eval 5.22] } 24. a4 { [%eval 5.09] } 24... Rb8 { [%eval 6.69] } 25. axb5 { [%eval 6.91] } 25... Re7 { [%eval 6.7] } 26. g4 { [%eval 6.14] } 26... Nf4 { [%eval 6.07] } 27. Bxf6 { [%eval 5.99] } 27... Rd7 { [%eval 6.11] } 28. Be5 { [%eval 5.99] } 28... Rxb5 { [%eval 5.69] } 29. Bxf4 { [%eval 4.36] } 29... gxf4 { [%eval 4.13] } 30. Reb1 { [%eval 2.26] } 30... Rg5 { [%eval 4.73] } 31. Ra4 { [%eval 4.06] } 31... h5 { [%eval 4.77] } 32. h3 { [%eval 3.29] } 32... Rc7 { [%eval 4.56] } 33. b3 { [%eval 2.39] } 33... Rb7 { [%eval 6.05] } 34. Bxc4 { [%eval 6.0] } 34... Bxc4 { [%eval 5.98] } 35. Rxc4 { [%eval 5.7] } 35... a5 { [%eval 6.56] } 36. Rd1 { [%eval 6.5] } 36... h4 { [%eval 6.83] } 37. Rd5 { [%eval 6.58] } 37... Rxd5 { [%eval 7.02] } 38. exd5 { [%eval 6.9] } 38... Rf7 { [%eval 8.76] } 39. Re4 { [%eval 7.17] } 39... Kg7 { [%eval 7.76] } 40. c4 { [%eval 7.79] } 1-0
+
+

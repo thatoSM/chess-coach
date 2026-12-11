@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/FcMKcw6P"]
+[Date "2026.12.11"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "uucjci"]
+[Result "0-1"]
+[GameId "FcMKcw6P"]
+[UTCDate "2026.12.11"]
+[UTCTime "07:57:02"]
+[WhiteElo "1527"]
+[BlackElo "1537"]
+[WhiteRatingDiff "-5"]
+[BlackRatingDiff "+109"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Bc5 { [%eval 0.22] } 5. Nxc6 { [%eval 0.0] } 5... bxc6 { [%eval 0.22] } 6. g3 { [%eval -0.54] } 6... d5 { [%eval 0.0] } 7. Bg2 { [%eval -0.16] } 7... Ne7 { [%eval 0.52] } 8. O-O { [%eval 0.48] } 8... O-O { [%eval 0.44] } 9. Re1 { [%eval 0.22] } 9... Re8 { [%eval 0.46] } 10. Be3 { [%eval -0.07] } 10... Bb6 { [%eval 0.18] } 11. Nc3 { [%eval -5.28] } 11... d4 { [%eval -5.02] } 12. e5 { [%eval -6.94] } 12... dxe3 { [%eval -6.5] } 13. Bxc6 { [%eval -11.85] } 13... Nxc6 { [%eval -9.26] } 14. Qxd8 { [%eval -9.72] } 14... Rxd8 { [%eval -9.03] } 15. Rad1 { [%eval -10.36] } 0-1
+
+
