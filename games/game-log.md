@@ -25,6 +25,12 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1412 | WIN | White | Alexandr1955 (1557) | *pending* |
+| 1411 | WIN | White | slash_baik (1677) | *pending* |
+| 1410 | LOSS | White | uucjci (1537) | *pending* |
+| 1409 | WIN | Black | Chessers68 (1500) | *pending* |
+| 1408 | WIN | Black | LordZima (1479) | *pending* |
+| 1407 | WIN | Black | Shyd_Frix (1625) | *pending* |
 | 1406 | LOSS | Black | YetusDeletusMyFetus (1395) | *pending* |
 | 1405 | WIN | Black | iplaychess877 (1627) | *pending* |
 | 1404 | WIN | White | Angen-ghatram (1235) | *pending* |
@@ -219,12 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1215 | LOSS | White | Robsd (1510) | *pending* |
 | 1214 | WIN | White | dtp870 (1500) | *pending* |
 | 1213 | WIN | White | Schachzeus1 (1129) | *pending* |
-| 1212 | WIN | White | Resignation (1419) | *pending* |
-| 1211 | LOSS | Black | Resignation (1413) | *pending* |
-| 1210 | WIN | White | DawidMania (1009) | *pending* |
-| 1209 | WIN | Black | ssj4goku (1043) | *pending* |
-| 1208 | WIN | Black | pappamolla (1354) | *pending* |
-| 1207 | WIN | White | yasinduyash (1387) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
