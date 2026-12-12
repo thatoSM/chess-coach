@@ -25,6 +25,10 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1416 | WIN | White | kaplan-onur (1528) | *pending* |
+| 1415 | WIN | Black | Albin8340 (1527) | *pending* |
+| 1414 | WIN | Black | rockthisland (1548) | *pending* |
+| 1413 | WIN | White | Gva2145 (1511) | *pending* |
 | 1412 | WIN | White | Alexandr1955 (1557) | *pending* |
 | 1411 | WIN | White | slash_baik (1677) | *pending* |
 | 1410 | LOSS | White | uucjci (1537) | *pending* |
@@ -221,10 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1219 | WIN | Black | Arinka2702 (1164) | *pending* |
 | 1218 | WIN | White | Witless_darin (960) | *pending* |
 | 1217 | LOSS | Black | AZakaria82 (1482) | *pending* |
-| 1216 | LOSS | Black | Vince20100 (1413) | *pending* |
-| 1215 | LOSS | White | Robsd (1510) | *pending* |
-| 1214 | WIN | White | dtp870 (1500) | *pending* |
-| 1213 | WIN | White | Schachzeus1 (1129) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
