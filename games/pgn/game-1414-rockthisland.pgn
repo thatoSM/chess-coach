@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/9F3142TY"]
+[Date "2026.12.11"]
+[Round "-"]
+[White "rockthisland"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "9F3142TY"]
+[UTCDate "2026.12.11"]
+[UTCTime "13:27:27"]
+[WhiteElo "1548"]
+[BlackElo "1539"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "A45"]
+[Opening "Indian Defense: Tartakower Attack"]
+[Termination "Normal"]
+
+1. d4 { [%eval 0.15] } 1... Nf6 { [%eval 0.15] } 2. g3 { [%eval 0.15] } 2... b6 { [%eval 0.46] } 3. Bg2 { [%eval 0.29] } 3... Nc6 { [%eval 1.01] } 4. d5 { [%eval 0.97] } 4... Bb7 { [%eval 6.53] } 5. dxc6 { [%eval 6.47] } 5... Bxc6 { [%eval 6.5] } 6. Bxc6 { [%eval 6.46] } 6... dxc6 { [%eval 6.59] } 7. Nc3 { [%eval 5.98] } 7... Qxd1+ { [%eval 6.05] } 8. Nxd1 { [%eval 5.81] } 8... g6 { [%eval 5.97] } 9. Nf3 { [%eval 5.87] } 9... Bg7 { [%eval 6.11] } 10. O-O { [%eval 5.73] } 10... Ne4 { [%eval 5.66] } 11. Nc3 { [%eval 4.5] } 11... Nxc3 { [%eval 4.53] } 12. bxc3 { [%eval 4.53] } 12... O-O-O { [%eval 4.52] } 13. Bb2 { [%eval 4.63] } 13... Rd5 { [%eval 4.58] } 14. Rab1 { [%eval 4.15] } 14... Rc5 { [%eval 4.27] } 15. Ba3 { [%eval 3.3] } 15... Ra5 { [%eval 2.82] } 16. Bxe7 { [%eval 1.32] } 16... h6 { [%eval 1.3] } 17. Nd4 { [%eval 1.33] } 17... Rxa2 { [%eval 1.41] } 18. Nxc6 { [%eval 1.26] } 18... Kd7 { [%eval 1.33] } 19. Nb4 { [%eval 1.23] } 19... Ra4 { [%eval 1.08] } 20. Nd5 { [%eval 0.89] } 20... Ke6 { [%eval 1.07] } 21. Rbd1 { [%eval 0.23] } 21... c6 { [%eval 0.33] } 22. Bf6 { [%eval 0.08] } 22... Bxf6 { [%eval 0.0] } 23. Nxf6 { [%eval -0.04] } 23... Kxf6 { [%eval 0.0] } 24. Rd6+ { [%eval 0.02] } 24... Kg7 { [%eval 0.0] } 25. Rxc6 { [%eval 0.04] } 25... Rd8 { [%eval 0.17] } 26. e4 { [%eval -0.2] } 26... Rxe4 { [%eval -0.31] } 27. f3 { [%eval -2.83] } 27... Re2 { [%eval -2.59] } 28. Rc7 { [%eval -7.3] } 28... Rdd2 { [%eval -7.22] } 29. Rxa7 { [%eval #-3] } 29... Rg2+ { [%eval #-2] } 30. Kh1 { [%eval #-2] } 30... Rxh2+ { [%eval #-1] } 31. Kg1 { [%eval #-1] } 31... Rdg2# { [%eval #0] } 0-1
+
+

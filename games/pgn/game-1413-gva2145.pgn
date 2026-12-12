@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/nu2KXJFM"]
+[Date "2026.12.11"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Gva2145"]
+[Result "1-0"]
+[GameId "nu2KXJFM"]
+[UTCDate "2026.12.11"]
+[UTCTime "13:14:39"]
+[WhiteElo "1533"]
+[BlackElo "1511"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "B03"]
+[Opening "Alekhine Defense"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... Nf6 { [%eval 0.68] } 2. e5 { [%eval 0.53] } 2... Nd5 { [%eval 0.51] } 3. d4 { [%eval 0.53] } 3... c5 { [%eval 1.52] } 4. dxc5 { [%eval 1.51] } 4... e6 { [%eval 1.32] } 5. c4 { [%eval 1.07] } 5... Nc7 { [%eval 1.98] } 6. Nd2 { [%eval 1.26] } 6... Bxc5 { [%eval 1.37] } 7. Ne4 { [%eval 1.09] } 7... b6 { [%eval 2.56] } 8. Nxc5 { [%eval 2.58] } 8... bxc5 { [%eval 2.54] } 9. Qg4 { [%eval 2.53] } 9... O-O { [%eval 2.76] } 10. Bh6 { [%eval 0.74] } 10... Kh8 { [%eval #1] } 11. Qxg7# 1-0
+
+
