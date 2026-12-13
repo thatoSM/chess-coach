@@ -25,6 +25,11 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1421 | WIN | White | kamisafter (1694) | *pending* |
+| 1420 | WIN | White | abdoubelhamra (1533) | *pending* |
+| 1419 | DRAW | Black | Terrifi3ed (1500) | *pending* |
+| 1418 | WIN | Black | PR_PRAVINRAGHAV (1500) | *pending* |
+| 1417 | WIN | Black | SripadmanabhV (1570) | *pending* |
 | 1416 | WIN | White | kaplan-onur (1528) | *pending* |
 | 1415 | WIN | Black | Albin8340 (1527) | *pending* |
 | 1414 | WIN | Black | rockthisland (1548) | *pending* |
@@ -220,11 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1224 | LOSS | White | NARAYINI (1378) | *pending* |
 | 1223 | WIN | White | madiar1960 (1343) | *pending* |
 | 1222 | LOSS | White | qwerty895 (1301) | *pending* |
-| 1221 | LOSS | Black | solalehkazemzadeh (1383) | *pending* |
-| 1220 | LOSS | Black | chess-60 (1303) | *pending* |
-| 1219 | WIN | Black | Arinka2702 (1164) | *pending* |
-| 1218 | WIN | White | Witless_darin (960) | *pending* |
-| 1217 | LOSS | Black | AZakaria82 (1482) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
