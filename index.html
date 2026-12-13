@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opening repertoire drill</title>
+<meta name="claude:search" content="A chess opening trainer. You play your own repertoire moves against realistic replies, with a move panel, eval bar, missed-move review, spaced repetition, calculation puzzles and endgame practice. Looks like a Chessreps-style drill board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0EC; --panel:#FFFFFF; --ink:#1E2A30; --muted:#5B6970; --line:#D3D8D4;
+  --sq-light:#DCE3E6; --sq-dark:#8FA6B3; --brass:#B8892B; --good:#2F8A55; --bad:#C0443B;
+  --hint:rgba(184,137,43,.55); --last:rgba(184,137,43,.30);
+  --btn:#1E2A30; --btn-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161C20; --panel:#1F272C; --ink:#E6EBEC; --muted:#9AA8AE; --line:#2F3A40;
+    --sq-light:#B9C6CC; --sq-dark:#5F7C8C; --btn:#E6EBEC; --btn-ink:#161C20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161C20; --panel:#1F272C; --ink:#E6EBEC; --muted:#9AA8AE; --line:#2F3A40;
+  --sq-light:#B9C6CC; --sq-dark:#5F7C8C; --btn:#E6EBEC; --btn-ink:#161C20;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:18px;padding:12px 10px 32px}}
+.boardcol{min-width:0}
+.board{position:relative;width:100%;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sq.l{background:var(--sq-light)} .sq.d{background:var(--sq-dark)}
+.sq.last::before{content:"";position:absolute;inset:0;background:var(--last)}
+.sq.sel::before{content:"";position:absolute;inset:0;background:var(--hint)}
+.sq.hint::after,.sq.hint.tdot::after,.sq.hint.tcap::after{content:"";position:absolute;left:3px;top:3px;right:3px;bottom:3px;width:auto;height:auto;border:3px solid var(--brass);border-radius:4px;background:none}
+.sq.bad::before{content:"";position:absolute;inset:0;background:rgba(192,68,59,.5)}
+.sq.good::before{content:"";position:absolute;inset:0;background:rgba(47,138,85,.45)}
+.dot{position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(30,42,48,.28);pointer-events:none}
+.ring{position:absolute;inset:4%;border-radius:50%;border:5px solid rgba(30,42,48,.28);pointer-events:none}
+.coord{position:absolute;font-size:11px;font-weight:600;opacity:.75;pointer-events:none}
+.coord.f{right:4px;bottom:1px} .coord.r{left:4px;top:1px}
+.sq.l .coord{color:var(--sq-dark)} .sq.d .coord{color:var(--sq-light)}
+.pc{position:relative;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans","Apple Symbols",serif;font-size:min(9.2vw,62px);line-height:1;pointer-events:none;z-index:1}
+.pc .fill,.pc .edge{display:block}
+.pc .edge{position:absolute;inset:0}
+.pc.w .fill{color:#FAFAF7} .pc.w .edge{color:#1B1B1B}
+.pc.b .fill{color:#1B1B1B} .pc.b .edge{color:#1B1B1B}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-55%)}
+.side{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+h1{font-size:28px;line-height:1.15;margin:0 0 2px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.status{font-size:18px;font-weight:600;min-height:54px;margin:4px 0 12px}
+.status.good{color:var(--good)} .status.bad{color:var(--bad)}.status.warn{color:#6b4e00;background:#ffefb0;border-radius:6px;padding:6px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;font-size:15px;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+button.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.moves{margin:16px 0 0;font-size:15px;color:var(--muted);min-height:24px;word-spacing:2px}
+.moves b{color:var(--ink);font-weight:600}
+.tip{margin:-6px 0 12px;font-size:14px;color:var(--muted);visibility:hidden}.tip.show{visibility:visible}
+.why{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--good) 10%,transparent);border:1px solid color-mix(in srgb,var(--good) 35%,transparent);display:none}
+.why.show{display:block}#whyText{white-space:pre-line}#planText{display:block}#whyText.veil{filter:blur(7px);cursor:pointer;user-select:none}.whytap{display:none;font-size:13px;color:var(--muted);margin-top:4px}.why.veiled .whytap{display:block}.recall{display:flex;gap:6px;align-items:center;margin-top:10px}.why strong{display:block;margin-bottom:2px}
+.moves button.mv{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:1px 3px;border-radius:4px;cursor:pointer}
+.moves button.mv.on{background:color-mix(in srgb,var(--brass) 25%,transparent)}
+.plan{margin-top:14px;padding:12px 14px;border-left:4px solid var(--brass);background:color-mix(in srgb,var(--brass) 10%,transparent);border-radius:0 8px 8px 0;display:none}
+.plan.show{display:block}
+.plan strong{display:block;margin-bottom:2px}
+.playon{margin:10px 0 0}.playon a{color:var(--ink);font-weight:600}.small{color:var(--muted);font-size:13px}
+.picker{margin-top:16px}
+.picker h2{font-size:17px;margin:0 0 4px}
+.picker p{color:var(--muted);font-size:14px;margin:0 0 10px}
+.grp{margin:10px 0 4px;font-weight:600;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+label.opt{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px}
+label.opt input{accent-color:var(--brass);width:17px;height:17px;margin:0}
+label.opt{flex-wrap:wrap}label.opt .nm{flex:1}label.opt .dots{flex-basis:100%;display:flex;flex-wrap:wrap;gap:3px;padding-left:25px}
+.dt{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);opacity:.6}
+.dt.ok{background:var(--good);border-color:var(--good);opacity:1}.dt.no{background:var(--bad);border-color:var(--bad);opacity:1}
+.pgrp{border-top:1px solid var(--line)}.pgrp>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 0;font-weight:600;font-size:15px}.pgrp>summary::-webkit-details-marker{display:none}.pgrp>summary::before{content:"\25B8";color:var(--brass);width:12px}.pgrp[open]>summary::before{content:"\25BE"}.pgt{flex:1;min-width:0}.pgn{font-weight:500;font-size:13px;color:var(--muted)}.pgn b{color:var(--ink)}.pgrp .opts{padding-bottom:12px}.more{font-size:12px;color:var(--muted);margin-left:4px}.coretog{margin:0 0 10px;border-color:var(--brass)}.coretog .nm{font-size:14px;line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 8px}.legend span{display:inline-flex;gap:5px;align-items:center}
+.score{display:flex;gap:18px;color:var(--muted);font-size:14px;margin-top:12px}
+.score b{color:var(--ink)}
+.quick{margin-top:10px}
+.quick button{font-size:13px;padding:5px 10px}
+.modes{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.modes-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mode{border:0;background:none;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.sq-on{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
+.mode.on{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.themebtn{margin-left:auto;font-size:13px;padding:6px 10px}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.mrow:first-of-type{border-top:0}.mrow h3{margin:0;font-size:16px}.mbar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.mbar i{display:block;height:100%;background:var(--good)}.mmeta{grid-column:1/-1;font-size:13px;color:var(--muted)}.mtot{font-size:28px;font-weight:700;margin:4px 0}.mlead{border-left:3px solid var(--brass);padding-left:10px}
+.wrap.solo{grid-template-columns:minmax(0,720px);justify-content:center}
+.big{font-size:56px;font-weight:700;letter-spacing:.02em;line-height:1.1;margin:6px 0 4px}
+.bar{display:inline-block;width:64px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--good)}
+.stn{font-size:13px;color:var(--muted);min-width:42px;text-align:right}
+.due{font-size:14px;color:var(--muted);margin:0 0 10px}
+.fc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 14px;min-height:150px}
+.fc-tag{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--brass);font-weight:700;margin-bottom:6px}
+.fc-q{font-size:19px;font-weight:600}
+.fc-a{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:17px}
+.fld{display:block;font-size:14px;font-weight:600;margin:0 0 10px}
+.fld input,.fld textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.sq.tdot::after{content:"";position:absolute;left:37%;top:37%;width:26%;height:26%;border-radius:50%;background:rgba(30,42,48,.3)}
+.sq.tcap::after{content:"";position:absolute;inset:4%;border-radius:50%;border:4px solid rgba(30,42,48,.3)}
+.optlist{display:flex;flex-direction:column;gap:8px}.opt-btn{text-align:left;white-space:normal;line-height:1.35;padding:10px 12px}
+.opt-btn.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent)}.opt-btn.wrong{border-color:#c0443b;background:rgba(192,68,59,.15)}
+.eglist{display:flex;flex-wrap:wrap;gap:8px}.egbtn.ok{border-color:var(--good)}.egbtn.no{border-color:#c0443b}
+.bdg{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;font-size:12px;line-height:18px;background:var(--bad);color:#fff;text-align:center}
+.bdg:empty{display:none}
+.leak{margin:0 0 10px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--brass) 12%,transparent);font-size:14px}
+.streak{font-size:15px;color:var(--muted);margin:0 0 12px}.streak b{color:var(--ink);font-size:20px}
+.drow{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin:8px 0}.drow .mbar{grid-column:auto}
+.drow.done span:last-child{color:var(--good);font-weight:700}
+.scphase{display:flex;gap:6px;margin:0 0 8px}.scphase span{flex:1;text-align:center;padding:6px 4px;border-radius:8px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.scphase span.on{border-color:var(--brass);color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--brass) 14%,transparent)}.scphase span.ok{color:var(--good);border-color:var(--good)}.scphase span.no{color:var(--bad);border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}.chip{padding:3px 9px;border-radius:12px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--good) 18%,transparent);border:1px solid var(--good)}
+.chip.miss{background:color-mix(in srgb,var(--bad) 15%,transparent);border-color:var(--bad)}.chip.mate{outline:2px solid var(--brass)}
+.sq.found::after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--good);opacity:.75}.sq.missed::after{content:"";position:absolute;inset:6%;border-radius:50%;border:4px solid var(--bad)}
+.autotog{display:inline-flex;align-items:center;gap:5px;margin-left:auto;cursor:pointer}.autotog input{accent-color:var(--brass);width:16px;height:16px;margin:0}
+#syncSt{margin-left:10px!important}
+#autoBar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+#autoBar .ab-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#abTxt{flex:1;min-width:0;font-weight:600}.ab-btns{display:flex;gap:8px}
+#abFill{position:absolute;left:0;top:0;height:3px;background:var(--brass);width:0}
+@media (prefers-reduced-motion: reduce){#abFill{display:none}}
+#cKinds .blindbtn{font-weight:700;border-color:var(--brass)}
+
+/* ===== Layout v2: board stays in view, notes shown in full ===== */
+:root{--navh:58px;--bw:min(600px,max(340px,calc(100vh - var(--navh) - 40px)))}
+.wrap{max-width:1380px;grid-template-columns:var(--bw) minmax(0,1fr);gap:28px;padding:20px 24px 48px}
+.boardcol{position:sticky;top:calc(var(--navh) + 16px);width:var(--bw)}
+.pc{font-size:calc(var(--bw) * .103)}
+@media (max-width:860px){
+  :root{--bw:calc(100vw - 20px)}
+  .wrap{grid-template-columns:1fr;padding:12px 10px 32px}
+  .boardcol{position:relative;top:0;width:100%}
+}
+.board{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(20,30,36,.14)}
+.card{border-radius:14px;padding:22px 24px;box-shadow:0 1px 2px rgba(20,30,36,.05),0 6px 20px rgba(20,30,36,.05)}
+.status{min-height:0;margin:8px 0 14px}
+.side .card+.card{margin-top:18px}
+.modes{backdrop-filter:saturate(1.2) blur(6px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.modes-in{max-width:1380px;padding:9px 24px}
+#autoBar .ab-in{max-width:1380px}
+/* structured plan */
+.plan{padding:16px 18px;border-radius:0 12px 12px 0}
+.plan>strong{font-size:16px;margin-bottom:12px;line-height:1.35}
+.pgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@container plan (min-width:520px){.pgrid{grid-template-columns:1fr 1fr}.ps.wide{grid-column:1/-1}}
+.plan{container:plan/inline-size}
+.ps{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.pl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.pl small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12px;margin-left:4px}
+.ps p{margin:0;font-size:15px;line-height:1.55}
+.ps p+p{margin-top:6px}
+.psteps{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.psteps li{display:flex;gap:7px;align-items:baseline;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--brass) 9%,transparent);font-size:14.5px;line-height:1.4}
+.psteps b{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--brass);color:#fff;font-size:12px}
+.pitems{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pitems li{display:flex;gap:8px;font-size:15px;line-height:1.5}
+.pitems li>b{flex:none;width:20px;color:var(--brass)}
+.ps.warn{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 6%,var(--panel))}
+.ps.warn .pl{color:var(--bad)}
+.ps.hook{border-style:dashed;border-color:var(--brass)}
+.ps.hook p{font-size:17px;font-weight:600}
+.playon{margin:14px 0 0}
+/* ===== Spar ===== */
+.spopts{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:0 0 6px}
+.splab{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.spopts .row{gap:6px}.spopts button{font-size:13px;padding:5px 10px}
+@media (max-width:480px){.spopts{grid-template-columns:1fr;gap:4px}.spopts .row{margin-bottom:6px}}
+.clocks[hidden]{display:none}
+.mplan{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:15px;line-height:1.45}
+.mplan>span:nth-child(odd){font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.mplan .focus{font-weight:600}
+@media (max-width:480px){.mplan{grid-template-columns:1fr;gap:2px}.mplan>span:nth-child(odd){padding-top:8px}}
+.mentor{margin:0 0 12px;padding:12px 14px;border-left:4px solid var(--brass);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--brass) 10%,var(--panel));font-size:15px;line-height:1.5;white-space:pre-line}
+.mentor b{display:block;margin-bottom:4px;white-space:normal}
+.elorow{align-items:center;gap:10px}.elorow input{flex:1;min-width:140px;accent-color:var(--brass)}.elorow b{min-width:90px;font-variant-numeric:tabular-nums}
+#spLine{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%}
+.sphrow span+span{font-size:11.5px}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.clk{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}
+.clk span{font-size:13px;color:var(--muted)}.clk b{font-size:22px}
+.clk.run{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent)}
+.clk.low b{color:var(--bad)}
+.spnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:6px 0 12px}
+.spnums div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel)}
+.spnums span{display:block;font-size:12px;color:var(--muted)}.spnums b{font-size:20px;font-variant-numeric:tabular-nums}
+.momlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mom{text-align:left;white-space:normal;line-height:1.4;padding:8px 10px;font-weight:500;display:flex;gap:10px;align-items:baseline}
+.mom i{font-style:normal;flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:9px;color:#fff;background:var(--muted)}
+.mom.leak i{background:var(--brass)}.mom.blun i{background:var(--bad)}
+.mom.on{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 10%,transparent)}
+.sphrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.sphrow div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.sphrow span{display:block;font-size:12px;color:var(--muted)}.sphrow b{font-size:20px;font-variant-numeric:tabular-nums}
+.splast{margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.splast li{padding:4px 0;border-top:1px solid var(--line)}.splast li b{color:var(--ink)}
+.mom.wrong i{background:var(--bad)}.mom.book i{background:var(--ink);color:var(--panel)}.mom.right i{background:var(--good)}
+.rh{font-size:15px;margin:16px 0 4px}
+.clsrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.cl{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:9px;border:1px solid var(--line);color:var(--ink)}
+.cl.great{background:color-mix(in srgb,var(--brass) 25%,transparent);border-color:var(--brass)}
+.cl.best{background:color-mix(in srgb,var(--good) 20%,transparent);border-color:var(--good)}
+.cl.inacc{background:color-mix(in srgb,var(--brass) 10%,transparent)}
+.cl.mist{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.cl.blun{background:color-mix(in srgb,var(--bad) 28%,transparent);border-color:var(--bad)}
+.spgraph{margin:4px 0 6px}.spgraph svg{display:block;width:100%;height:84px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.gmid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}.garea{fill:color-mix(in srgb,var(--good) 16%,transparent);stroke:none}
+.gline{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke}.gat{stroke:var(--brass);stroke-width:2;vector-effect:non-scaling-stroke}
+.gd{stroke:var(--panel);stroke-width:1}.gd.great{fill:var(--brass)}.gd.blun{fill:var(--bad)}.gd.mist{fill:color-mix(in srgb,var(--bad) 60%,var(--muted))}
+.ghit rect{fill:transparent;cursor:pointer}
+.gleg{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:3px}
+.rmoves{display:flex;flex-wrap:wrap;gap:3px 2px;align-items:center;font-size:15px}
+.rno{color:var(--muted);font-size:13px;margin-left:6px}
+.rmv{font:inherit;font-size:14px;font-weight:600;padding:2px 6px;border-radius:5px;border:1px solid transparent;background:none;color:var(--ink)}
+.rmv.opp,.rmv.bk{font-weight:400;color:var(--muted)}
+.rmv.great{background:color-mix(in srgb,var(--brass) 25%,transparent)}.rmv.best{background:color-mix(in srgb,var(--good) 18%,transparent)}
+.rmv.inacc{background:color-mix(in srgb,var(--brass) 10%,transparent)}.rmv.mist{background:color-mix(in srgb,var(--bad) 16%,transparent)}.rmv.blun{background:color-mix(in srgb,var(--bad) 32%,transparent)}
+.rmv.on{border-color:var(--ink)}
+.spdet{margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:15px;line-height:1.5;min-height:48px}
+.glist{display:flex;flex-direction:column;gap:6px}.gitem{text-align:left;white-space:normal;font-weight:400;font-size:14px;line-height:1.4;padding:7px 10px}.gitem.on{border-color:var(--brass)}
+
+/* ===== Layout v3: one screen, like Lichess — board fits the window, the panel scrolls on its own ===== */
+:root{--navh:46px;--gap:24px;--pad:22px;--sidew:clamp(340px,23vw,420px);
+  --availh:calc(100dvh - var(--navh) - 2*var(--pad));
+  --bw:max(300px,min(calc(var(--availh) - 16px),704px,calc(100vw - var(--sidew) - var(--gap) - 2*var(--pad) - 24px)))}
+html,body{height:100%}
+body{overflow:hidden}
+.modes{position:relative;top:0}
+.modes-in{max-width:none;padding:5px 14px;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.modes-in::-webkit-scrollbar{display:none}
+.mode{padding:6px 11px;font-size:15px;white-space:nowrap;flex:none}
+.modes-in>*{flex:none}
+.wrap{max-width:none;height:calc(100dvh - var(--navh));margin:0;padding:var(--pad);
+  grid-template-columns:var(--bw) var(--sidew);gap:var(--gap);justify-content:center;align-items:start}
+.boardcol{position:static;width:var(--bw)}
+.side{height:var(--availh);overflow-y:auto;overscroll-behavior:contain;border-radius:14px;scrollbar-width:thin;scroll-padding-top:8px}
+.side::-webkit-scrollbar{width:8px}.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.wrap.solo{grid-template-columns:minmax(0,760px)}
+.wrap.solo .side{height:calc(100dvh - var(--navh) - 2*var(--pad))}
+/* tighter cards so the task sits at the top */
+.card{padding:14px 18px;border-radius:12px}
+.side .card+.card{margin-top:12px}
+h1{font-size:20px;margin:0}
+.side{font-size:15px}.side .fc-q{font-size:16px}
+.sub{font-size:14px;margin:2px 0 8px}
+.status{font-size:16px;margin:4px 0 10px}
+.leak{margin:0 0 8px;padding:6px 10px;font-size:13.5px}
+.score{margin-top:8px}
+.moves{margin-top:10px}
+.why{margin-top:10px;padding:10px 12px}
+.plan{margin-top:10px}
+button{padding:7px 12px;font-size:14px}
+.streak{margin:0 0 8px}
+/* "How this works" folds */
+details.help{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+details.help>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+details.help>summary::-webkit-details-marker{display:none}
+details.help>summary::before{content:"ⓘ";color:var(--brass);font-weight:700}
+details.help[open]>summary{margin-bottom:6px}
+details.help p,details.help .sub{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+/* Calculate filter chip */
+details.filt{margin:6px 0 8px}
+details.filt>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:baseline;gap:4px;padding:6px 12px;border:1px solid var(--brass);border-radius:18px;font-size:14px}
+details.filt>summary::-webkit-details-marker{display:none}
+details.filt>summary::after{content:"▾";color:var(--brass);margin-left:4px}
+details.filt[open]>summary::after{content:"▴"}
+details.filt #cKinds{margin:10px 0 4px!important;max-height:42vh;overflow-y:auto;padding:2px}
+/* collapsible picker card */
+details.pk>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+details.pk>summary::-webkit-details-marker{display:none}
+details.pk>summary h2{margin:0}
+details.pk>summary h2::before{content:"▸ ";color:var(--brass)}
+details.pk[open]>summary h2::before{content:"▾ "}
+details.pk[open]>summary{margin-bottom:10px}
+/* the auto-next bar sits over the panel's bottom — leave room for it */
+body:has(#autoBar:not([hidden])) .side{padding-bottom:68px}
+#autoBar .ab-in{max-width:none}
+/* phones / tall narrow windows: board on top, panel below scrolls (Lichess mobile) */
+@media (max-width:860px), (max-aspect-ratio:1/1){
+  :root{--pad:8px;--bw:min(calc(100vw - 2*var(--pad)),calc(100dvh - var(--navh) - 270px))}
+  .wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);justify-items:center;gap:8px;padding:var(--pad)}
+  .boardcol{width:var(--bw)}
+  .side{width:100%;max-width:640px;height:100%;min-height:0}
+  .wrap.solo{grid-template-rows:minmax(0,1fr)}
+  .wrap.solo .side{height:100%}
+  .card{padding:12px 14px}
+  .status{font-size:16px}
+}
+
+/* ===== Game mode: while a position is live, only the board, the task and a clock ===== */
+:root[data-board="brown"]{--sq-light:#F0D9B5;--sq-dark:#B58863;--last:rgba(155,199,0,.41);--hint:rgba(20,85,30,.45)}
+#liveClk{display:none;position:sticky;top:0;z-index:3;margin:0 0 10px;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 10px rgba(20,30,36,.08);align-items:center;justify-content:space-between;gap:12px}
+body.live.timed #liveClk{display:flex}
+#liveClk b{font-size:38px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+#liveClk span{font-size:13px;color:var(--muted);text-align:right}
+#liveClk.low b{color:var(--brass)}#liveClk.over{border-color:var(--bad)}#liveClk.over b{color:var(--bad)}
+#liveClk.stop b{color:var(--muted)}
+body.live .bdg,body.live #dCont,body.live #syncSt,body.live .autotog,body.live #themeBtn,body.live #boardBtn,
+body.live details.help,body.live .leak,body.live .score,body.live #cRate,body.live #scRate,
+body.live .side .card.picker,body.live #eListCard,body.live #eCourse,
+body.live .sub:not(#cTag):not(#eTask){display:none!important}
+body.live .mode:not(.on){opacity:.3}
+body.live details.filt:not([open]),body.live #eCats,body.live #ePuz,body.live #ePlay,body.live #eConv,body.live #eHold{opacity:.45;transition:opacity .15s}
+body.live details.filt:hover,body.live #eCats:hover,body.live #ePuz:hover,body.live #ePlay:hover,body.live #eConv:hover,body.live #eHold:hover{opacity:1}
+body.live .modes{transition:opacity .2s}
+#boardBtn{font-size:13px;padding:6px 10px;margin-left:6px}
+
+@media (max-width:860px), (max-aspect-ratio:1/1){
+  body.live .side h1{display:none}
+  #liveClk{padding:4px 12px;margin-bottom:6px}#liveClk b{font-size:26px}
+  .why{margin-top:8px}
+}
+/* empty filters can't be picked */
+.chips:empty{min-height:0}
+#cKinds button:disabled{opacity:.4;cursor:not-allowed}
+</style>
+<style>
+#moves .owed,.moves b.owed,.moves button.mv.owed{color:var(--bad)!important}.owedtxt{color:var(--bad);font-size:14px;font-weight:600}.owecnt{color:var(--bad);font-size:12px;font-weight:700;white-space:nowrap}
+#flagBtn{position:fixed;left:8px;bottom:8px;z-index:25;margin:0;font-size:13px;padding:5px 11px;border-radius:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+body:has(#autoBar:not([hidden])) #flagBtn{bottom:70px}
+@media (max-width:640px){#flagBtn .fl{display:none}#flagBtn{padding:6px 10px}}
+body:not(.flagok) #flagBtn{display:none}
+#flagBtn.saved{background:var(--good,#3a7);color:#fff}
+</style>
+<style>
+@media (max-width:640px) and (max-height:720px){body.live details.filt:not([open]),body.live #eCats,body.live #ePuz,body.live #ePlay,body.live #eConv,body.live #eHold{display:none!important}#subtitle,#spInfo{display:none!important}.side .leak{font-size:12.5px;padding:4px 8px;margin-bottom:6px}}
+@media (max-width:640px){.modes-in{flex-wrap:wrap;overflow-x:visible;padding:3px 4px;gap:2px 2px}.mode{padding:4px 5px;font-size:12.5px}.modes-in .autotog{margin-left:0;font-size:0;gap:3px}.modes-in .autotog::after{content:'Auto';font-size:11px}#syncSt{display:none}#boardBtn,#themeBtn{font-size:0;padding:2px 5px;margin-left:0!important}#boardBtn::before{content:'\25A6';font-size:14px}#themeBtn::before{content:'\25D0';font-size:14px}.bdg{margin-left:3px;min-width:16px;font-size:11px;line-height:16px}.modes-in #flagBtn{position:static;box-shadow:none;font-size:12px;padding:2px 6px;border-radius:8px}}
+</style><link rel="preload" as="script" href="js/01_app.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/02_part.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/03_part.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/04_part.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/05_part.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/06_ckxJs.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/07_sfxJs.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/08_part.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/09_evbarJs.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/10_countMode.js?v=8e4ae5f3"><link rel="preload" as="script" href="e19.js?v=8e4ae5f3"><link rel="preload" as="script" href="t1.js?v=8e4ae5f3"><link rel="preload" as="script" href="egown.js?v=8e4ae5f3"><link rel="preload" as="script" href="eg_glue.js?v=8e4ae5f3"><link rel="preload" as="script" href="backup.js?v=8e4ae5f3"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=8e4ae5f3"><link rel="preload" as="fetch" href="predata.json?v=8e4ae5f3" crossorigin>
+</head>
+<body>
+<nav class="modes" aria-label="Training modes">
+  <div class="modes-in">
+    <button class="mode on" data-mode="daily">Daily set<span class="bdg" id="bd_daily"></span></button>
+    <button class="mode" data-mode="scan">Scan<span class="bdg" id="bd_scan"></span></button>
+    <button class="mode" data-mode="open">Openings<span class="bdg" id="bd_open"></span></button>
+    <button class="mode" data-mode="mg">Middlegames</button>
+    <button class="mode" data-mode="calc">Calculate<span class="bdg" id="bd_calc"></span></button>
+    <button class="mode" data-mode="eg">Endgames<span class="bdg" id="bd_eg"></span></button>
+    <button class="mode" data-mode="count">Count</button>
+    <button class="mode" data-mode="spar">Spar</button>
+    <button class="mode" data-mode="mastery">Mastery</button>
+    <button id="dCont" class="primary" style="font-size:13px;padding:6px 10px" hidden>Daily set: next ›</button>
+    <label class="small autotog"><input type="checkbox" id="autoChk"> Auto-next</label>
+    <span id="syncSt" class="small" style="margin-left:auto" title="Your progress is saved to your Claude account, so it follows you to any device"></span>
+    <button id="boardBtn" class="themebtn" aria-label="Board colours">Board: brown</button>
+    <button id="themeBtn" class="themebtn" style="margin-left:6px" aria-label="Switch light or dark">Light / dark</button>
+  </div>
+</nav><button id="flagBtn" class="themebtn" title="Saves this position so Claude can check it" aria-label="Something is off">&#9873;<span class="fl"> Something&#39;s off</span></button>
+<main class="wrap" id="wrap">
+  <div class="boardcol" id="boardcol">
+    <div class="board" id="board" aria-label="Chess board, you play Black"></div>
+  </div>
+  <div class="side">
+   <div id="mOpen">
+    <div class="card">
+      <h1 id="title">Opening drill</h1>
+      <p class="sub" id="subtitle">Tick lines for either colour. You play the side of the line that comes up.</p>
+      <div class="status" id="status" role="status" aria-live="polite">Press Start to begin.</div>
+      <p class="tip" id="tip">They just moved — what does it attack? Trace the line it opened.</p>
+      <div class="row">
+        <button class="primary" id="startBtn">Start</button>
+        <button id="hintBtn" disabled>Hint</button>
+        <button id="undoBtn" disabled>Restart line</button>
+        <button id="suShowBtn" hidden>Show the setup</button>
+        <button id="missBtn" title="Only the moves you missed and still owe">Moves you missed</button>
+      </div>
+      <div class="why" id="why"><strong id="whyTitle"></strong><span id="whyText"></span><span class="whytap">Say the reason out loud first — which step, and what it does on the board — then tap to check.</span></div>
+      <label class="small recall"><input type="checkbox" id="recallChk"> Say why first (hide each note until I tap it)</label>
+      <div class="moves" id="moves"></div>
+      <div class="small" id="rwRow" style="margin:6px 0" hidden><label>Go back to: <select id="rwSel" style="font:inherit;max-width:60%"></select></label> <button id="rwBtn" type="button">Go back here</button> <button id="rwOne" type="button">Take back 1 move pair</button></div>
+      <p class="small" id="movesHint" hidden>Tap any of your moves above to reread why it was played.</p>
+      <div class="plan" id="plan"><strong id="planTitle">Plan</strong><span id="planText"></span><p class="playon"><a id="playOn" target="_blank" rel="noopener">Play on from here against the computer on Lichess</a><br><span class="small" id="playHint">In the Lichess window: choose Black, level 3–4, then after the game press “Request a computer analysis” to see any blunders.</span></p></div>
+      <div class="score"><span>Lines finished: <b id="sDone">0</b></span><span>Clean (no mistakes): <b id="sClean">0</b></span></div>
+    </div>
+    <details class="card picker pk" id="pkBox"><summary><h2>Lines to drill</h2><span class="small" id="pkNow"></span></summary>
+      <label class="opt coretog"><input type="checkbox" id="coreChk"><span class="nm"><b>Core lines only</b> (recommended) — each group shows just its most common lines: what real opponents play about 80% of the time, 6–12 lines. Untick to see every line.</span></label>
+      <div class="row quick">
+        <button id="openAllBtn">Open / close all</button>
+        <button id="allBtn">Tick all</button>
+        <button id="blackBtn">All Black lines</button>
+        <button id="whiteBtn">All White lines</button>
+        <button id="noneBtn">Clear</button>
+        <button id="resetBtn">Reset stats</button>
+      </div>
+      <details class="help"><summary>How the picker works</summary><p>Tick the groups you're working on. Tap a heading to open or close it. <b>Each dot is one variation</b>: green = clean last time, red = mistake or hint. Red ones come back first, then new ones, most likely first. Every line lives in exactly one group.</p>
+      <div class="legend"><span><i class="dt ok"></i>clean last time</span><span><i class="dt no"></i>mistake or hint last time</span><span><i class="dt"></i>not played yet</span></div></details>
+      <div id="picker"></div>
+    </details>
+   </div>
+
+   <div id="mSquares" hidden>
+    <div class="card">
+      <h1>Squares</h1>
+      <p class="sub">Tap the square named below as fast as you can. 30 seconds. Knowing square names instantly makes reading moves, notes and analysis much faster.</p>
+      <div class="big" id="sqTarget">—</div>
+      <div class="status" id="sqStatus" role="status" aria-live="polite">Press Start.</div>
+      <div class="row">
+        <button class="primary" id="sqStart">Start</button>
+        <button id="sqW">As White</button>
+        <button id="sqB">As Black</button>
+        <button id="sqCoords">Coordinates: off</button>
+      </div>
+      <div class="score"><span>Score: <b id="sqScore">0</b></span><span>Time: <b id="sqTime">30</b>s</span><span>Best (this view): <b id="sqBest">0</b></span></div>
+      <p class="small" style="margin-top:12px">Practise both: “As White” has a1 bottom-left, “As Black” turns the board so a1 is top-right. Each view keeps its own best score. Aim for 20+ in both.</p>
+    </div>
+   </div>
+
+   <div id="mPlans" hidden>
+    <div class="card">
+      <h1>Key squares</h1>
+      <p class="sub" id="ksTag"></p>
+      <div class="fc-q" id="ksQ" style="margin-bottom:12px"></div>
+      <div class="status" id="ksStatus" role="status" aria-live="polite">Tap a square on the board.</div>
+      <div class="why" id="ksWhy"><strong>Why</strong><span id="ksExpl"></span></div>
+      <div class="row" style="margin-top:14px">
+        <button class="primary" id="ksNext">Next position</button>
+      </div>
+      <div class="score"><span>Known: <b id="ksKnown">0</b> / <b id="ksTotal">0</b></span></div>
+      <p class="small" style="margin-top:12px">These are the squares and targets that decide your openings, plus the exact moments from your own games. Knowing them by sight lets you play the right plan fast when the clock is low. Ones you get wrong come back first.</p>
+    </div>
+   </div>
+
+   <div id="mDaily">
+    <div class="card">
+      <h1>Daily set</h1>
+      <details class="help"><summary>How the Daily set works</summary><p class="sub">28 exercises, aimed at what your last 200 games show (checked 4 Dec 2026, rapid and classical): 58% of your 2+ pawn drops let them answer with a check or capture, and in 12 of 20 sampled drops where the best move was quiet, the threat was already on the board before you moved. Leak #1 fell again (41% of games where you got winning). So: 7 Their threats (including the exact positions from your own games), 2 from <b>What cost you games</b>, 4 Blind positions, 4 Scans, 2 Busy middlegames, 2 Caro middlegames (your Caro had more games that were fine at move 12 and then lost than any other opening, and it is where ...Qa5+ keeps being missed), 1 Early sac mate, then 2 opening variations, 2 endgame course positions and 2 endgame puzzles. Blind positions give no theme and no hints, and 1 in 5 has no tactic at all, like a real game. Press <b>Next</b>, solve it, then come back here. New positions are picked a little above your drill rating, so the set gets harder as you get better; positions you get wrong come back tomorrow, then after 3 and 7 days.</p></details>
+      <div class="leak"><b>What your last 200 games show:</b> the move that turned the game was usually not a missed tactic of yours. It was their threat, already on the board, or a piece of yours left loose (117 times they simply took an undefended piece). Today's Their threats positions are those moments from your own games.</div>
+      <div class="streak" id="dStreak"></div>
+      <div class="small" id="dRates" style="margin:-6px 0 10px"></div>
+      <div class="row" style="margin:4px 0 10px"><button class="primary" id="dNext">Next</button></div>
+      <div id="dRows"></div>
+      <p class="small" id="dMsg" style="margin-top:10px"></p>
+      <div class="why show" id="dTip" style="margin-top:14px"><strong id="dTipQ"></strong><span id="dTipA"></span></div>
+    </div>
+   </div>
+
+   <div id="mScan" hidden>
+    <div class="card">
+      <h1>Scan</h1>
+      <details class="help"><summary>How Scan works</summary><p class="sub">The habit behind Leak #1. Positions from your own games. Don't look for the best move — find <b>every</b> forcing move, in the order strong players check them. Tap a piece, then the square it goes to. Press <b>Done</b> when you think you have them all.</p></details>
+      <div class="scphase" id="scPhase"></div>
+      <div class="status" id="scStatus" role="status" aria-live="polite"></div>
+      <div class="chips" id="scChips"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="scDone">Done</button><button id="scNext">Next position</button></div>
+      <div class="why" id="scWhy"><strong>Result</strong><span id="scRes"></span></div>
+      <p class="streak" id="scRate" style="margin-top:10px"></p>
+      <div class="score"><span>Mastered: <b id="scKnown">0</b> / <b id="scTotal">0</b></span><span>Best clean time: <b id="scBest">—</b></span></div>
+    </div>
+   </div>
+
+   <div id="mMastery" hidden>
+    <div class="card">
+      <h1>Mastery</h1>
+      <details class="help"><summary>How mastery works</summary><p class="sub">A position, line, ending, structure or card counts as mastered the first time you get it right with no mistakes, no hints and in good time — it then leaves practice, so you keep getting new positions. Right but slow: it comes back once, 7 days later. A mistake: it waits until tomorrow (so you solve it, not remember it), then comes back after 3 days and after 7 days; three clean solves and it is mastered. Mastered items leave daily practice and come back after 30 days as a spot check; fail the spot check and it goes back into practice.</p></details>
+      <div class="mtot" id="mTotal"></div>
+      <div class="small" id="mTotalSub"></div>
+      <div class="row" style="margin-top:10px"><button id="mCopy">Copy summary for weekly update</button></div><p class="small" id="mCopied" style="margin-top:6px"></p>
+    </div>
+    <div class="card picker">
+      <h2>By aspect</h2>
+      <div id="mList"></div>
+      
+      <p class="small" style="margin-top:8px">Progress is saved in this browser on this device only.</p>
+    </div>
+   </div>
+
+   <div id="mSpar" hidden>
+    <div class="card">
+      <h1>Spar</h1>
+      <details class="help"><summary>How Spar works</summary><p class="sub">Your mentor sets up every game: the opponent’s strength, the line, the clock and what to focus on. You just play. Afterwards every move is checked at depth 22, and the mentor tells you where you went wrong, where you went right, and the one thing to fix next game.</p></details>
+      <p class="leak">Every move: <b>mate?</b> → <b>checks</b> → <b>captures</b> → then <b>their threats</b>. No hints during the game, same as Lichess.</p>
+      <div class="clocks" id="spClocks" hidden><div class="clk" id="spClkThem"><span>Stockfish</span><b>10:00</b></div><div class="clk" id="spClkMe"><span>You</span><b>10:00</b></div></div>
+      <div class="status" id="spStatus" role="status" aria-live="polite">Loading Stockfish…</div>
+      <div class="row">
+        <button class="primary" id="spNew">Start the game</button>
+        <button id="spAgain" disabled>Rematch this line</button>
+        <button id="spResign" disabled>Resign</button>
+      </div>
+      <div class="moves" id="spMoves"></div>
+      <div class="mplan" id="spPlan"></div>
+      <div class="why" id="spRev"><strong id="spRevT">Game check</strong><div id="spRevBody"></div></div>
+      <div class="row" id="spRevBtns" style="margin-top:12px" hidden>
+        <button id="spBack">Final position</button>
+        <button id="spFromHere" hidden>Replay from this position</button>
+        <button id="spPgn">Copy game (PGN)</button>
+      </div>
+      <p class="small" id="spPgnMsg"></p>
+    </div>
+    <div class="card picker">
+      <h2>Your spar record</h2>
+      <div id="spHist"></div>
+      <details class="help"><summary>How the mentor sets games up</summary><p class="small" style="margin-top:10px">How the mentor sets games up: the opponent is Stockfish 19 at 50 Elo above your Spar rating (Stockfish’s own calibrated strength limit, 1320 to 3190). Your Spar rating started at your Lichess rapid rating (1355) and moves after every game, so the opponent always stays just above you. The engine scale is not identical to Lichess, which is why the rating corrects itself from your results. Lines come from your ticked lines (or your whole repertoire if none are ticked): variations you got wrong first, weighted by how often you meet them in real games. Clock is 10+5, like your rated games. The game check runs full-strength Stockfish 19 at depth 22 on every position after the book, in a second engine, so you can start your next game while it runs. Every mistake also goes into Calculate under <b>Spar mistakes</b>. For a deeper look, copy the game and paste it at <b>lichess.org/paste</b>.</p></details>
+    </div>
+   </div>
+
+   <div id="mMg" hidden>
+    <div class="card">
+      <h1>Middlegames</h1>
+      <p class="sub">Grouped by the openings you play. For each: the structure and plan first, then positions to play from it, then the positions from your own games.</p>
+      <div class="row quick" id="mgSecs" style="margin:0 0 10px"></div>
+      <div id="mgBody"></div>
+    </div>
+   </div>
+   <div id="mCalc" hidden>
+    <div class="card">
+      <h1>Calculate</h1>
+      <p class="sub" id="cTag"></p>
+      <details class="filt" id="cFilt"><summary>Filter: <b id="cKindNow">All</b><span class="small"> — change</span></summary><div class="row quick" id="cKinds" style="margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px"><button data-k="blind" class="blindbtn">Blind (no hints)</button><button data-k="spar">Spar mistakes</button><button data-k="all">All</button><button data-k="tactic">Tactics</button><button data-k="quiet">Quiet moves</button><button data-k="threat">Their threats</button><button data-k="sac">Sacrifices</button><button data-k="busy">Busy middlegames</button><button data-k="eg">Your endgames</button><button data-k="conv">Convert</button><button data-k="mate">Mating patterns</button><button data-k="motif">Motifs</button><button data-k="ld">Long diagonal</button><button data-k="theirtrap">Their traps</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">From your openings (ideas 3+ moves deep)</div><button data-k="opcalc">Deep calculation (120)</button><button data-k="trig">Setup triggers (250)</button><button data-k="opbril">Brilliant moves in your openings (236)</button><button data-k="optrap_win">Deep traps you can win (80)</button><button data-k="offbook">Off-book surprises (26)</button><button data-k="optrap_lose">Deep traps against you (2)</button><button data-k="space">Space (pawn advances) (5)</button><button data-k="proph">Prophylaxis</button><button data-k="possac">Positional sacrifices</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Harder positions (Lichess puzzles rated 2000–2800, checked by Stockfish)</div><button data-k="lc2000">Long calculation (746)</button><button data-k="eg2000">Endgames, advanced (435)</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">What cost you games (your last 200 games, the move that turned each game)</div><button data-k="mine" class="blindbtn">All of them (230)</button><button data-k="pat_threat">Their threat was already there (111)</button><button data-k="pat_loose">Loose pieces (67)</button><button data-k="pat_forcing">Missed your forcing move (36)</button><button data-k="pat_ahead">While winning (129)</button><button data-k="pat_eg">Endgame slips (76)</button><button data-k="pat_e5mid">1...e5 middlegames (White) (65)</button><button data-k="pat_alapin">Alapin middlegames (15)</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Early mates (moves 1–16)</div><button data-k="earlymate" class="blindbtn">Early sac mates (375)</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Sacrifice patterns (Greek gift and relatives)</div><button data-k="greek">Greek gift (Bxh7+)</button><button data-k="lasker">Double bishop sac</button><button data-k="f7sac">f7/f2 sacrifice</button><button data-k="shield">Destroy the pawn shield (Bxh6)</button><button data-k="rooksac">Rook sac on the king</button><button data-k="nsac">Knight sac (Nd5/Nf5)</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Named tactics (Lichess puzzles 1300–1900)</div><button data-k="defender">Remove the defender</button><button data-k="deflect">Deflection</button><button data-k="decoy">Decoy</button><button data-k="zw">Zwischenzug</button><button data-k="interf">Interference</button><button data-k="xray">X-ray</button><button data-k="clear">Clearance</button><button data-k="trapped">Trapped pieces</button><button data-k="save">Save the game</button><button data-k="vis">Long lines</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Strategy (your games + puzzles)</div><button data-k="plans">Plans</button><button data-k="exsac">Exchange sacrifice</button><button data-k="rulebreak">Break the pawn rules</button><button data-k="initiative">Punish slow development</button><button data-k="oppcastle">Opposite-side castling</button><button data-k="prophy">Prophylaxis</button><button data-k="rooks">Rooks: open files &amp; 7th</button><button data-k="improve">Improve a piece</button><button data-k="outpost">Outposts</button><button data-k="break">Pawn breaks</button><button data-k="king">Active king</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Endgames with many pawns</div><button data-k="egp">Endgame puzzles (504)</button><button data-k="rookeg">Rook endings</button><button data-k="bneg">Bishop vs knight</button><button data-k="qeg">Queen endings</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Harder tier (aimed at your puzzle rating)</div><button data-k="hard">Harder 1450–1850 (300)</button><button data-k="desp">Desperado (30)</button><button data-k="elite">Elite 1850–2950 (658)</button><button data-k="qpz">Quiet-move puzzles (60)</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Your Caro-Kann middlegames</div><button data-k="caromid">Caro middlegames (128)</button><div class="small" style="flex-basis:100%;margin:8px 0 2px">Judgement from your last 200 games</div><button data-k="crit">Critical moments (60)</button><button data-k="surprise">Early mistakes (moves 1–12) (40)</button><button data-k="trade">Trade or not? (40)</button><button data-k="bishop">Bishop vs knight (30)</button><button data-k="imbal">Imbalances (10)</button><button data-k="minority">Minority attack</button><button data-k="moveorder">Move-order tricks</button><button data-k="space">Space (7)</button></div></details>
+      <p class="leak">Every move: <b>mate?</b> → <b>checks</b> → <b>captures</b> → then <b>their threats</b>.</p><div class="fc-q" id="cQ" style="margin-bottom:12px"></div>
+      <div class="status" id="cStatus" role="status" aria-live="polite"></div>
+      <div class="row" style="margin-top:4px"><button class="primary" id="cNext">Next position</button></div>
+      <div class="why" id="cWhy"><strong>What happened</strong><span id="cExpl"></span></div>
+      <div class="score"><span>Mastered: <b id="cKnown">0</b> / <b id="cTotal">0</b></span></div>
+      <p class="streak" id="cRate" style="margin-top:10px"></p>
+      <details class="help"><summary>How Calculate works</summary><p class="small" style="margin-top:12px"><b>Blind (no hints):</b> the whole pool mixed, theme hidden until you finish, no piece hint, the answer shown after 2 misses, 1 in 5 positions has no tactic, and your time is shown. Puzzles rated under 1450 are left out. New positions are picked near your drill rating, and the Elite tier (verified Lichess puzzles up to about 2900) means the rating never runs out of harder positions. Use this most — it is the game-like one.</p><p class="small" style="margin-top:8px">Almost every position is from one of your own games, at a moment you went wrong; the Sacrifices filter adds Lichess puzzles because your games have too few. Sacrifices: the best move gives up material. Busy middlegames: 10+ queens, rooks, bishops and knights still on the board, where your data shows you blunder about twice as often once you are winning. Your endgames: 6 or fewer pieces, from your own games. Convert: positions where you were +3 or more and didn’t win cleanly — find a safe move, then play it out against the computer. Long diagonal: a bishop on a1–h8 or h1–a8 decides — it moves along the diagonal, or a piece steps off and unmasks it (your fianchetto families). Mating patterns and Motifs: Lichess puzzles grouped by named pattern (the pattern is named in the explanation after you solve it). Some have a tactic, some have a quiet winning move, and nothing tells you which. Decide, calculate the whole line in your head, then move. Tap a piece, then its square. Any move within about half a pawn of the best is accepted. Positions you miss come back first.</p></details>
+    </div>
+   </div>
+
+   <div id="mEnd" hidden>
+    <div class="card">
+      <h1 id="eTitle">Endgames</h1>
+      <p class="sub" id="eTask">You play against perfect defence from the tablebase.</p>
+      <div class="status" id="eStatus" role="status" aria-live="polite"></div>
+      <div class="row" style="margin-top:4px"><button class="primary" id="eNext">Next ending</button><button id="eShow">Show the method</button><button id="eAgain">Restart</button></div><p class="streak" id="eCourse" style="margin:12px 0 8px"></p><div class="row" id="eCats" style="margin:4px 0 4px;display:flex;flex-wrap:wrap;gap:6px"></div>
+      <div class="row" style="margin-top:8px"><button id="ePuz">Endgame puzzles</button><button id="ePlay">Win your endgames vs Stockfish</button><button id="eConv">Convert vs Stockfish</button><button id="eHold">Hold it vs Stockfish</button></div>
+      <details class="help"><summary>What each button does</summary><p class="small" style="margin-top:8px"><b>Course</b> serves new endings in order: basic mates, king and pawn, rook endings, minor pieces, queen endings, then positions from your own games. Pieces are few, so you learn what each piece and the king can really do. <b>Endgame puzzles</b> are verified Lichess endgame puzzles picked near your drill rating. <b>Win your endgames</b>: real games against Stockfish from endgames you were winning in your own games but didn’t win cleanly. <b>Convert</b>: won endgames from real Lichess games (puzzles rated 1500–2600) — technique: king first, trade pieces not pawns, make a second weakness. <b>Hold it</b>: slightly worse endgames (the moment a real player went wrong, plus ones you lost) — a draw counts. Each position leaves its pile once you beat it.</p></details>
+      <div class="why" id="eWhy"><strong>Method</strong><span id="eMethod"></span></div>
+    </div>
+    <div class="card picker"><h2>Endgames from your openings</h2><p class="small">Endgames you reached in your own games, grouped by opening.</p><div class="row quick" id="egMg"></div></div>
+    <div class="card picker" id="eListCard" hidden>
+      <h2>Endgames</h2>
+      <p>Green = done with no mistakes, red = needed hints. Every move you make is checked against the tablebase. Any move that keeps the result is accepted, and the game continues from the move you played. In the queen, rook and bishop-and-knight endings, a move that still wins but is slower is pointed out so you can find a faster one. Some exercises vary the opponent's plan between attempts.</p>
+      <div id="eList" class="eglist"></div>
+    </div>
+   </div>
+
+   <div id="mStruct" hidden>
+    <div class="card">
+      <h1>Structures</h1>
+      <p class="sub" id="sName"></p>
+      <div class="fc-q" id="sQ" style="margin-bottom:12px"></div>
+      <div id="sOpts" class="optlist"></div>
+      <div class="why" id="sWhy"><strong>Why</strong><span id="sExpl"></span></div>
+      <div class="row" style="margin-top:14px"><button class="primary" id="sNext">Next structure</button></div>
+      <div class="score"><span>Mastered: <b id="sKnown">0</b> / <b id="sTotal">0</b></span></div>
+      <p class="small" style="margin-top:12px">The pawn structures your openings lead to. The structure decides the plan: where to break, what to attack, what to trade.</p>
+    </div>
+   </div>
+
+   <div id="mCount" hidden>
+    <div class="card">
+      <h1>Attackers and defenders</h1>
+      <p class="sub" id="ctQ"></p>
+      <div class="status" id="ctStatus" role="status" aria-live="polite"></div>
+      <p class="small">How many of your pieces attack it?</p><div class="row" id="ctA"></div>
+      <p class="small">How many of their pieces defend it?</p><div class="row" id="ctD"></div>
+      <p class="small">Does taking there win material?</p><div class="row" id="ctW"></div>
+      <div class="row" style="margin-top:14px"><button class="primary" id="ctCheck">Check</button><button id="ctNext">Next position</button></div>
+      <div class="why" id="ctWhy"><strong>Count</strong><span id="ctExpl"></span></div>
+    </div>
+   </div>
+
+   <div id="mCards" hidden>
+    <div class="card">
+      <h1>Lessons</h1>
+      <p class="sub">Your principles as flashcards. Answer in your head, reveal, then be honest. Cards you know come back less often (1, 3, 7, 14, 30 days); cards you forget come back tomorrow.</p>
+      <div class="due" id="cDue"></div>
+      <div class="fc" id="fc">
+        <div class="fc-tag" id="fcTag"></div>
+        <div class="fc-q" id="fcQ"></div>
+        <div class="fc-a" id="fcA" hidden></div>
+      </div>
+      <div class="row">
+        <button class="primary" id="fcShow">Show answer</button>
+        <button id="fcForgot" hidden>Forgot</button>
+        <button class="primary" id="fcKnew" hidden>Knew it</button>
+        <button id="fcAll">Practise all anyway</button>
+        <button id="fcDel" hidden>Delete this card</button>
+      </div>
+    </div>
+    <div class="card picker">
+      <h2>Add a lesson from your own game</h2>
+      <p>After each review, turn your one lesson into a card. Write the question so it makes you think, and put the game link in the answer.</p>
+      <label class="fld">Question<input id="nQ" maxlength="220" placeholder="e.g. Endgame, bishop on dark squares — where do my pawns go?"></label>
+      <label class="fld">Answer<textarea id="nA" rows="3" maxlength="400" placeholder="e.g. Light squares. Game RtsF7naM: 35...b4?? lost the win, 35...a4 kept it."></textarea></label>
+      <div class="row"><button class="primary" id="nAdd">Add card</button></div>
+    </div>
+   </div>
+  </div>
+</main>
+<div id="autoBar" hidden role="status" aria-live="polite"><div class="ab-in"><span id="abTxt"></span><span class="ab-btns"><button id="abStay">Stay here</button><button id="abGo" class="primary">Next now</button></span></div><i id="abFill"></i></div>
+<script>
+window.addEventListener('error',function(e){ var b=document.getElementById('errBanner'); if(!b){ b=document.createElement('div'); b.id='errBanner';
+ b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#C0443B;color:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));font:14px/1.4 system-ui,sans-serif';
+ (document.body||document.documentElement).appendChild(b); }
+ b.textContent='Drill error (screenshot this for Claude): '+(e.message||'unknown')+(e.lineno?' @ line '+e.lineno:''); });
+</script>
+<script>var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t="pnbrqkPNBRQK",e="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",g=["1-0","0-1","1/2-1/2","*"],C={b:[16,32,17,15],w:[-16,-32,-17,-15]},T={n:[-18,-33,-31,-14,18,33,31,14],b:[-17,-15,17,15],r:[-16,1,16,-1],q:[-17,-16,-15,1,17,16,15,-1],k:[-17,-16,-15,1,17,16,15,-1]},c=[20,0,0,0,0,0,0,24,0,0,0,0,0,0,20,0,0,20,0,0,0,0,0,24,0,0,0,0,0,20,0,0,0,0,20,0,0,0,0,24,0,0,0,0,20,0,0,0,0,0,0,20,0,0,0,24,0,0,0,20,0,0,0,0,0,0,0,0,20,0,0,24,0,0,20,0,0,0,0,0,0,0,0,0,0,20,2,24,2,20,0,0,0,0,0,0,0,0,0,0,0,2,53,56,53,2,0,0,0,0,0,0,24,24,24,24,24,24,56,0,56,24,24,24,24,24,24,0,0,0,0,0,0,2,53,56,53,2,0,0,0,0,0,0,0,0,0,0,0,20,2,24,2,20,0,0,0,0,0,0,0,0,0,0,20,0,0,24,0,0,20,0,0,0,0,0,0,0,0,20,0,0,0,24,0,0,0,20,0,0,0,0,0,0,20,0,0,0,0,24,0,0,0,0,20,0,0,0,0,20,0,0,0,0,0,24,0,0,0,0,0,20,0,0,20,0,0,0,0,0,0,24,0,0,0,0,0,0,20],v=[17,0,0,0,0,0,0,16,0,0,0,0,0,0,15,0,0,17,0,0,0,0,0,16,0,0,0,0,0,15,0,0,0,0,17,0,0,0,0,16,0,0,0,0,15,0,0,0,0,0,0,17,0,0,0,16,0,0,0,15,0,0,0,0,0,0,0,0,17,0,0,16,0,0,15,0,0,0,0,0,0,0,0,0,0,17,0,16,0,15,0,0,0,0,0,0,0,0,0,0,0,0,17,16,15,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,-15,-16,-17,0,0,0,0,0,0,0,0,0,0,0,0,-15,0,-16,0,-17,0,0,0,0,0,0,0,0,0,0,-15,0,0,-16,0,0,-17,0,0,0,0,0,0,0,0,-15,0,0,0,-16,0,0,0,-17,0,0,0,0,0,0,-15,0,0,0,0,-16,0,0,0,0,-17,0,0,0,0,-15,0,0,0,0,0,-16,0,0,0,0,0,-17,0,0,-15,0,0,0,0,0,0,-16,0,0,0,0,0,0,-17],h={p:0,n:1,b:2,r:3,q:4,k:5},o={NORMAL:"n",CAPTURE:"c",BIG_PAWN:"b",EP_CAPTURE:"e",PROMOTION:"p",KSIDE_CASTLE:"k",QSIDE_CASTLE:"q"},I={NORMAL:1,CAPTURE:2,BIG_PAWN:4,EP_CAPTURE:8,PROMOTION:16,KSIDE_CASTLE:32,QSIDE_CASTLE:64},P=7,w=6,L=1,R=0,N={a8:0,b8:1,c8:2,d8:3,e8:4,f8:5,g8:6,h8:7,a7:16,b7:17,c7:18,d7:19,e7:20,f7:21,g7:22,h7:23,a6:32,b6:33,c6:34,d6:35,e6:36,f6:37,g6:38,h6:39,a5:48,b5:49,c5:50,d5:51,e5:52,f5:53,g5:54,h5:55,a4:64,b4:65,c4:66,d4:67,e4:68,f4:69,g4:70,h4:71,a3:80,b3:81,c3:82,d3:83,e3:84,f3:85,g3:86,h3:87,a2:96,b2:97,c2:98,d2:99,e2:100,f2:101,g2:102,h2:103,a1:112,b1:113,c1:114,d1:115,e1:116,f1:117,g1:118,h1:119},E={w:[{square:N.a1,flag:I.QSIDE_CASTLE},{square:N.h1,flag:I.KSIDE_CASTLE}],b:[{square:N.a8,flag:I.QSIDE_CASTLE},{square:N.h8,flag:I.KSIDE_CASTLE}]},O=new Array(128),k={w:l,b:l},q=s,D={w:0,b:0},K=l,d=0,b=1,Q=[],U={};function x(r){void 0===r&&(r=!1),O=new Array(128),k={w:l,b:l},q=s,D={w:0,b:0},K=l,d=0,b=1,Q=[],r||(U={}),F(M())}function j(){B(e)}function B(r,e){void 0===e&&(e=!1);var n=r.split(/\s+/),t=n[0],o=0;if(!$(r).valid)return!1;x(e);for(var i=0;i<t.length;i++){var f=t.charAt(i);if("/"===f)o+=8;else if(-1!=="0123456789".indexOf(f))o+=parseInt(f,10);else{var a=f<"a"?s:u;W({type:f.toLowerCase(),color:a},fr(o)),o++}}return q=n[1],-1<n[2].indexOf("K")&&(D.w|=I.KSIDE_CASTLE),-1<n[2].indexOf("Q")&&(D.w|=I.QSIDE_CASTLE),-1<n[2].indexOf("k")&&(D.b|=I.KSIDE_CASTLE),-1<n[2].indexOf("q")&&(D.b|=I.QSIDE_CASTLE),K="-"===n[3]?l:N[n[3]],d=parseInt(n[4],10),b=parseInt(n[5],10),F(M()),!0}function $(r){var e="No errors.",n="FEN string must contain six space-delimited fields.",t="6th field (move number) must be a positive integer.",o="5th field (half move counter) must be a non-negative integer.",i="4th field (en-passant square) is invalid.",f="3rd field (castling availability) is invalid.",a="2nd field (side to move) is invalid.",l="1st field (piece positions) does not contain 8 '/'-delimited rows.",u="1st field (piece positions) is invalid [consecutive numbers].",s="1st field (piece positions) is invalid [invalid piece].",p="1st field (piece positions) is invalid [row too large].",c="Illegal en-passant square",v=r.split(/\s+/);if(6!==v.length)return{valid:!1,error_number:1,error:n};if(isNaN(v[5])||parseInt(v[5],10)<=0)return{valid:!1,error_number:2,error:t};if(isNaN(v[4])||parseInt(v[4],10)<0)return{valid:!1,error_number:3,error:o};if(!/^(-|[abcdefgh][36])$/.test(v[3]))return{valid:!1,error_number:4,error:i};if(!/^(KQ?k?q?|Qk?q?|kq?|q|-)$/.test(v[2]))return{valid:!1,error_number:5,error:f};if(!/^(w|b)$/.test(v[1]))return{valid:!1,error_number:6,error:a};var g=v[0].split("/");if(8!==g.length)return{valid:!1,error_number:7,error:l};for(var h=0;h<g.length;h++){for(var E=0,d=!1,b=0;b<g[h].length;b++)if(isNaN(g[h][b])){if(!/^[prnbqkPRNBQK]$/.test(g[h][b]))return{valid:!1,error_number:9,error:s};E+=1,d=!1}else{if(d)return{valid:!1,error_number:8,error:u};E+=parseInt(g[h][b],10),d=!0}if(8!==E)return{valid:!1,error_number:10,error:p}}return"3"==v[3][1]&&"w"==v[1]||"6"==v[3][1]&&"b"==v[1]?{valid:!1,error_number:11,error:c}:{valid:!0,error_number:0,error:e}}function M(){for(var r=0,e="",n=N.a8;n<=N.h1;n++){if(null==O[n])r++;else{0<r&&(e+=r,r=0);var t=O[n].color,o=O[n].type;e+=t===s?o.toUpperCase():o.toLowerCase()}n+1&136&&(0<r&&(e+=r),n!==N.h1&&(e+="/"),r=0,n+=8)}var i="";D[s]&I.KSIDE_CASTLE&&(i+="K"),D[s]&I.QSIDE_CASTLE&&(i+="Q"),D[u]&I.KSIDE_CASTLE&&(i+="k"),D[u]&I.QSIDE_CASTLE&&(i+="q"),i=i||"-";var f=K===l?"-":fr(K);return[e,q,i,f,d,b].join(" ")}function G(r){for(var e=0;e<r.length;e+=2)"string"==typeof r[e]&&"string"==typeof r[e+1]&&(U[r[e]]=r[e+1]);return U}function F(r){0<Q.length||(r!==e?(U.SetUp="1",U.FEN=r):(delete U.SetUp,delete U.FEN))}function i(r){var e=O[N[r]];return e?{type:e.type,color:e.color}:null}function W(r,e){if(!("type"in r&&"color"in r))return!1;if(-1===t.indexOf(r.type.toLowerCase()))return!1;if(!(e in N))return!1;var n=N[e];return(r.type!=p||k[r.color]==l||k[r.color]==n)&&(O[n]={type:r.type,color:r.color},r.type===p&&(k[r.color]=n),F(M()),!0)}function H(r,e,n,t,o){var i={color:q,from:e,to:n,flags:t,piece:r[e].type};return o&&(i.flags|=I.PROMOTION,i.promotion=o),r[n]?i.captured=r[n].type:t&I.EP_CAPTURE&&(i.captured=_),i}function Z(r){function e(r,e,n,t,o){if(r[n].type!==_||or(t)!==R&&or(t)!==P)e.push(H(r,n,t,o));else for(var i=[y,m,S,A],f=0,a=i.length;f<a;f++)e.push(H(r,n,t,o,i[f]))}var n=[],t=q,o=ar(t),i={b:L,w:w},f=N.a8,a=N.h1,l=!1,u=!(void 0!==r&&"legal"in r)||r.legal;if(void 0!==r&&"square"in r){if(!(r.square in N))return[];f=a=N[r.square],l=!0}for(var s=f;s<=a;s++)if(136&s)s+=7;else{var p=O[s];if(null!=p&&p.color===t)if(p.type===_){var c=s+C[t][0];if(null==O[c]){e(O,n,s,c,I.NORMAL);c=s+C[t][1];i[t]===or(s)&&null==O[c]&&e(O,n,s,c,I.BIG_PAWN)}for(v=2;v<4;v++){136&(c=s+C[t][v])||(null!=O[c]&&O[c].color===o?e(O,n,s,c,I.CAPTURE):c===K&&e(O,n,s,K,I.EP_CAPTURE))}}else for(var v=0,g=T[p.type].length;v<g;v++){var h=T[p.type][v];for(c=s;!(136&(c+=h));){if(null!=O[c]){if(O[c].color===t)break;e(O,n,s,c,I.CAPTURE);break}if(e(O,n,s,c,I.NORMAL),"n"===p.type||"k"===p.type)break}}}if(!l||a===k[t]){if(D[t]&I.KSIDE_CASTLE){var E=(d=k[t])+2;null!=O[d+1]||null!=O[E]||V(o,k[t])||V(o,d+1)||V(o,E)||e(O,n,k[t],E,I.KSIDE_CASTLE)}if(D[t]&I.QSIDE_CASTLE){var d;E=(d=k[t])-2;null!=O[d-1]||null!=O[d-2]||null!=O[d-3]||V(o,k[t])||V(o,d-1)||V(o,E)||e(O,n,k[t],E,I.QSIDE_CASTLE)}}if(!u)return n;var b=[];for(s=0,g=n.length;s<g;s++)er(n[s]),X(t)||b.push(n[s]),nr();return b}function z(r,e){var n="";if(r.flags&I.KSIDE_CASTLE)n="O-O";else if(r.flags&I.QSIDE_CASTLE)n="O-O-O";else{var t=function(r,e){for(var n=Z({legal:!e}),t=r.from,o=r.to,i=r.piece,f=0,a=0,l=0,u=0,s=n.length;u<s;u++){var p=n[u].from,c=n[u].to,v=n[u].piece;i===v&&t!==p&&o===c&&(f++,or(t)===or(p)&&a++,ir(t)===ir(p)&&l++)}if(0<f)return 0<a&&0<l?fr(t):0<l?fr(t).charAt(1):fr(t).charAt(0);return""}(r,e);r.piece!==_&&(n+=r.piece.toUpperCase()+t),r.flags&(I.CAPTURE|I.EP_CAPTURE)&&(r.piece===_&&(n+=fr(r.from)[0]),n+="x"),n+=fr(r.to),r.flags&I.PROMOTION&&(n+="="+r.promotion.toUpperCase())}return er(r),f()&&(a()?n+="#":n+="+"),nr(),n}function J(r){return r.replace(/=/,"").replace(/[+#]?[?!]*$/,"")}function V(r,e){for(var n=N.a8;n<=N.h1;n++)if(136&n)n+=7;else if(null!=O[n]&&O[n].color===r){var t=O[n],o=n-e,i=119+o;if(c[i]&1<<h[t.type]){if(t.type===_){if(0<o){if(t.color===s)return!0}else if(t.color===u)return!0;continue}if("n"===t.type||"k"===t.type)return!0;for(var f=v[i],a=n+f,l=!1;a!==e;){if(null!=O[a]){l=!0;break}a+=f}if(!l)return!0}}return!1}function X(r){return V(ar(r),k[r])}function f(){return X(q)}function a(){return f()&&0===Z().length}function n(){return!f()&&0===Z().length}function Y(){for(var r={},e=[],n=0,t=0,o=N.a8;o<=N.h1;o++)if(t=(t+1)%2,136&o)o+=7;else{var i=O[o];i&&(r[i.type]=i.type in r?r[i.type]+1:1,i.type===S&&e.push(t),n++)}if(2===n)return!0;if(3===n&&(1===r[S]||1===r[A]))return!0;if(n===r[S]+2){var f=0,a=e.length;for(o=0;o<a;o++)f+=e[o];if(0===f||f===a)return!0}return!1}function rr(){for(var r=[],e={},n=!1;;){var t=nr();if(!t)break;r.push(t)}for(;;){var o=M().split(" ").slice(0,4).join(" ");if(e[o]=o in e?e[o]+1:1,3<=e[o]&&(n=!0),!r.length)break;er(r.pop())}return n}function er(r){var e,n=q,t=ar(n);if(e=r,Q.push({move:e,kings:{b:k.b,w:k.w},turn:q,castling:{b:D.b,w:D.w},ep_square:K,half_moves:d,move_number:b}),O[r.to]=O[r.from],O[r.from]=null,r.flags&I.EP_CAPTURE&&(q===u?O[r.to-16]=null:O[r.to+16]=null),r.flags&I.PROMOTION&&(O[r.to]={type:r.promotion,color:n}),O[r.to].type===p){if(k[O[r.to].color]=r.to,r.flags&I.KSIDE_CASTLE){var o=r.to-1,i=r.to+1;O[o]=O[i],O[i]=null}else if(r.flags&I.QSIDE_CASTLE){o=r.to+1,i=r.to-2;O[o]=O[i],O[i]=null}D[n]=""}if(D[n])for(var f=0,a=E[n].length;f<a;f++)if(r.from===E[n][f].square&&D[n]&E[n][f].flag){D[n]^=E[n][f].flag;break}if(D[t])for(f=0,a=E[t].length;f<a;f++)if(r.to===E[t][f].square&&D[t]&E[t][f].flag){D[t]^=E[t][f].flag;break}K=r.flags&I.BIG_PAWN?"b"===q?r.to-16:r.to+16:l,r.piece===_||r.flags&(I.CAPTURE|I.EP_CAPTURE)?d=0:d++,q===u&&b++,q=ar(q)}function nr(){var r=Q.pop();if(null==r)return null;var e=r.move;k=r.kings,q=r.turn,D=r.castling,K=r.ep_square,d=r.half_moves,b=r.move_number;var n,t,o=q,i=ar(q);if(O[e.from]=O[e.to],O[e.from].type=e.piece,O[e.to]=null,e.flags&I.CAPTURE)O[e.to]={type:e.captured,color:i};else if(e.flags&I.EP_CAPTURE){var f;f=o===u?e.to-16:e.to+16,O[f]={type:_,color:i}}e.flags&(I.KSIDE_CASTLE|I.QSIDE_CASTLE)&&(e.flags&I.KSIDE_CASTLE?(n=e.to+1,t=e.to-1):e.flags&I.QSIDE_CASTLE&&(n=e.to-2,t=e.to+1),O[n]=O[t],O[t]=null);return e}function tr(r,e){var n=J(r);if(e){var t=n.match(/([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/);if(t)var o=t[1],i=t[2],f=t[3],a=t[4]}for(var l=Z(),u=0,s=l.length;u<s;u++){if(n===J(z(l[u]))||e&&n===J(z(l[u],!0)))return l[u];if(t&&(!o||o.toLowerCase()==l[u].piece)&&N[i]==l[u].from&&N[f]==l[u].to&&(!a||a.toLowerCase()==l[u].promotion))return l[u]}return null}function or(r){return r>>4}function ir(r){return 15&r}function fr(r){var e=ir(r),n=or(r);return"abcdefgh".substring(e,e+1)+"87654321".substring(n,n+1)}function ar(r){return r===s?u:s}function lr(r){var e=function r(e){var n=e instanceof Array?[]:{};for(var t in e)n[t]="object"==typeof t?r(e[t]):e[t];return n}(r);e.san=z(e,!1),e.to=fr(e.to),e.from=fr(e.from);var n="";for(var t in I)I[t]&e.flags&&(n+=o[t]);return e.flags=n,e}function ur(r){return r.replace(/^\s+|\s+$/g,"")}return B(void 0===r?e:r),{WHITE:s,BLACK:u,PAWN:_,KNIGHT:A,BISHOP:S,ROOK:m,QUEEN:y,KING:p,SQUARES:function(){for(var r=[],e=N.a8;e<=N.h1;e++)136&e?e+=7:r.push(fr(e));return r}(),FLAGS:o,load:function(r){return B(r)},reset:function(){return j()},moves:function(r){for(var e=Z(r),n=[],t=0,o=e.length;t<o;t++)void 0!==r&&"verbose"in r&&r.verbose?n.push(lr(e[t])):n.push(z(e[t],!1));return n},in_check:function(){return f()},in_checkmate:function(){return a()},in_stalemate:function(){return n()},in_draw:function(){return 100<=d||n()||Y()||rr()},insufficient_material:function(){return Y()},in_threefold_repetition:function(){return rr()},game_over:function(){return 100<=d||a()||n()||Y()||rr()},validate_fen:function(r){return $(r)},fen:function(){return M()},board:function(){for(var r=[],e=[],n=N.a8;n<=N.h1;n++)null==O[n]?e.push(null):e.push({type:O[n].type,color:O[n].color}),n+1&136&&(r.push(e),e=[],n+=8);return r},pgn:function(r){var e="object"==typeof r&&"string"==typeof r.newline_char?r.newline_char:"\n",n="object"==typeof r&&"number"==typeof r.max_width?r.max_width:0,t=[],o=!1;for(var i in U)t.push("["+i+' "'+U[i]+'"]'+e),o=!0;o&&Q.length&&t.push(e);for(var f=[];0<Q.length;)f.push(nr());for(var a=[],l="";0<f.length;){var u=f.pop();Q.length||"b"!==u.color?"w"===u.color&&(l.length&&a.push(l),l=b+"."):l=b+". ...",l=l+" "+z(u,!1),er(u)}if(l.length&&a.push(l),void 0!==U.Result&&a.push(U.Result),0===n)return t.join("")+a.join(" ");var s=0;for(i=0;i<a.length;i++)s+a[i].length>n&&0!==i?(" "===t[t.length-1]&&t.pop(),t.push(e),s=0):0!==i&&(t.push(" "),s++),t.push(a[i]),s+=a[i].length;return t.join("")},load_pgn:function(r,e){var n=void 0!==e&&"sloppy"in e&&e.sloppy;function l(r){return r.replace(/\\/g,"\\")}var t="object"==typeof e&&"string"==typeof e.newline_char?e.newline_char:"\r?\n",o=new RegExp("^(\\[((?:"+l(t)+")|.)*\\])(?:"+l(t)+"){2}"),i=o.test(r)?o.exec(r)[1]:"";j();var f=function(r,e){for(var n="object"==typeof e&&"string"==typeof e.newline_char?e.newline_char:"\r?\n",t={},o=r.split(new RegExp(l(n))),i="",f="",a=0;a<o.length;a++)i=o[a].replace(/^\[([A-Z][A-Za-z]*)\s.*\]$/,"$1"),f=o[a].replace(/^\[[A-Za-z]+\s"(.*)"\]$/,"$1"),0<ur(i).length&&(t[i]=f);return t}(i,e);for(var a in f)G([a,f[a]]);if("1"===f.SetUp&&!("FEN"in f&&B(f.FEN,!0)))return!1;var u=r.replace(i,"").replace(new RegExp(l(t),"g")," ");u=u.replace(/(\{[^}]+\})+?/g,"");for(var s=/(\([^\(\)]+\))+?/g;s.test(u);)u=u.replace(s,"");var p=ur(u=(u=(u=u.replace(/\d+\.(\.\.)?/g,"")).replace(/\.\.\./g,"")).replace(/\$\d+/g,"")).split(new RegExp(/\s+/));p=p.join(",").replace(/,,+/g,",").split(",");for(var c="",v=0;v<p.length-1;v++){if(null==(c=tr(p[v],n)))return!1;er(c)}if(c=p[p.length-1],-1<g.indexOf(c))!function(r){for(var e in r)return 1}(U)||void 0!==U.Result||G(["Result",c]);else{if(null==(c=tr(c,n)))return!1;er(c)}return!0},header:function(){return G(arguments)},ascii:function(){return function(){for(var r="   +------------------------+\n",e=N.a8;e<=N.h1;e++){if(0===ir(e)&&(r+=" "+"87654321"[or(e)]+" |"),null==O[e])r+=" . ";else{var n=O[e].type;r+=" "+(O[e].color===s?n.toUpperCase():n.toLowerCase())+" "}e+1&136&&(r+="|\n",e+=8)}return r+="   +------------------------+\n",r+="     a  b  c  d  e  f  g  h\n"}()},turn:function(){return q},move:function(r,e){var n=void 0!==e&&"sloppy"in e&&e.sloppy,t=null;if("string"==typeof r)t=tr(r,n);else if("object"==typeof r)for(var o=Z(),i=0,f=o.length;i<f;i++)if(!(r.from!==fr(o[i].from)||r.to!==fr(o[i].to)||"promotion"in o[i]&&r.promotion!==o[i].promotion)){t=o[i];break}if(!t)return null;var a=lr(t);return er(t),a},undo:function(){var r=nr();return r?lr(r):null},clear:function(){return x()},put:function(r,e){return W(r,e)},get:function(r){return i(r)},remove:function(r){return n=i(e=r),O[N[e]]=null,n&&n.type===p&&(k[n.color]=l),F(M()),n;var e,n},perft:function(r){return function r(e){for(var n=Z({legal:!1}),t=0,o=q,i=0,f=n.length;i<f;i++)er(n[i]),X(o)||(0<e-1?t+=r(e-1):t++),nr();return t}(r)},square_color:function(r){if(r in N){var e=N[r];return(or(e)+ir(e))%2==0?"light":"dark"}return null},history:function(r){for(var e=[],n=[],t=(void 0!==r&&"verbose"in r&&r.verbose);0<Q.length;)e.push(nr());for(;0<e.length;){var o=e.pop();t?n.push(lr(o)):n.push(z(o)),er(o)}return n}}};"undefined"!=typeof exports&&(exports.Chess=Chess),"undefined"!=typeof define&&define(function(){return Chess});</script>
+<script>/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).pako={})}(this,(function(e){"use strict";var t=(e,t,i,n)=>{let a=65535&e|0,r=e>>>16&65535|0,o=0;for(;0!==i;){o=i>2e3?2e3:i,i-=o;do{a=a+t[n++]|0,r=r+a|0}while(--o);a%=65521,r%=65521}return a|r<<16|0};const i=new Uint32Array((()=>{let e,t=[];for(var i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t})());var n=(e,t,n,a)=>{const r=i,o=a+n;e^=-1;for(let i=a;i<o;i++)e=e>>>8^r[255&(e^t[i])];return-1^e};const a=16209;var r=function(e,t){let i,n,r,o,s,l,d,f,c,h,u,w,b,m,k,_,g,p,v,x,y,E,R,A;const Z=e.state;i=e.next_in,R=e.input,n=i+(e.avail_in-5),r=e.next_out,A=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),l=Z.dmax,d=Z.wsize,f=Z.whave,c=Z.wnext,h=Z.window,u=Z.hold,w=Z.bits,b=Z.lencode,m=Z.distcode,k=(1<<Z.lenbits)-1,_=(1<<Z.distbits)-1;e:do{w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=b[u&k];t:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,0===p)A[r++]=65535&g;else{if(!(16&p)){if(0==(64&p)){g=b[(65535&g)+(u&(1<<p)-1)];continue t}if(32&p){Z.mode=16191;break e}e.msg="invalid literal/length code",Z.mode=a;break e}v=65535&g,p&=15,p&&(w<p&&(u+=R[i++]<<w,w+=8),v+=u&(1<<p)-1,u>>>=p,w-=p),w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=m[u&_];i:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,!(16&p)){if(0==(64&p)){g=m[(65535&g)+(u&(1<<p)-1)];continue i}e.msg="invalid distance code",Z.mode=a;break e}if(x=65535&g,p&=15,w<p&&(u+=R[i++]<<w,w+=8,w<p&&(u+=R[i++]<<w,w+=8)),x+=u&(1<<p)-1,x>l){e.msg="invalid distance too far back",Z.mode=a;break e}if(u>>>=p,w-=p,p=r-o,x>p){if(p=x-p,p>f&&Z.sane){e.msg="invalid distance too far back",Z.mode=a;break e}if(y=0,E=h,0===c){if(y+=d-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}else if(c<p){if(y+=d+c-p,p-=c,p<v){v-=p;do{A[r++]=h[y++]}while(--p);if(y=0,c<v){p=c,v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}}else if(y+=c-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}for(;v>2;)A[r++]=E[y++],A[r++]=E[y++],A[r++]=E[y++],v-=3;v&&(A[r++]=E[y++],v>1&&(A[r++]=E[y++]))}else{y=r-x;do{A[r++]=A[y++],A[r++]=A[y++],A[r++]=A[y++],v-=3}while(v>2);v&&(A[r++]=A[y++],v>1&&(A[r++]=A[y++]))}break}}break}}while(i<n&&r<s);v=w>>3,i-=v,w-=v<<3,u&=(1<<w)-1,e.next_in=i,e.next_out=r,e.avail_in=i<n?n-i+5:5-(i-n),e.avail_out=r<s?s-r+257:257-(r-s),Z.hold=u,Z.bits=w};const o=15,s=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),l=new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78]),d=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),f=new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var c=(e,t,i,n,a,r,c,h)=>{const u=h.bits;let w,b,m,k,_,g,p=0,v=0,x=0,y=0,E=0,R=0,A=0,Z=0,S=0,T=0,O=null;const U=new Uint16Array(16),D=new Uint16Array(16);let I,B,N,C=null;for(p=0;p<=o;p++)U[p]=0;for(v=0;v<n;v++)U[t[i+v]]++;for(E=u,y=o;y>=1&&0===U[y];y--);if(E>y&&(E=y),0===y)return a[r++]=20971520,a[r++]=20971520,h.bits=1,0;for(x=1;x<y&&0===U[x];x++);for(E<x&&(E=x),Z=1,p=1;p<=o;p++)if(Z<<=1,Z-=U[p],Z<0)return-1;if(Z>0&&(0===e||1!==y))return-1;for(D[1]=0,p=1;p<o;p++)D[p+1]=D[p]+U[p];for(v=0;v<n;v++)0!==t[i+v]&&(c[D[t[i+v]]++]=v);if(0===e?(O=C=c,g=20):1===e?(O=s,C=l,g=257):(O=d,C=f,g=0),T=0,v=0,p=x,_=r,R=E,A=0,m=-1,S=1<<E,k=S-1,1===e&&S>852||2===e&&S>592)return 1;for(;;){I=p-A,c[v]+1<g?(B=0,N=c[v]):c[v]>=g?(B=C[c[v]-g],N=O[c[v]-g]):(B=96,N=0),w=1<<p-A,b=1<<R,x=b;do{b-=w,a[_+(T>>A)+b]=I<<24|B<<16|N|0}while(0!==b);for(w=1<<p-1;T&w;)w>>=1;if(0!==w?(T&=w-1,T+=w):T=0,v++,0==--U[p]){if(p===y)break;p=t[i+c[v]]}if(p>E&&(T&k)!==m){for(0===A&&(A=E),_+=x,R=p-A,Z=1<<R;R+A<y&&(Z-=U[R+A],!(Z<=0));)R++,Z<<=1;if(S+=1<<R,1===e&&S>852||2===e&&S>592)return 1;m=T&k,a[m]=E<<24|R<<16|_-r|0}}return 0!==T&&(a[_+T]=p-A<<24|64<<16|0),h.bits=E,0},h={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_MEM_ERROR:-4,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8};const{Z_FINISH:u,Z_BLOCK:w,Z_TREES:b,Z_OK:m,Z_STREAM_END:k,Z_NEED_DICT:_,Z_STREAM_ERROR:g,Z_DATA_ERROR:p,Z_MEM_ERROR:v,Z_BUF_ERROR:x,Z_DEFLATED:y}=h,E=16180,R=16190,A=16191,Z=16192,S=16194,T=16199,O=16200,U=16206,D=16209,I=e=>(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24);function B(){this.strm=null,this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new Uint16Array(320),this.work=new Uint16Array(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}const N=e=>{if(!e)return 1;const t=e.state;return!t||t.strm!==e||t.mode<E||t.mode>16211?1:0},C=e=>{if(N(e))return g;const t=e.state;return e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=E,t.last=0,t.havedict=0,t.flags=-1,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new Int32Array(852),t.distcode=t.distdyn=new Int32Array(592),t.sane=1,t.back=-1,m},z=e=>{if(N(e))return g;const t=e.state;return t.wsize=0,t.whave=0,t.wnext=0,C(e)},F=(e,t)=>{let i;if(N(e))return g;const n=e.state;return t<0?(i=0,t=-t):(i=5+(t>>4),t<48&&(t&=15)),t&&(t<8||t>15)?g:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,z(e))},L=(e,t)=>{if(!e)return g;const i=new B;e.state=i,i.strm=e,i.window=null,i.mode=E;const n=F(e,t);return n!==m&&(e.state=null),n};let M,H,j=!0;const K=e=>{if(j){M=new Int32Array(512),H=new Int32Array(32);let t=0;for(;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(c(1,e.lens,0,288,M,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;c(2,e.lens,0,32,H,0,e.work,{bits:5}),j=!1}e.lencode=M,e.lenbits=9,e.distcode=H,e.distbits=5},P=(e,t,i,n)=>{let a;const r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new Uint8Array(r.wsize)),n>=r.wsize?(r.window.set(t.subarray(i-r.wsize,i),0),r.wnext=0,r.whave=r.wsize):(a=r.wsize-r.wnext,a>n&&(a=n),r.window.set(t.subarray(i-n,i-n+a),r.wnext),(n-=a)?(r.window.set(t.subarray(i-n,i),0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0};var Y={inflateReset:z,inflateReset2:F,inflateResetKeep:C,inflateInit:e=>L(e,15),inflateInit2:L,inflate:(e,i)=>{let a,o,s,l,d,f,h,B,C,z,F,L,M,H,j,Y,G,X,W,q,J,Q,V=0;const $=new Uint8Array(4);let ee,te;const ie=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);if(N(e)||!e.output||!e.input&&0!==e.avail_in)return g;a=e.state,a.mode===A&&(a.mode=Z),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,z=f,F=h,Q=m;e:for(;;)switch(a.mode){case E:if(0===a.wrap){a.mode=Z;break}for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(2&a.wrap&&35615===B){0===a.wbits&&(a.wbits=15),a.check=0,$[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0),B=0,C=0,a.mode=16181;break}if(a.head&&(a.head.done=!1),!(1&a.wrap)||(((255&B)<<8)+(B>>8))%31){e.msg="incorrect header check",a.mode=D;break}if((15&B)!==y){e.msg="unknown compression method",a.mode=D;break}if(B>>>=4,C-=4,J=8+(15&B),0===a.wbits&&(a.wbits=J),J>15||J>a.wbits){e.msg="invalid window size",a.mode=D;break}a.dmax=1<<a.wbits,a.flags=0,e.adler=a.check=1,a.mode=512&B?16189:A,B=0,C=0;break;case 16181:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.flags=B,(255&a.flags)!==y){e.msg="unknown compression method",a.mode=D;break}if(57344&a.flags){e.msg="unknown header flags set",a.mode=D;break}a.head&&(a.head.text=B>>8&1),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16182;case 16182:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.time=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,$[2]=B>>>16&255,$[3]=B>>>24&255,a.check=n(a.check,$,4,0)),B=0,C=0,a.mode=16183;case 16183:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.xflags=255&B,a.head.os=B>>8),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16184;case 16184:if(1024&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length=B,a.head&&(a.head.extra_len=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0}else a.head&&(a.head.extra=null);a.mode=16185;case 16185:if(1024&a.flags&&(L=a.length,L>f&&(L=f),L&&(a.head&&(J=a.head.extra_len-a.length,a.head.extra||(a.head.extra=new Uint8Array(a.head.extra_len)),a.head.extra.set(o.subarray(l,l+L),J)),512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,a.length-=L),a.length))break e;a.length=0,a.mode=16186;case 16186:if(2048&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.name+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.name=null);a.length=0,a.mode=16187;case 16187:if(4096&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.comment+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.comment=null);a.mode=16188;case 16188:if(512&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(65535&a.check)){e.msg="header crc mismatch",a.mode=D;break}B=0,C=0}a.head&&(a.head.hcrc=a.flags>>9&1,a.head.done=!0),e.adler=a.check=0,a.mode=A;break;case 16189:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}e.adler=a.check=I(B),B=0,C=0,a.mode=R;case R:if(0===a.havedict)return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,_;e.adler=a.check=1,a.mode=A;case A:if(i===w||i===b)break e;case Z:if(a.last){B>>>=7&C,C-=7&C,a.mode=U;break}for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}switch(a.last=1&B,B>>>=1,C-=1,3&B){case 0:a.mode=16193;break;case 1:if(K(a),a.mode=T,i===b){B>>>=2,C-=2;break e}break;case 2:a.mode=16196;break;case 3:e.msg="invalid block type",a.mode=D}B>>>=2,C-=2;break;case 16193:for(B>>>=7&C,C-=7&C;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if((65535&B)!=(B>>>16^65535)){e.msg="invalid stored block lengths",a.mode=D;break}if(a.length=65535&B,B=0,C=0,a.mode=S,i===b)break e;case S:a.mode=16195;case 16195:if(L=a.length,L){if(L>f&&(L=f),L>h&&(L=h),0===L)break e;s.set(o.subarray(l,l+L),d),f-=L,l+=L,h-=L,d+=L,a.length-=L;break}a.mode=A;break;case 16196:for(;C<14;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.nlen=257+(31&B),B>>>=5,C-=5,a.ndist=1+(31&B),B>>>=5,C-=5,a.ncode=4+(15&B),B>>>=4,C-=4,a.nlen>286||a.ndist>30){e.msg="too many length or distance symbols",a.mode=D;break}a.have=0,a.mode=16197;case 16197:for(;a.have<a.ncode;){for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.lens[ie[a.have++]]=7&B,B>>>=3,C-=3}for(;a.have<19;)a.lens[ie[a.have++]]=0;if(a.lencode=a.lendyn,a.lenbits=7,ee={bits:a.lenbits},Q=c(0,a.lens,0,19,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid code lengths set",a.mode=D;break}a.have=0,a.mode=16198;case 16198:for(;a.have<a.nlen+a.ndist;){for(;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(G<16)B>>>=j,C-=j,a.lens[a.have++]=G;else{if(16===G){for(te=j+2;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(B>>>=j,C-=j,0===a.have){e.msg="invalid bit length repeat",a.mode=D;break}J=a.lens[a.have-1],L=3+(3&B),B>>>=2,C-=2}else if(17===G){for(te=j+3;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=3+(7&B),B>>>=3,C-=3}else{for(te=j+7;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=11+(127&B),B>>>=7,C-=7}if(a.have+L>a.nlen+a.ndist){e.msg="invalid bit length repeat",a.mode=D;break}for(;L--;)a.lens[a.have++]=J}}if(a.mode===D)break;if(0===a.lens[256]){e.msg="invalid code -- missing end-of-block",a.mode=D;break}if(a.lenbits=9,ee={bits:a.lenbits},Q=c(1,a.lens,0,a.nlen,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid literal/lengths set",a.mode=D;break}if(a.distbits=6,a.distcode=a.distdyn,ee={bits:a.distbits},Q=c(2,a.lens,a.nlen,a.ndist,a.distcode,0,a.work,ee),a.distbits=ee.bits,Q){e.msg="invalid distances set",a.mode=D;break}if(a.mode=T,i===b)break e;case T:a.mode=O;case O:if(f>=6&&h>=258){e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,r(e,F),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,a.mode===A&&(a.back=-1);break}for(a.back=0;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(Y&&0==(240&Y)){for(X=j,W=Y,q=G;V=a.lencode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,a.length=G,0===Y){a.mode=16205;break}if(32&Y){a.back=-1,a.mode=A;break}if(64&Y){e.msg="invalid literal/length code",a.mode=D;break}a.extra=15&Y,a.mode=16201;case 16201:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}a.was=a.length,a.mode=16202;case 16202:for(;V=a.distcode[B&(1<<a.distbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(0==(240&Y)){for(X=j,W=Y,q=G;V=a.distcode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,64&Y){e.msg="invalid distance code",a.mode=D;break}a.offset=G,a.extra=15&Y,a.mode=16203;case 16203:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.offset+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}if(a.offset>a.dmax){e.msg="invalid distance too far back",a.mode=D;break}a.mode=16204;case 16204:if(0===h)break e;if(L=F-h,a.offset>L){if(L=a.offset-L,L>a.whave&&a.sane){e.msg="invalid distance too far back",a.mode=D;break}L>a.wnext?(L-=a.wnext,M=a.wsize-L):M=a.wnext-L,L>a.length&&(L=a.length),H=a.window}else H=s,M=d-a.offset,L=a.length;L>h&&(L=h),h-=L,a.length-=L;do{s[d++]=H[M++]}while(--L);0===a.length&&(a.mode=O);break;case 16205:if(0===h)break e;s[d++]=a.length,h--,a.mode=O;break;case U:if(a.wrap){for(;C<32;){if(0===f)break e;f--,B|=o[l++]<<C,C+=8}if(F-=h,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,d-F):t(a.check,s,F,d-F)),F=h,4&a.wrap&&(a.flags?B:I(B))!==a.check){e.msg="incorrect data check",a.mode=D;break}B=0,C=0}a.mode=16207;case 16207:if(a.wrap&&a.flags){for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(4294967295&a.total)){e.msg="incorrect length check",a.mode=D;break}B=0,C=0}a.mode=16208;case 16208:Q=k;break e;case D:Q=p;break e;case 16210:return v;default:return g}return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,(a.wsize||F!==e.avail_out&&a.mode<D&&(a.mode<U||i!==u))&&P(e,e.output,e.next_out,F-e.avail_out),z-=e.avail_in,F-=e.avail_out,e.total_in+=z,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,e.next_out-F):t(a.check,s,F,e.next_out-F)),e.data_type=a.bits+(a.last?64:0)+(a.mode===A?128:0)+(a.mode===T||a.mode===S?256:0),(0===z&&0===F||i===u)&&Q===m&&(Q=x),Q},inflateEnd:e=>{if(N(e))return g;let t=e.state;return t.window&&(t.window=null),e.state=null,m},inflateGetHeader:(e,t)=>{if(N(e))return g;const i=e.state;return 0==(2&i.wrap)?g:(i.head=t,t.done=!1,m)},inflateSetDictionary:(e,i)=>{const n=i.length;let a,r,o;return N(e)?g:(a=e.state,0!==a.wrap&&a.mode!==R?g:a.mode===R&&(r=1,r=t(r,i,n,0),r!==a.check)?p:(o=P(e,i,n,n),o?(a.mode=16210,v):(a.havedict=1,m)))},inflateInfo:"pako inflate (from Nodeca project)"};const G=(e,t)=>Object.prototype.hasOwnProperty.call(e,t);var X=function(e){const t=Array.prototype.slice.call(arguments,1);for(;t.length;){const i=t.shift();if(i){if("object"!=typeof i)throw new TypeError(i+"must be non-object");for(const t in i)G(i,t)&&(e[t]=i[t])}}return e},W=e=>{let t=0;for(let i=0,n=e.length;i<n;i++)t+=e[i].length;const i=new Uint8Array(t);for(let t=0,n=0,a=e.length;t<a;t++){let a=e[t];i.set(a,n),n+=a.length}return i};let q=!0;try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){q=!1}const J=new Uint8Array(256);for(let e=0;e<256;e++)J[e]=e>=252?6:e>=248?5:e>=240?4:e>=224?3:e>=192?2:1;J[254]=J[254]=1;var Q=e=>{if("function"==typeof TextEncoder&&TextEncoder.prototype.encode)return(new TextEncoder).encode(e);let t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new Uint8Array(s),r=0,a=0;r<s;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),i<128?t[r++]=i:i<2048?(t[r++]=192|i>>>6,t[r++]=128|63&i):i<65536?(t[r++]=224|i>>>12,t[r++]=128|i>>>6&63,t[r++]=128|63&i):(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63,t[r++]=128|i>>>6&63,t[r++]=128|63&i);return t},V=(e,t)=>{const i=t||e.length;if("function"==typeof TextDecoder&&TextDecoder.prototype.decode)return(new TextDecoder).decode(e.subarray(0,t));let n,a;const r=new Array(2*i);for(a=0,n=0;n<i;){let t=e[n++];if(t<128){r[a++]=t;continue}let o=J[t];if(o>4)r[a++]=65533,n+=o-1;else{for(t&=2===o?31:3===o?15:7;o>1&&n<i;)t=t<<6|63&e[n++],o--;o>1?r[a++]=65533:t<65536?r[a++]=t:(t-=65536,r[a++]=55296|t>>10&1023,r[a++]=56320|1023&t)}}return((e,t)=>{if(t<65534&&e.subarray&&q)return String.fromCharCode.apply(null,e.length===t?e:e.subarray(0,t));let i="";for(let n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i})(r,a)},$=(e,t)=>{(t=t||e.length)>e.length&&(t=e.length);let i=t-1;for(;i>=0&&128==(192&e[i]);)i--;return i<0||0===i?t:i+J[e[i]]>t?i:t},ee={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"};var te=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0};var ie=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1};const ne=Object.prototype.toString,{Z_NO_FLUSH:ae,Z_FINISH:re,Z_OK:oe,Z_STREAM_END:se,Z_NEED_DICT:le,Z_STREAM_ERROR:de,Z_DATA_ERROR:fe,Z_MEM_ERROR:ce}=h;function he(e){this.options=X({chunkSize:65536,windowBits:15,to:""},e||{});const t=this.options;t.raw&&t.windowBits>=0&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(t.windowBits>=0&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),t.windowBits>15&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new te,this.strm.avail_out=0;let i=Y.inflateInit2(this.strm,t.windowBits);if(i!==oe)throw new Error(ee[i]);if(this.header=new ie,Y.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=Q(t.dictionary):"[object ArrayBuffer]"===ne.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=Y.inflateSetDictionary(this.strm,t.dictionary),i!==oe)))throw new Error(ee[i])}function ue(e,t){const i=new he(t);if(i.push(e),i.err)throw i.msg||ee[i.err];return i.result}he.prototype.push=function(e,t){const i=this.strm,n=this.options.chunkSize,a=this.options.dictionary;let r,o,s;if(this.ended)return!1;for(o=t===~~t?t:!0===t?re:ae,"[object ArrayBuffer]"===ne.call(e)?i.input=new Uint8Array(e):i.input=e,i.next_in=0,i.avail_in=i.input.length;;){for(0===i.avail_out&&(i.output=new Uint8Array(n),i.next_out=0,i.avail_out=n),r=Y.inflate(i,o),r===le&&a&&(r=Y.inflateSetDictionary(i,a),r===oe?r=Y.inflate(i,o):r===fe&&(r=le));i.avail_in>0&&r===se&&i.state.wrap>0&&0!==e[i.next_in];)Y.inflateReset(i),r=Y.inflate(i,o);switch(r){case de:case fe:case le:case ce:return this.onEnd(r),this.ended=!0,!1}if(s=i.avail_out,i.next_out&&(0===i.avail_out||r===se))if("string"===this.options.to){let e=$(i.output,i.next_out),t=i.next_out-e,a=V(i.output,e);i.next_out=t,i.avail_out=n-t,t&&i.output.set(i.output.subarray(e,e+t),0),this.onData(a)}else this.onData(i.output.length===i.next_out?i.output:i.output.subarray(0,i.next_out));if(r!==oe||0!==s){if(r===se)return r=Y.inflateEnd(this.strm),this.onEnd(r),this.ended=!0,!0;if(0===i.avail_in)break}}return!0},he.prototype.onData=function(e){this.chunks.push(e)},he.prototype.onEnd=function(e){e===oe&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=W(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg};var we=he,be=ue,me=function(e,t){return(t=t||{}).raw=!0,ue(e,t)},ke=ue,_e=h,ge={Inflate:we,inflate:be,inflateRaw:me,ungzip:ke,constants:_e};e.Inflate=we,e.constants=_e,e.default=ge,e.inflate=be,e.inflateRaw=me,e.ungzip=ke,Object.defineProperty(e,"__esModule",{value:!0})}));
+</script>
+
+
+
+
+
+
+
+
+<style>
+/* ===== v114: material count + eval strip under the board ===== */
+:root{--bw:max(300px,min(calc(var(--availh) - 46px),704px,calc(100vw - var(--sidew) - var(--gap) - 2*var(--pad) - 24px)))}
+@media (max-width:860px), (max-aspect-ratio:1/1){:root{--bw:min(calc(100vw - 2*var(--pad)),calc(100dvh - var(--navh) - 300px))}}
+.mstrip{display:flex;align-items:center;gap:10px;height:30px;margin-top:6px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.mstrip b{color:var(--ink)}
+.mstrip .mx{font-family:"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",serif;font-size:17px;letter-spacing:-1px;color:var(--ink)}
+.mstrip .ev{margin-left:auto;display:flex;align-items:center;gap:8px}.mstrip .ev[hidden]{display:none}
+.mstrip .evm{width:90px;height:8px;border-radius:4px;background:#2b2b2b;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.mstrip .evm i{display:block;height:100%;width:50%;background:#f4f4f0;transition:width .3s}
+</style>
+
+
+
+
+<style id="evbarCss">
+/* v133 eval bar, restored v197: right of the board, same height, his colour fills from the bottom */
+.bwrap{display:flex;gap:5px;align-items:stretch;width:100%}
+.bwrap>.board{flex:1 1 auto;width:auto;min-width:0}
+.bwrap .pc{font-size:calc((var(--bw) - 29px) * .103)}
+.evbar{position:relative;flex:0 0 24px;width:24px;border-radius:4px;overflow:hidden;background:#403d39;box-shadow:0 0 0 1px var(--line)}
+.evbar.meb{background:#f4f4f0}
+.evbar.off{visibility:hidden}
+.evbar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#f4f4f0;transition:height .45s ease}
+.evbar.meb i{background:#403d39}
+.evbar::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(160,80,40,.55)}
+.evbar span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:10px;font-weight:700;line-height:1.1;color:#403d39;font-variant-numeric:tabular-nums;z-index:1;letter-spacing:-.02em}
+.evbar.meb span{color:#f4f4f0}
+.evbar.down span{bottom:auto;top:3px;color:#f4f4f0}
+.evbar.meb.down span{color:#403d39}
+.evbar span small{display:block;font-size:8px;font-weight:600;line-height:1.05;opacity:.85;white-space:normal;word-spacing:9px}
+#mEv{display:none!important}
+@media (prefers-reduced-motion: reduce){.evbar i{transition:none}}
+</style>
+
+
+
+
+
+
+<style id="mvPanelCss">
+.mvpanel{position:sticky;top:0;z-index:6;background:var(--card,var(--panel,#fff));margin:-14px -18px 10px;padding:12px 18px 8px;border-bottom:2px solid var(--line,#d8d8d8);box-shadow:0 6px 10px -8px rgba(0,0,0,.35);max-height:calc(100% - 20px)}
+.mvpanel .status{margin:0 0 4px;font-size:15px;line-height:1.4}
+.mvpanel #why,.mvpanel #cWhy,.mvpanel #ksWhy,.mvpanel #scWhy{max-height:6.4em;overflow:hidden;margin:4px 0 0}
+.mvpanel #why.open,.mvpanel #cWhy.open,.mvpanel #ksWhy.open,.mvpanel #scWhy.open{max-height:34vh;overflow:auto}
+.mvpanel .tip{margin:0;font-size:13px}.mvpanel .tip:not(.show){display:none}
+.mvpanel .mvmore{display:none;min-height:0;padding:1px 10px;margin-top:4px;font-size:13px}
+.mvpanel.hasmore .mvmore{display:inline-block}
+@media (max-width:860px),(max-aspect-ratio:1/1){.mvpanel{margin:-8px -10px 8px;padding:8px 10px 6px}.mvpanel .tip{font-size:12px}.mvpanel #why,.mvpanel #cWhy{max-height:4.6em}}
+</style>
+
+</body>
+</html>
+<div id="bootMsg" style="position:fixed;left:0;right:0;bottom:0;padding:6px 10px;font:13px sans-serif;background:#ffd;color:#000;z-index:9999">Loading drill data…</div>
+<script id="bootJs">
+(function(){var V="8e4ae5f3",L=["js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
+</script>
+</body></html>
