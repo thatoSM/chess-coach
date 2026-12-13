@@ -50,6 +50,7 @@ function pump(){ if(wbusy||!wq.length) return; const w=eng(); if(!w){ wq.splice(
 P.search=search;
 
 /* ---------- UI: runs inside the drill's existing overlay (#ckx: same board, same "Back to the drill" button) ---------- */
+(function(){ const st=document.createElement('style'); st.textContent='#ckx .plopt{padding:5px 9px;font-size:13px;line-height:1.2}@media (max-height:760px){#ckx{padding-top:4px;padding-bottom:6px}#ckx .ckbar{margin:3px 0}#ckxB{margin:4px auto!important;width:min(100%,calc(100vh - 330px),520px)!important}#ckxMsg{min-height:3.6em!important;font-size:13px}#ckx .ckbar button{padding:4px 8px}}'; document.head.appendChild(st); })();
 const X=()=>window.ckxApi;
 const $=id=>document.getElementById(id);
 let cur=null, cg=null, st=null, inReview=false, autoT=null, tok=0;
