@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/ICg55FEE"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "PR_PRAVINRAGHAV"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "ICg55FEE"]
+[UTCDate "2026.12.12"]
+[UTCTime "11:26:25"]
+[WhiteElo "1500"]
+[BlackElo "1562"]
+[WhiteRatingDiff "-205"]
+[BlackRatingDiff "+3"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "B18"]
+[Opening "Caro-Kann Defense: Classical Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c6 { [%eval 0.31] } 2. d4 { [%eval 0.24] } 2... d5 { [%eval 0.24] } 3. Nc3 { [%eval 0.34] } 3... dxe4 { [%eval 0.18] } 4. Nxe4 { [%eval 0.28] } 4... Bf5 { [%eval 0.25] } 5. Bd3 { [%eval -0.14] } 5... Qxd4 { [%eval -0.14] } 6. Nf3 { [%eval -0.11] } 6... Qd7 { [%eval 0.2] } 7. O-O { [%eval -0.68] } 7... Bxe4 { [%eval -0.69] } 8. Bxe4 { [%eval -0.7] } 8... Qxd1 { [%eval -0.59] } 9. Rxd1 { [%eval -0.67] } 9... Nf6 { [%eval -0.6] } 10. Ng5 { [%eval -0.89] } 10... e6 { [%eval -0.93] } 11. f3 { [%eval -1.89] } 11... Bc5+ { [%eval -1.86] } 12. Kh1 { [%eval -2.89] } 12... h6 { [%eval -2.62] } 13. Nh3 { [%eval -2.84] } 13... Nxe4 { [%eval -2.86] } 14. fxe4 { [%eval -2.6] } 14... Ke7 { [%eval -2.33] } 15. g4 { [%eval -3.11] } 15... Nd7 { [%eval -3.04] } 16. g5 { [%eval -3.94] } 16... hxg5 { [%eval -3.85] } 17. Bxg5+ { [%eval -7.09] } 17... f6 { [%eval -6.92] } 18. Bh4 { [%eval -8.98] } 18... Rxh4 { [%eval -8.8] } 0-1
+
+

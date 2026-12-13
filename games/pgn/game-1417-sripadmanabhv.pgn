@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/4JiyQpYd"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "SripadmanabhV"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "4JiyQpYd"]
+[UTCDate "2026.12.12"]
+[UTCTime "10:06:11"]
+[WhiteElo "1570"]
+[BlackElo "1556"]
+[WhiteRatingDiff "-8"]
+[BlackRatingDiff "+6"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "E38"]
+[Opening "Nimzo-Indian Defense: Classical Variation, Berlin Variation"]
+[Termination "Normal"]
+
+1. d4 { [%eval 0.15] } 1... Nf6 { [%eval 0.15] } 2. c4 { [%eval 0.16] } 2... e6 { [%eval 0.14] } 3. Nc3 { [%eval 0.09] } 3... Bb4 { [%eval 0.15] } 4. Qc2 { [%eval 0.08] } 4... c5 { [%eval 0.19] } 5. dxc5 { [%eval 0.28] } 5... Bxc5 { [%eval 0.19] } 6. e4 { [%eval -0.23] } 6... Nc6 { [%eval -0.13] } 7. Bg5 { [%eval -0.24] } 7... h6 { [%eval -0.11] } 8. Bh4 { [%eval -0.27] } 8... Bb4 { [%eval 0.29] } 9. Nf3 { [%eval -0.03] } 9... g5 { [%eval 0.57] } 10. Bg3 { [%eval 0.51] } 10... Nh5 { [%eval 0.51] } 11. e5 { [%eval -0.37] } 11... Nxg3 { [%eval -0.34] } 12. hxg3 { [%eval -0.34] } 12... Qa5 { [%eval -0.48] } 13. a3 { [%eval -2.19] } 13... Bxc3+ { [%eval -0.98] } 14. bxc3 { [%eval -1.52] } 14... g4 { [%eval -1.29] } 15. Nh4 { [%eval -3.13] } 15... Qxe5+ { [%eval -2.37] } 16. Be2 { [%eval -2.42] } 16... b6 { [%eval -2.66] } 17. O-O { [%eval -2.6] } 17... h5 { [%eval -2.35] } 18. a4 { [%eval -3.17] } 18... Bb7 { [%eval -2.31] } 19. Ra3 { [%eval -3.79] } 19... Na5 { [%eval -3.78] } 20. Qd3 { [%eval -4.81] } 20... Rc8 { [%eval -4.41] } 21. Rd1 { [%eval -4.66] } 21... Rc7 { [%eval -4.74] } 22. Qd4 { [%eval -5.27] } 22... Qxd4 { [%eval -5.39] } 23. cxd4 { [%eval -5.39] } 23... Nxc4 { [%eval -5.19] } 24. Rc3 { [%eval -5.28] } 24... d5 { [%eval -5.23] } 25. Rdc1 { [%eval -5.64] } 25... Ba6 { [%eval -5.06] } 26. Ra3 { [%eval -5.63] } 26... Kd7 { [%eval -5.56] } 27. Bxc4 { [%eval -6.32] } 27... Rxc4 { [%eval -6.08] } 28. Rxc4 { [%eval -7.04] } 28... Bxc4 { [%eval -5.73] } 29. a5 { [%eval -7.83] } 29... b5 { [%eval -7.78] } 30. a6 { [%eval -8.98] } 30... b4 { [%eval -8.9] } 31. Ra4 { [%eval -9.24] } 31... b3 { [%eval -7.99] } 32. Rb4 { [%eval -7.23] } 32... Kc7 { [%eval -7.02] } 33. f4 { [%eval -11.07] } 33... Rb8 { [%eval -10.24] } 34. Ra4 { [%eval #-8] } 34... b2 { [%eval #-7] } 0-1
+
+
