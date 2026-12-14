@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/wGY5VPR4"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "realZoliking"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "wGY5VPR4"]
+[UTCDate "2026.12.13"]
+[UTCTime "09:35:48"]
+[WhiteElo "1678"]
+[BlackElo "1577"]
+[WhiteRatingDiff "-8"]
+[BlackRatingDiff "+8"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "A00"]
+[Opening "Polish Opening: Czech Defense"]
+[Termination "Normal"]
+
+1. b4 { [%eval -0.07] } 1... e5 { [%eval -0.13] } 2. Bb2 { [%eval -0.23] } 2... d6 { [%eval 0.0] } 3. c4 { [%eval 0.05] } 3... b6 { [%eval 0.41] } 4. e3 { [%eval 0.26] } 4... Bb7 { [%eval 0.3] } 5. Nc3 { [%eval 0.18] } 5... Qh4 { [%eval 1.31] } 6. Nf3 { [%eval 1.27] } 6... Qh5 { [%eval 2.46] } 7. Be2 { [%eval 2.3] } 7... h6 { [%eval 7.31] } 8. Qa4+ { [%eval 4.24] } 8... Kd8 { [%eval 4.04] } 9. Qc2 { [%eval 2.66] } 9... Ne7 { [%eval 2.86] } 10. d4 { [%eval 2.23] } 10... Qg6 { [%eval 2.29] } 11. Qxg6 { [%eval 1.71] } 11... Nxg6 { [%eval 1.68] } 12. dxe5 { [%eval 1.73] } 12... dxe5 { [%eval 1.64] } 13. Rd1+ { [%eval 0.84] } 13... Nd7 { [%eval 0.82] } 14. b5 { [%eval 0.19] } 14... a6 { [%eval 0.2] } 15. a4 { [%eval 0.12] } 15... axb5 { [%eval 0.1] } 16. axb5 { [%eval -0.07] } 16... Ba3 { [%eval -0.1] } 17. Bxa3 { [%eval -0.11] } 17... Rxa3 { [%eval -0.11] } 18. Nb1 { [%eval -0.17] } 18... Rb3 { [%eval -0.16] } 19. O-O { [%eval -0.6] } 19... Rb2 { [%eval -0.13] } 20. Rd2 { [%eval -0.33] } 20... Rxd2 { [%eval -0.26] } 21. Nbxd2 { [%eval -0.3] } 21... Ke7 { [%eval -0.34] } 22. Rd1 { [%eval -0.69] } 22... Ra8 { [%eval -0.69] } 23. h3 { [%eval -1.08] } 23... Nc5 { [%eval -1.14] } 24. Rb1 { [%eval -1.73] } 24... Ra2 { [%eval -1.6] } 25. Re1 { [%eval -6.02] } 0-1
+
+

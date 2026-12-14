@@ -25,6 +25,11 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1426 | WIN | White | vietnamvodich987 (885) | *pending* |
+| 1425 | WIN | Black | Samlearning (1609) | *pending* |
+| 1424 | WIN | White | danceonavolcano (1595) | *pending* |
+| 1423 | DRAW | White | JuliKH (1727) | *pending* |
+| 1422 | WIN | Black | realZoliking (1678) | *pending* |
 | 1421 | WIN | White | kamisafter (1694) | *pending* |
 | 1420 | WIN | White | abdoubelhamra (1533) | *pending* |
 | 1419 | DRAW | Black | Terrifi3ed (1500) | *pending* |
@@ -220,11 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1229 | WIN | White | Masterchifu76 (1384) | *pending* |
 | 1228 | WIN | White | AmineSofia (1413) | *pending* |
 | 1227 | WIN | White | SirMaxPlanck (1392) | *pending* |
-| 1226 | LOSS | Black | hiteshsom (1425) | *pending* |
-| 1225 | WIN | Black | Raiders44 (1436) | *pending* |
-| 1224 | LOSS | White | NARAYINI (1378) | *pending* |
-| 1223 | WIN | White | madiar1960 (1343) | *pending* |
-| 1222 | LOSS | White | qwerty895 (1301) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/LiLomb2C"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "danceonavolcano"]
+[Result "1-0"]
+[GameId "LiLomb2C"]
+[UTCDate "2026.12.13"]
+[UTCTime "15:24:30"]
+[WhiteElo "1586"]
+[BlackElo "1595"]
+[WhiteRatingDiff "+6"]
+[BlackRatingDiff "-22"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "C45"]
+[Opening "Scotch Game"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Nxd4 { [%eval 0.63] } 5. Qxd4 { [%eval 0.54] } 5... Nf6 { [%eval 1.75] } 6. Nc3 { [%eval 0.94] } 6... b6 { [%eval 2.95] } 7. g3 { [%eval 0.28] } 7... Bc5 { [%eval 0.31] } 8. Qd3 { [%eval -0.48] } 8... Bb7 { [%eval 0.17] } 9. Bg2 { [%eval 0.32] } 9... Qe7 { [%eval 1.12] } 10. Be3 { [%eval 0.09] } 10... Bxe3 { [%eval 0.26] } 11. Qxe3 { [%eval 0.34] } 11... O-O { [%eval 0.66] } 12. O-O { [%eval 0.16] } 12... Rfe8 { [%eval 0.09] } 13. Rfe1 { [%eval 0.1] } 13... d6 { [%eval 0.14] } 14. a4 { [%eval 0.1] } 14... a5 { [%eval 0.13] } 15. Nd5 { [%eval -0.29] } 15... Nxd5 { [%eval -0.14] } 16. exd5 { [%eval -0.32] } 16... Qf6 { [%eval #2] } 17. Qxe8+ { [%eval #1] } 1-0
+
+

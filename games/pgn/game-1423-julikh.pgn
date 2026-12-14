@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/Cg4H0LjR"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "JuliKH"]
+[Result "1/2-1/2"]
+[GameId "Cg4H0LjR"]
+[UTCDate "2026.12.13"]
+[UTCTime "15:22:30"]
+[WhiteElo "1585"]
+[BlackElo "1727"]
+[WhiteRatingDiff "+1"]
+[BlackRatingDiff "-53"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "B00"]
+[Opening "Pirc Defense"]
+[Termination "Normal"]
+
+1. e4 d6 2. d4 g6 1/2-1/2
+
+
