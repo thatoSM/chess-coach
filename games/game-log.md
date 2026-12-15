@@ -25,6 +25,13 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1433 | LOSS | Black | SErDed1959lll (1606) | *pending* |
+| 1432 | WIN | Black | golpayeganimahmoud98 (1630) | *pending* |
+| 1431 | LOSS | Black | markoistvan68 (1500) | *pending* |
+| 1430 | WIN | Black | PiyushMokal (734) | *pending* |
+| 1429 | WIN | White | dir_askat (886) | *pending* |
+| 1428 | LOSS | Black | shlioric (991) | *pending* |
+| 1427 | WIN | Black | Do-do-do-da-da-da (873) | *pending* |
 | 1426 | WIN | White | vietnamvodich987 (885) | *pending* |
 | 1425 | WIN | Black | Samlearning (1609) | *pending* |
 | 1424 | WIN | White | danceonavolcano (1595) | *pending* |
@@ -218,13 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1236 | WIN | White | gasoleros (1506) | *pending* |
 | 1235 | WIN | Black | Nursultan1111 (1455) | *pending* |
 | 1234 | WIN | Black | Sonka_67 (1500) | *pending* |
-| 1233 | LOSS | White | Foume (1483) | *pending* |
-| 1232 | WIN | Black | AlexAdrian2016 (1500) | *pending* |
-| 1231 | WIN | Black | skufskiye_koni (1363) | *pending* |
-| 1230 | WIN | White | utigard123 (1324) | *pending* |
-| 1229 | WIN | White | Masterchifu76 (1384) | *pending* |
-| 1228 | WIN | White | AmineSofia (1413) | *pending* |
-| 1227 | WIN | White | SirMaxPlanck (1392) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/vgrYvzr6"]
+[Date "2026.12.14"]
+[Round "-"]
+[White "Do-do-do-da-da-da"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "vgrYvzr6"]
+[UTCDate "2026.12.14"]
+[UTCTime "09:47:08"]
+[WhiteElo "873"]
+[BlackElo "897"]
+[WhiteRatingDiff "-16"]
+[BlackRatingDiff "+45"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "B00"]
+[Opening "Pirc Defense"]
+[Termination "Normal"]
+
+1. d4 { [%eval 0.15] } 1... Nf6 { [%eval 0.15] } 2. e4 { [%eval -0.78] } 2... d6 { [%eval 0.43] } 3. Bg5 { [%eval -1.11] } 3... Nxe4 { [%eval -0.9] } 4. f3 { [%eval -6.2] } 4... Nf6 { [%eval -1.11] } 5. Bxf6 { [%eval -1.82] } 5... exf6 { [%eval -1.77] } 6. Ne2 { [%eval -2.13] } 6... Be7 { [%eval -1.76] } 7. Nbc3 { [%eval -1.88] } 7... O-O { [%eval -1.01] } 8. g4 { [%eval -2.3] } 8... Re8 { [%eval -2.0] } 9. Bg2 { [%eval -2.58] } 9... c5 { [%eval -1.58] } 10. O-O { [%eval -1.94] } 10... cxd4 { [%eval -1.54] } 11. Nd5 { [%eval -1.93] } 11... Be6 { [%eval -1.85] } 12. Nxe7+ { [%eval -1.86] } 12... Qxe7 { [%eval -1.52] } 13. Nxd4 { [%eval -1.52] } 13... Bc4 { [%eval -0.48] } 14. Nf5 { [%eval -0.46] } 14... Qc7 { [%eval -0.16] } 15. Qxd6 { [%eval -0.18] } 15... Qxd6 { [%eval 1.86] } 16. Nxd6 { [%eval 1.87] } 16... Bxf1 { [%eval 1.79] } 0-1
+
+

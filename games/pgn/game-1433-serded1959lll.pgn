@@ -1,0 +1,23 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/gfnXJQR7"]
+[Date "2026.12.15"]
+[Round "-"]
+[White "SErDed1959lll"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "gfnXJQR7"]
+[UTCDate "2026.12.15"]
+[UTCTime "10:42:48"]
+[WhiteElo "1606"]
+[BlackElo "1375"]
+[WhiteRatingDiff "+2"]
+[BlackRatingDiff "-4"]
+[Variant "Standard"]
+[TimeControl "600+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense: Hillbilly Attack"]
+[Termination "Normal"]
+
+1. e4 c6 2. Bc4 d5 3. exd5 cxd5 4. Bb3 Nf6 5. d4 e6 6. a3 Be7 7. h3 Nc6 8. Nf3 b6 9. c3 Bb7 10. O-O O-O 11. Bc2 a5 12. Nh2 b5 13. Ng4 b4 14. cxb4 axb4 15. a4 Qb6 16. Be3 Ba6 17. Re1 Bc4 18. b3 Ba6 19. Nd2 Rfc8 20. Nxf6+ Bxf6 21. Nf3 Qc7 22. Rc1 Qe7 23. Bb1 Rc7 24. Rc5 Na7 25. Qc2 Rac8 26. Qxh7+ Kf8 27. Qh8# 1-0
+
+

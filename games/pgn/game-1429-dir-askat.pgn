@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/I2bO2QFp"]
+[Date "2026.12.14"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "dir_askat"]
+[Result "1-0"]
+[GameId "I2bO2QFp"]
+[UTCDate "2026.12.14"]
+[UTCTime "09:51:04"]
+[WhiteElo "907"]
+[BlackElo "886"]
+[WhiteRatingDiff "+34"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C45"]
+[Opening "Scotch Game"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 Nf6 6. Nc3 d6 7. Bg5 Be7 8. Bc4 Ng4 9. Qd5 Bxg5 10. Qxf7# 1-0
+
+

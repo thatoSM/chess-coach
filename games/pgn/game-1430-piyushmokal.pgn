@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/1uwj30kK"]
+[Date "2026.12.14"]
+[Round "-"]
+[White "PiyushMokal"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "1uwj30kK"]
+[UTCDate "2026.12.14"]
+[UTCTime "09:56:05"]
+[WhiteElo "734"]
+[BlackElo "941"]
+[WhiteRatingDiff "-3"]
+[BlackRatingDiff "+18"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense: Apocalypse Attack"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nf3 d5 3. exd5 cxd5 4. Ne5 Bf5 5. d4 f6 0-1
+
+
