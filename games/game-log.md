@@ -25,6 +25,8 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1435 | WIN | Black | Nikolay_lubchenko (1729) | *pending* |
+| 1434 | WIN | White | Omulb1 (1622) | *pending* |
 | 1433 | LOSS | Black | SErDed1959lll (1606) | *pending* |
 | 1432 | WIN | Black | golpayeganimahmoud98 (1630) | *pending* |
 | 1431 | LOSS | Black | markoistvan68 (1500) | *pending* |
@@ -223,8 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1238 | WIN | Black | Charles-Ye (1413) | *pending* |
 | 1237 | WIN | White | ja1rondon (1500) | *pending* |
 | 1236 | WIN | White | gasoleros (1506) | *pending* |
-| 1235 | WIN | Black | Nursultan1111 (1455) | *pending* |
-| 1234 | WIN | Black | Sonka_67 (1500) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
