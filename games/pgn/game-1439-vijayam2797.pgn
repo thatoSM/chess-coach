@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/P8cgbuJ4"]
+[Date "2026.12.16"]
+[Round "-"]
+[White "vijayam2797"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "P8cgbuJ4"]
+[UTCDate "2026.12.16"]
+[UTCTime "10:29:44"]
+[WhiteElo "873"]
+[BlackElo "979"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-34"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense: Endgame Offer"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nf3 d5 3. d3 dxe4 4. Nc3 exd3 5. Ne4 dxc2 6. Qxc2 Nf6 7. Nxf6+ exf6 8. Bf4 Be7 9. Nd4 Bd6 10. Nxc6 1-0
+
+

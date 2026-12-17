@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/THxdiYjp"]
+[Date "2026.12.16"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "ntams"]
+[Result "1-0"]
+[GameId "THxdiYjp"]
+[UTCDate "2026.12.16"]
+[UTCTime "11:01:18"]
+[WhiteElo "940"]
+[BlackElo "951"]
+[WhiteRatingDiff "+14"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C00"]
+[Opening "French Defense: Knight Variation"]
+[Termination "Normal"]
+
+1. e4 e6 2. Nf3 c6 3. d4 d5 4. exd5 Bd7 5. dxe6 1-0
+
+

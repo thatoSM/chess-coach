@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/VHFdgMIz"]
+[Date "2026.12.16"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "lavreshnik"]
+[Result "1-0"]
+[GameId "VHFdgMIz"]
+[UTCDate "2026.12.16"]
+[UTCTime "10:37:29"]
+[WhiteElo "921"]
+[BlackElo "750"]
+[WhiteRatingDiff "+11"]
+[BlackRatingDiff "-9"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "C40"]
+[Opening "Elephant Gambit"]
+[Termination "Time forfeit"]
+
+1. e4 e5 2. Nf3 d5 3. exd5 Qxd5 4. Nc3 Qc5 5. d3 Qb5 6. a3 1-0
+
+

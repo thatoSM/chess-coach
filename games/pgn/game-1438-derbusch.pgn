@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/8accLFpO"]
+[Date "2026.12.16"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "DerBusch"]
+[Result "1/2-1/2"]
+[GameId "8accLFpO"]
+[UTCDate "2026.12.16"]
+[UTCTime "10:20:28"]
+[WhiteElo "986"]
+[BlackElo "924"]
+[WhiteRatingDiff "-7"]
+[BlackRatingDiff "+1"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... d5 { [%eval 0.54] } 2. Nf3 { [%eval -0.75] } 2... dxe4 { [%eval -1.13] } 3. Nd4 { [%eval -4.59] } 3... Qxd4 { [%eval -4.64] } 4. d3 { [%eval -4.8] } 4... exd3 { [%eval -4.66] } 5. Qxd3 { [%eval -5.41] } 5... Qxd3 { [%eval -5.47] } 6. cxd3 { [%eval -7.3] } 6... Nc6 { [%eval -7.24] } 7. Nc3 { [%eval -7.29] } 7... Bf5 { [%eval -7.3] } 8. f3 { [%eval -7.37] } 8... e5 { [%eval -7.51] } 9. g4 { [%eval -7.53] } 9... Be6 { [%eval -7.49] } 10. Bg2 { [%eval -7.68] } 10... f6 { [%eval -7.53] } 11. f4 { [%eval -7.82] } 11... Bxg4 { [%eval -7.76] } 12. Bxc6+ { [%eval -7.87] } 12... bxc6 { [%eval -7.81] } 13. fxe5 { [%eval -7.71] } 13... Bb4 { [%eval -7.09] } 14. a3 { [%eval -7.74] } 14... Bxc3+ { [%eval -7.61] } 15. bxc3 { [%eval -7.54] } 15... Ne7 { [%eval -7.1] } 16. Rg1 { [%eval -7.04] } 16... Bf5 { [%eval -5.77] } 17. Rxg7 { [%eval -5.76] } 17... Ng6 { [%eval -5.67] } 18. exf6 { [%eval -5.26] } 18... Kf8 { [%eval 1.16] } 19. Rxc7 { [%eval 0.23] } 19... Bxd3 { [%eval 5.52] } 20. Bh6+ { [%eval 5.47] } 20... Ke8 { [%eval 5.55] } 21. f7+ { [%eval 0.0] } 21... Kd8 { [%eval 0.03] } 22. Rxc6 { [%eval -0.01] } 22... Kd7 { [%eval 0.05] } 23. Rxg6 { [%eval -6.12] } 23... hxg6 { [%eval -6.06] } 24. f8=Q { [%eval -6.7] } 24... Raxf8 { [%eval -6.1] } 25. Bxf8 { [%eval -6.09] } 25... Rxf8 { [%eval -5.85] } 26. Rd1 { [%eval -6.06] } 26... Rf3 { [%eval -6.2] } 27. c4 { [%eval -6.49] } 27... Kc6 { [%eval -6.56] } 28. Rd2 { [%eval #-1] } 28... Bxc4 { [%eval -6.18] } 29. Rc2 { [%eval -6.4] } 29... Kb5 { [%eval -6.38] } 30. Kd2 { [%eval -6.98] } 30... Rxa3 { [%eval -6.71] } 31. Rc3 { [%eval -9.17] } 31... Rxc3 { [%eval -10.09] } 32. Kxc3 { [%eval -9.54] } 32... Be6 { [%eval -9.08] } 33. Kd4 { [%eval -9.53] } 33... Bh3 { [%eval -9.43] } 34. Ke3 { [%eval -75.12] } 34... a5 { [%eval -9.4] } 35. Kd2 { [%eval -52.48] } 35... Kb4 { [%eval -91.65] } 36. Kc2 { [%eval -12.56] } 36... Ka3 { [%eval -51.85] } 37. Kb1 { [%eval -91.65] } 37... a4 { [%eval -91.65] } 38. Ka1 { [%eval #-10] } 38... g5 { [%eval #-9] } 39. Kb1 { [%eval #-9] } 39... Kb3 { [%eval #-8] } 40. Ka1 { [%eval #-6] } 40... Kc3 { [%eval -7.94] } 41. Kb1 { [%eval #-7] } 41... Kd3 { [%eval -8.28] } 42. Ka2 { [%eval -8.2] } 42... Ke2 { [%eval -8.19] } 43. Ka3 { [%eval -8.17] } 43... Kf2 { [%eval -7.97] } 44. Kxa4 { [%eval #-14] } 44... Kg2 { [%eval #-13] } 45. Kb3 { [%eval -90.64] } 45... Kxh2 { [%eval -67.68] } 46. Kc2 { [%eval -63.07] } 46... Kg2 { [%eval #-11] } 47. Kd2 { [%eval #-11] } 47... Kf2 { [%eval #-10] } 48. Kd3 { [%eval #-10] } 48... g4 { [%eval #-9] } 49. Ke4 { [%eval #-9] } 49... g3 { [%eval #-8] } 50. Kf4 { [%eval #-8] } 50... g2 { [%eval #-7] } 51. Kg5 { [%eval #-6] } 51... g1=Q+ { [%eval #-5] } 52. Kf4 { [%eval #-3] } 52... Bc8 { [%eval #-6] } 53. Ke4 { [%eval #-5] } 53... Qg4+ { [%eval #-6] } 54. Kd3 { [%eval #-4] } 54... Bf5+ { [%eval #-4] } 55. Kd2 { [%eval #-2] } 55... Bh7 { [%eval #-4] } 56. Kc3 { [%eval #-4] } 56... Qe4 { [%eval #-4] } 57. Kd2 { [%eval #-1] } 57... Qf3 { [%eval #-2] } 58. Kc1 { [%eval #-2] } 58... Qe2 { [%eval 0.0] } 1/2-1/2
+
+

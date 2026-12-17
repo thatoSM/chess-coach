@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/uyfqk3k0"]
+[Date "2026.12.16"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Romanjik"]
+[Result "1-0"]
+[GameId "uyfqk3k0"]
+[UTCDate "2026.12.16"]
+[UTCTime "10:40:59"]
+[WhiteElo "932"]
+[BlackElo "882"]
+[WhiteRatingDiff "+17"]
+[BlackRatingDiff "-4"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[Termination "Time forfeit"]
+
+1. e4 d5 2. Nf3 dxe4 3. Ng1 e3 4. fxe3 e6 5. d4 Bd7 6. Ke2 b6 7. g3 Nc6 8. Qd2 g6 9. c3 Bg7 10. Bg2 Nge7 11. Nf3 O-O 12. h3 Nb4 13. b3 Nxa2 14. Qxa2 a5 15. Qa3 b5 16. Bd2 b4 17. cxb4 axb4 18. Qxb4 Rxa1 19. Qc3 Rxb1 20. Rxb1 Nc6 21. Qd3 e5 22. Nxe5 Nxe5 23. dxe5 g5 24. Qxd7 Qxd7 25. Bc6 Kh8 26. Rc1 Qd5 27. Bxd5 Rd8 28. Rxc7 Rxd5 29. e4 Rxe5 30. Rc8+ 1-0
+
+
