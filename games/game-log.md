@@ -25,6 +25,28 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1457 | LOSS | Black | ab_2517 (709) | *pending* |
+| 1456 | LOSS | Black | Jesusalfredo12 (1038) | *pending* |
+| 1455 | DRAW | Black | thefruitofgrisaia (960) | *pending* |
+| 1454 | WIN | White | Banubaglanqyzy (1543) | *pending* |
+| 1453 | LOSS | White | Difado1972 (1084) | *pending* |
+| 1452 | WIN | White | ntams (951) | *pending* |
+| 1451 | LOSS | White | w3asnt (976) | *pending* |
+| 1450 | WIN | Black | Ya_Hi (891) | *pending* |
+| 1449 | WIN | Black | Roadtogm95 (965) | *pending* |
+| 1448 | LOSS | White | sigmaBoss1 (1135) | *pending* |
+| 1447 | WIN | Black | vickey-20 (765) | *pending* |
+| 1446 | LOSS | Black | ianzke_cee (1021) | *pending* |
+| 1445 | LOSS | White | ianzke_cee (951) | *pending* |
+| 1444 | WIN | White | Romanjik (882) | *pending* |
+| 1443 | WIN | White | lavreshnik (750) | *pending* |
+| 1442 | LOSS | Black | elkbd (919) | *pending* |
+| 1441 | WIN | Black | Heartworked_Bathory (997) | *pending* |
+| 1440 | LOSS | White | vijayam2797 (880) | *pending* |
+| 1439 | LOSS | Black | vijayam2797 (873) | *pending* |
+| 1438 | DRAW | White | DerBusch (924) | *pending* |
+| 1437 | WIN | Black | elkbd (887) | *pending* |
+| 1436 | DRAW | White | MiyamotoMusai (1655) | *pending* |
 | 1435 | WIN | Black | Nikolay_lubchenko (1729) | *pending* |
 | 1434 | WIN | White | Omulb1 (1622) | *pending* |
 | 1433 | LOSS | Black | SErDed1959lll (1606) | *pending* |
@@ -203,28 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1260 | WIN | Black | Ashot2707 (1500) | *pending* |
 | 1259 | WIN | White | sarma2002 (1603) | *pending* |
 | 1258 | LOSS | Black | ariel_manto2 (1477) | *pending* |
-| 1257 | WIN | White | H_2017 (1471) | *pending* |
-| 1256 | WIN | Black | chryskinge (1461) | *pending* |
-| 1255 | WIN | White | sunrunner7 (1482) | *pending* |
-| 1254 | WIN | Black | graanfer (1473) | *pending* |
-| 1253 | WIN | White | Anna_Poletaeva (1356) | *pending* |
-| 1252 | DRAW | White | cabeljonny (1531) | *pending* |
-| 1251 | WIN | White | sunfloxxer (1500) | *pending* |
-| 1250 | LOSS | Black | Uiej (1496) | *pending* |
-| 1249 | WIN | White | Abhirampillai123 (1500) | *pending* |
-| 1248 | WIN | Black | Himesh_06 (1475) | *pending* |
-| 1247 | WIN | Black | TimBlack (986) | *pending* |
-| 1246 | WIN | Black | Qiu2016122 (993) | *pending* |
-| 1245 | WIN | White | MatthewClark (1238) | *pending* |
-| 1244 | LOSS | Black | MatthewClark (1229) | *pending* |
-| 1243 | LOSS | White | krivchenkovboris (1431) | *pending* |
-| 1242 | DRAW | White | torkashaliiran (1544) | *pending* |
-| 1241 | LOSS | White | ramy140114 (1461) | *pending* |
-| 1240 | WIN | Black | gizlacoc (1449) | *pending* |
-| 1239 | DRAW | Black | FrankJavier2026 (1534) | *pending* |
-| 1238 | WIN | Black | Charles-Ye (1413) | *pending* |
-| 1237 | WIN | White | ja1rondon (1500) | *pending* |
-| 1236 | WIN | White | gasoleros (1506) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
