@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/8kIiAu4C"]
+[Date "2026.12.17"]
+[Round "-"]
+[White "Yuvansh213"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "8kIiAu4C"]
+[UTCDate "2026.12.17"]
+[UTCTime "12:49:54"]
+[WhiteElo "1031"]
+[BlackElo "1012"]
+[WhiteRatingDiff "+25"]
+[BlackRatingDiff "-8"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B12"]
+[Opening "Caro-Kann Defense"]
+[Termination "Normal"]
+
+1. e4 c6 2. d4 d5 3. Nf3 dxe4 4. Nfd2 Nf6 5. Nxe4 Nxe4 6. Nc3 Nxc3 7. bxc3 Qd6 8. Bf4 Qxf4 9. g3 Qe4+ 10. Be2 Bg4 11. Rg1 Bxe2 12. Qxe2 Qxe2+ 13. Kxe2 e6 14. Rad1 Nd7 15. Kd3 Bd6 16. Rge1 f6 17. Rd2 e5 18. Rde2 O-O 19. dxe5 Rfe8 20. exd6 Rxe2 21. Rxe2 Nc5+ 22. Kc4 Ne4 23. Rxe4 Rd8 24. d7 Rxd7 25. Re8+ Kf7 26. Re4 b5+ 27. Kc5 a6 28. Kb6 a5 29. Kxc6 a4 30. Kxb5 Rd6 31. f4 Rd5+ 32. Kxa4 Rc5 33. Kb4 Rc6 34. Kb5 Rc7 35. Rc4 Rxc4 36. Kxc4 Ke6 37. a4 Kd6 38. a5 Kc6 39. a6 Kc7 40. Kb5 Kb8 41. Kb6 f5 42. a7+ Ka8 43. Kc7 Kxa7 44. c4 Ka6 45. c5 Kb5 46. c6 Kc5 47. Kd7 Kb6 48. c7 Kb7 49. c8=Q+ Kb6 50. Qc6+ Ka5 51. Kc7 Kb4 52. Kb6 Ka3 53. Qb5 Ka2 54. Ka5 Ka3 55. Qb3# 1-0
+
+

@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/vQlAU1NC"]
+[Date "2026.12.17"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Abomohammedalshekh56"]
+[Result "1-0"]
+[GameId "vQlAU1NC"]
+[UTCDate "2026.12.17"]
+[UTCTime "12:23:50"]
+[WhiteElo "973"]
+[BlackElo "894"]
+[WhiteRatingDiff "+8"]
+[BlackRatingDiff "-36"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "C41"]
+[Opening "Philidor Defense"]
+[Termination "Time forfeit"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Qe7 4. dxe5 dxe5 5. Nfd2 Be6 6. b3 Qb4 7. c4 Qc3 8. Bb2 Bd5 9. Qc2 c6 10. Qxc3 Nd7 11. Qxe5+ Be7 12. Qb8+ 1-0
+
+

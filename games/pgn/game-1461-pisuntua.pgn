@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/WlKPkDHw"]
+[Date "2026.12.17"]
+[Round "-"]
+[White "pisuntua"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "WlKPkDHw"]
+[UTCDate "2026.12.17"]
+[UTCTime "11:58:33"]
+[WhiteElo "978"]
+[BlackElo "950"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+14"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nf3 d5 3. Ne5 Nf6 4. Bc4 Nxe4 5. Bxd5 cxd5 6. Qh5 Qc7 7. Qxf7+ Kd8 8. Qe8+ Kxe8 9. Ng6 hxg6 10. f3 Nf6 11. f4 Qc6 12. f5 a6 13. O-O gxf5 14. Rxf5 Bd7 15. Rxd5 Qxd5 16. c4 Qxc4 17. d3 Qxd3 18. Bd2 Qe3+ 19. Bxe3 Nd5 20. Bc5 Ne3 0-1
+
+

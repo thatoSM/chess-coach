@@ -25,6 +25,24 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1475 | WIN | White | tomasmeri (1628) | *pending* |
+| 1474 | WIN | Black | IAmLegend001 (1232) | *pending* |
+| 1473 | LOSS | Black | Yuvansh213 (1031) | *pending* |
+| 1472 | WIN | White | Squalidelk7 (968) | *pending* |
+| 1471 | WIN | White | ProudDan (1150) | *pending* |
+| 1470 | WIN | White | praderi (846) | *pending* |
+| 1469 | WIN | White | killerrrrrr1990 (734) | *pending* |
+| 1468 | LOSS | Black | fang_yuan00 (922) | *pending* |
+| 1467 | WIN | Black | ezequiel12333 (997) | *pending* |
+| 1466 | WIN | White | Abomohammedalshekh56 (894) | *pending* |
+| 1465 | WIN | Black | NEXINno1 (838) | *pending* |
+| 1464 | WIN | White | fang_yuan00 (990) | *pending* |
+| 1463 | DRAW | White | tyzarazebatel (968) | *pending* |
+| 1462 | LOSS | Black | georgy1m (1007) | *pending* |
+| 1461 | WIN | Black | pisuntua (978) | *pending* |
+| 1460 | WIN | White | anton_1098 (973) | *pending* |
+| 1459 | LOSS | Black | JacobNino (1583) | *pending* |
+| 1458 | WIN | Black | jorgearagon562 (1695) | *pending* |
 | 1457 | LOSS | Black | ab_2517 (709) | *pending* |
 | 1456 | LOSS | Black | Jesusalfredo12 (1038) | *pending* |
 | 1455 | DRAW | Black | thefruitofgrisaia (960) | *pending* |
@@ -207,24 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1278 | LOSS | Black | S_F02 (1583) | *pending* |
 | 1277 | WIN | Black | atlante-farnese (1529) | *pending* |
 | 1276 | WIN | Black | DanGeorg (1634) | *pending* |
-| 1275 | LOSS | White | island333 (1605) | *pending* |
-| 1274 | WIN | Black | vakero11 (1633) | *pending* |
-| 1273 | WIN | Black | sd-sd-torneio2024 (1557) | *pending* |
-| 1272 | WIN | White | Albin8340 (1524) | *pending* |
-| 1271 | LOSS | Black | leraklim (1327) | *pending* |
-| 1270 | WIN | White | SybrenJ (1500) | *pending* |
-| 1269 | WIN | White | cheetah6996 (1476) | *pending* |
-| 1268 | LOSS | White | milonga54 (1503) | *pending* |
-| 1267 | WIN | Black | danyainferno (1500) | *pending* |
-| 1266 | LOSS | Black | Alex270911 (1625) | *pending* |
-| 1265 | WIN | White | Worolga (1541) | *pending* |
-| 1264 | WIN | Black | Dejvmaster (1438) | *pending* |
-| 1263 | LOSS | White | joachimhof (1506) | *pending* |
-| 1262 | WIN | White | Abbalz (1483) | *pending* |
-| 1261 | WIN | White | Xeon-lish (1500) | *pending* |
-| 1260 | WIN | Black | Ashot2707 (1500) | *pending* |
-| 1259 | WIN | White | sarma2002 (1603) | *pending* |
-| 1258 | LOSS | Black | ariel_manto2 (1477) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

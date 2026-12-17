@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/99tq3y0f"]
+[Date "2026.12.17"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "ProudDan"]
+[Result "1-0"]
+[GameId "99tq3y0f"]
+[UTCDate "2026.12.17"]
+[UTCTime "12:43:07"]
+[WhiteElo "990"]
+[BlackElo "1150"]
+[WhiteRatingDiff "+14"]
+[BlackRatingDiff "-8"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[Termination "Time forfeit"]
+
+1. e4 d5 2. Nf3 dxe4 3. Nh4 Nf6 4. Qe2 g5 5. Nf5 Bh6 6. Ng7+ Kf8 7. Ne6+ fxe6 8. f3 1-0
+
+
