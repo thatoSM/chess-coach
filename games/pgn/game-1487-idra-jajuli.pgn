@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/zFRs6J0d"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "Idra-Jajuli"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "zFRs6J0d"]
+[UTCDate "2026.12.18"]
+[UTCTime "08:06:25"]
+[WhiteElo "1138"]
+[BlackElo "1006"]
+[WhiteRatingDiff "+20"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "A00"]
+[Opening "Hungarian Opening: Slav Formation"]
+[Termination "Time forfeit"]
+
+1. g3 { [%eval 0.1] } 1... c6 { [%eval 0.22] } 2. Bg2 { [%eval 0.14] } 2... d5 { [%eval 0.16] } 3. e3 { [%eval -0.36] } 3... Bf5 { [%eval 0.01] } 4. Ne2 { [%eval -0.26] } 4... e6 { [%eval 0.0] } 5. d4 { [%eval -0.26] } 5... Nf6 { [%eval -0.22] } 6. Nd2 { [%eval -0.41] } 6... Bb4 { [%eval -0.12] } 7. b3 { [%eval -0.41] } 7... Nbd7 { [%eval -0.4] } 8. Bb2 { [%eval -0.48] } 8... Qa5 { [%eval 0.0] } 9. O-O { [%eval -3.1] } 9... Bxd2 { [%eval -2.91] } 10. Bc3 { [%eval -9.94] } 10... Bxc3 { [%eval -9.83] } 11. Nxc3 { [%eval -9.62] } 11... Qxc3 { [%eval -9.66] } 12. Qe1 { [%eval -9.34] } 12... Qxe1 { [%eval -9.24] } 13. Rfxe1 { [%eval -9.22] } 13... Bxc2 { [%eval -9.2] } 14. Rec1 { [%eval -9.29] } 14... Be4 { [%eval -9.24] } 15. Bxe4 { [%eval -9.18] } 15... Nxe4 { [%eval -9.12] } 16. f3 { [%eval -9.3] } 16... Nd2 { [%eval -7.87] } 17. b4 { [%eval -9.36] } 17... Nc4 { [%eval -9.09] } 18. e4 { [%eval -9.17] } 18... O-O { [%eval -8.92] } 19. exd5 { [%eval -8.96] } 19... exd5 { [%eval -8.98] } 20. f4 { [%eval -8.76] } 20... Rfe8 { [%eval -8.69] } 21. f5 { [%eval -8.83] } 21... Re4 { [%eval -8.84] } 22. f6 { [%eval -9.23] } 22... Nxf6 { [%eval -9.44] } 23. Re1 { [%eval -9.76] } 23... Rae8 { [%eval -9.71] } 24. Rxe4 { [%eval -9.46] } 24... Nxe4 { [%eval -8.87] } 25. Re1 { [%eval -9.17] } 25... Ncd2 { [%eval -9.2] } 26. Kg2 { [%eval -9.54] } 26... f5 { [%eval -9.54] } 27. h3 { [%eval -10.56] } 27... g5 { [%eval -10.27] } 28. g4 { [%eval -11.4] } 28... fxg4 { [%eval -11.18] } 29. hxg4 { [%eval -10.45] } 29... Kg7 { [%eval -10.66] } 30. Kh3 { [%eval -12.03] } 30... Kg6 { [%eval -11.98] } 31. a4 { [%eval -12.88] } 31... h5 { [%eval -12.16] } 32. b5 { [%eval #-10] } 32... hxg4+ { [%eval #-11] } 33. Kxg4 { [%eval #-7] } 33... Rf8 { [%eval #-6] } 34. Kh3 { [%eval #-6] } 34... Rf3+ { [%eval #-5] } 35. Kg2 { [%eval #-4] } 35... g4 { [%eval #-5] } 36. bxc6 { [%eval #-3] } 36... bxc6 { [%eval #-5] } 37. Rf1 { [%eval #-3] } 37... Nxf1 { [%eval #-4] } 38. Kg1 { [%eval #-4] } 38... Nfd2 { [%eval #-3] } 39. Kg2 { [%eval #-3] } 39... Kg5 { [%eval #-3] } 40. a5 { [%eval #-3] } 40... Kf4 { [%eval #-3] } 41. a6 { [%eval #-3] } 41... Rf2+ { [%eval #-2] } 42. Kg1 { [%eval #-2] } 42... Rf1+ { [%eval #-3] } 43. Kg2 { [%eval #-3] } 43... g3 { [%eval #-2] } 44. Kh3 { [%eval #-2] } 44... g2 { [%eval #-3] } 45. Kh4 { [%eval #-1] } 45... g1=Q { [%eval #-1] } 46. Kh5 { [%eval #-1] } 46... Qh1+ { [%eval #-3] } 47. Kg6 { [%eval #-3] } 47... Rg1+ { [%eval #-2] } 48. Kf7 { [%eval #-2] } 48... Qh7+ { [%eval #-1] } 49. Ke6 { [%eval #-1] } 49... Ng5+ { [%eval #-3] } 50. Kd6 { [%eval #-3] } 50... Nc4+ { [%eval #-3] } 51. Kxc6 { [%eval #-3] } 51... Ne6 { [%eval #-3] } 52. Kxd5 { [%eval #-2] } 52... Qf5+ { [%eval #-4] } 53. Kxc4 { [%eval #-4] } 53... Qc2+ { [%eval #-3] } 54. Kd5 { [%eval #-3] } 1-0
+
+

@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/0g0LXBtc"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "LuvisiE13"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "0g0LXBtc"]
+[UTCDate "2026.12.18"]
+[UTCTime "09:04:12"]
+[WhiteElo "851"]
+[BlackElo "1026"]
+[WhiteRatingDiff "-11"]
+[BlackRatingDiff "+4"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense: Two Knights Attack"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nf3 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Bd3 Bxe4 6. Bxe4 Nf6 7. d4 Nxe4 0-1
+
+

@@ -25,6 +25,35 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1504 | LOSS | Black | racourix (1251) | *pending* |
+| 1503 | LOSS | White | Atinaj (1097) | *pending* |
+| 1502 | WIN | White | JBLHeadphones (1024) | *pending* |
+| 1501 | LOSS | Black | Tarun_DLCA (1651) | *pending* |
+| 1500 | WIN | White | king-size22 (841) | *pending* |
+| 1499 | LOSS | Black | invstoyXO (920) | *pending* |
+| 1498 | WIN | Black | arkanyagiz61 (904) | *pending* |
+| 1497 | LOSS | Black | pablodgomezm (815) | *pending* |
+| 1496 | WIN | Black | LuvisiE13 (851) | *pending* |
+| 1495 | DRAW | White | CB_Harsha_1 (872) | *pending* |
+| 1494 | WIN | White | hanhung2011 (757) | *pending* |
+| 1493 | WIN | White | MrRoiih (1168) | *pending* |
+| 1492 | WIN | White | Joey123455 (751) | *pending* |
+| 1491 | WIN | White | yacheburek (740) | *pending* |
+| 1490 | WIN | White | hanhung2011 (771) | *pending* |
+| 1489 | WIN | Black | RahulB_06 (673) | *pending* |
+| 1488 | WIN | White | Bialy81 (945) | *pending* |
+| 1487 | LOSS | Black | Idra-Jajuli (1138) | *pending* |
+| 1486 | LOSS | White | Bang-Get-Low (920) | *pending* |
+| 1485 | WIN | White | Bakhaw (1407) | *pending* |
+| 1484 | WIN | Black | rajaajar (1458) | *pending* |
+| 1483 | WIN | White | jamal8337 (1666) | *pending* |
+| 1482 | WIN | Black | Ya_Hi (930) | *pending* |
+| 1481 | LOSS | Black | lehoangphuckhang (955) | *pending* |
+| 1480 | WIN | White | Saxtyq10 (965) | *pending* |
+| 1479 | LOSS | Black | Kosis (1130) | *pending* |
+| 1478 | DRAW | White | CereXa (999) | *pending* |
+| 1477 | WIN | Black | APRENDIZDJFC (1670) | *pending* |
+| 1476 | LOSS | Black | Allsacrifice (1591) | *pending* |
 | 1475 | WIN | White | tomasmeri (1628) | *pending* |
 | 1474 | WIN | Black | IAmLegend001 (1232) | *pending* |
 | 1473 | LOSS | Black | Yuvansh213 (1031) | *pending* |
@@ -196,35 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1307 | LOSS | Black | Iranches (1323) | *pending* |
 | 1306 | LOSS | Black | bgaylor (1519) | *pending* |
 | 1305 | WIN | White | bayram3 (1500) | *pending* |
-| 1304 | WIN | White | KVTIGER (1433) | *pending* |
-| 1303 | WIN | White | Yusif1317 (1500) | *pending* |
-| 1302 | LOSS | White | Pankrat_mh (1511) | *pending* |
-| 1301 | WIN | Black | sd-sd-torneio2024 (1537) | *pending* |
-| 1300 | LOSS | White | sd-sd-torneio2024 (1530) | *pending* |
-| 1299 | WIN | White | sakib98 (1500) | *pending* |
-| 1298 | WIN | Black | Anatoly_974 (1472) | *pending* |
-| 1297 | WIN | White | Hossein_Amani (1489) | *pending* |
-| 1296 | WIN | White | JosephK1975 (1628) | *pending* |
-| 1295 | LOSS | Black | PedroLopez5144 (1493) | *pending* |
-| 1294 | WIN | Black | heathenssoul (1251) | *pending* |
-| 1293 | WIN | White | Nole1957 (1544) | *pending* |
-| 1292 | WIN | White | rafa_flamenquin (1241) | *pending* |
-| 1291 | WIN | Black | Yauhen1982 (1326) | *pending* |
-| 1290 | LOSS | White | IlREelaREGINA (1489) | *pending* |
-| 1289 | LOSS | Black | Chandramoulibadal33 (1523) | *pending* |
-| 1288 | LOSS | White | ARJAarupSAHA (1546) | *pending* |
-| 1287 | LOSS | Black | Fomichev-Evgeniy (1413) | *pending* |
-| 1286 | LOSS | White | Malikbulldog11 (1571) | *pending* |
-| 1285 | LOSS | Black | ZB_BASURTO1960 (1470) | *pending* |
-| 1284 | LOSS | Black | Rafismaster0 (1525) | *pending* |
-| 1283 | WIN | White | Ehn-Aton (1504) | *pending* |
-| 1282 | WIN | Black | kotoramon (1595) | *pending* |
-| 1281 | LOSS | White | DoctorShe (1511) | *pending* |
-| 1280 | WIN | White | AnpuTheDestroyer777 (1547) | *pending* |
-| 1279 | WIN | White | Santhoshovk (1522) | *pending* |
-| 1278 | LOSS | Black | S_F02 (1583) | *pending* |
-| 1277 | WIN | Black | atlante-farnese (1529) | *pending* |
-| 1276 | WIN | Black | DanGeorg (1634) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

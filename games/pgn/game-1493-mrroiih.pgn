@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/7Xr1Le4K"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "MrRoiih"]
+[Result "1-0"]
+[GameId "7Xr1Le4K"]
+[UTCDate "2026.12.18"]
+[UTCTime "08:48:49"]
+[WhiteElo "1018"]
+[BlackElo "1168"]
+[WhiteRatingDiff "+9"]
+[BlackRatingDiff "-47"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B02"]
+[Opening "Alekhine Defense"]
+[Termination "Time forfeit"]
+
+1. e4 Nf6 2. e5 g6 3. d3 Bg7 4. e6 fxe6 5. Be2 O-O 6. f3 h6 7. g3 d5 8. h3 c5 9. f4 b5 10. c3 a5 11. b3 g5 12. a3 gxf4 13. Nd2 Bb7 14. Bb2 d4 15. gxf4 dxc3 16. Bxc3 b4 17. axb4 axb4 18. Bb2 c4 19. Nxc4 1-0
+
+

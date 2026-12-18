@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/5JXWTSEj"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "hanhung2011"]
+[Result "1-0"]
+[GameId "5JXWTSEj"]
+[UTCDate "2026.12.18"]
+[UTCTime "08:49:45"]
+[WhiteElo "1027"]
+[BlackElo "757"]
+[WhiteRatingDiff "+2"]
+[BlackRatingDiff "-3"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C41"]
+[Opening "Philidor Defense: Exchange Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... d6 { [%eval 0.43] } 2. d4 { [%eval 0.51] } 2... e5 { [%eval 0.72] } 3. Nf3 { [%eval 0.58] } 3... exd4 { [%eval 0.45] } 4. Nxd4 { [%eval 0.5] } 4... Nf6 { [%eval 0.56] } 5. e5 { [%eval -2.0] } 5... dxe5 { [%eval -2.05] } 6. Nf3 { [%eval -2.2] } 6... Qd7 { [%eval -0.63] } 7. Qxd7+ { [%eval -1.39] } 7... Bxd7 { [%eval -0.12] } 8. Bg5 { [%eval -2.0] } 8... h6 { [%eval -1.84] } 9. Bxf6 { [%eval -2.16] } 9... gxf6 { [%eval -2.05] } 10. Nfd2 { [%eval -3.19] } 10... Nc6 { [%eval -3.0] } 11. Nc3 { [%eval -3.12] } 11... O-O-O { [%eval -3.17] } 12. Bc4 { [%eval -3.43] } 12... Bb4 { [%eval -0.86] } 13. Bxf7 { [%eval -0.84] } 13... Bxc3 { [%eval -0.24] } 14. bxc3 { [%eval -0.27] } 14... Kb8 { [%eval -0.11] } 15. g4 { [%eval -1.35] } 15... Rhf8 { [%eval -0.96] } 16. Bh5 { [%eval -1.17] } 16... f5 { [%eval -0.86] } 17. gxf5 { [%eval -0.81] } 17... Bxf5 { [%eval -0.81] } 18. f3 { [%eval -3.91] } 18... Bxc2 { [%eval -3.75] } 19. Ne4 { [%eval -4.99] } 19... Bxe4 { [%eval -4.81] } 20. fxe4 { [%eval -4.6] } 20... Ne7 { [%eval -3.14] } 21. Rd1 { [%eval -2.74] } 21... Rf4 { [%eval 8.52] } 22. Rxd8+ { [%eval 8.4] } 22... Nc8 { [%eval 8.15] } 23. Rd3 { [%eval 6.82] } 23... Rxe4+ { [%eval 6.84] } 24. Kd2 { [%eval 6.51] } 24... Nd6 { [%eval 6.66] } 25. Bf3 { [%eval 6.28] } 25... Ra4 { [%eval 6.43] } 26. Bd5 { [%eval 6.67] } 26... Nc4+ { [%eval 7.86] } 27. Bxc4 { [%eval 7.75] } 27... Rxc4 { [%eval #1] } 28. Rd8# { [%eval #0] } 1-0
+
+

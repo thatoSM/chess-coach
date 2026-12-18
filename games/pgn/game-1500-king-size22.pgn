@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/2cKoxZNj"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "king-size22"]
+[Result "1-0"]
+[GameId "2cKoxZNj"]
+[UTCDate "2026.12.18"]
+[UTCTime "13:31:08"]
+[WhiteElo "1017"]
+[BlackElo "841"]
+[WhiteRatingDiff "+3"]
+[BlackRatingDiff "-3"]
+[Variant "Standard"]
+[TimeControl "0+2"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Main Line"]
+[Termination "Normal"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Nf3 e5 5. d3 Nc6 6. g3 h6 7. Bg2 Bg4 8. O-O Bxf3 9. Qxf3 Qc5 10. b3 Nf6 11. Bb2 Be7 12. Rac1 O-O 13. Ne4 Qd5 14. Rfe1 Nxe4 15. Qxe4 Qe6 16. d4 Qf6 17. dxe5 Nxe5 18. Bxe5 Qg5 19. Bf4 Qb5 20. Qxe7 Rfe8 21. Qa3 Rxe1+ 22. Rxe1 c5 23. Be3 b6 24. Qb2 Qe8 25. c4 a5 26. Bxh6 gxh6 27. Rxe8+ Rxe8 28. Qc3 Kf8 29. Kf1 f5 30. f4 Kf7 31. Kf2 Ke6 32. Qe5+ Kd7 33. Qxe8+ Kxe8 34. Bc6+ Ke7 35. Bb5 Kd6 36. Kf3 h5 37. h3 Ke7 38. g4 hxg4+ 39. hxg4 fxg4+ 40. Kxg4 Kf6 41. Bd7 Ke7 42. Bc8 Kf6 43. f5 Ke7 44. Kg5 Kd8 45. Be6 Ke7 46. Kg6 Kf8 47. f6 Ke8 48. f7+ Kf8 49. Bd5 Ke7 50. Kg7 1-0
+
+

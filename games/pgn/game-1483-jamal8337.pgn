@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/OsxrYGGM"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "jamal8337"]
+[Result "1-0"]
+[GameId "OsxrYGGM"]
+[UTCDate "2026.12.18"]
+[UTCTime "07:27:52"]
+[WhiteElo "1628"]
+[BlackElo "1666"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-88"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "B03"]
+[Opening "Alekhine Defense"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... Nf6 { [%eval 0.68] } 2. e5 { [%eval 0.53] } 2... Nd5 { [%eval 0.51] } 3. d4 { [%eval 0.53] } 3... e6 { [%eval 0.78] } 4. Nf3 { [%eval 0.71] } 4... f6 { [%eval 1.57] } 5. Bc4 { [%eval 0.92] } 5... fxe5 { [%eval 1.35] } 6. Bxd5 { [%eval 0.78] } 6... exd5 { [%eval 0.58] } 7. Nxe5 { [%eval 0.42] } 7... Bd6 { [%eval 8.64] } 8. Qf3 { [%eval 0.83] } 8... c5 { [%eval #1] } 9. Qf7# { [%eval #0] } 1-0
+
+

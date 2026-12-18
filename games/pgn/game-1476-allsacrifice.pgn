@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/dEjWBQLk"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "Allsacrifice"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "dEjWBQLk"]
+[UTCDate "2026.12.18"]
+[UTCTime "04:43:04"]
+[WhiteElo "1591"]
+[BlackElo "1626"]
+[WhiteRatingDiff "+62"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "E20"]
+[Opening "Nimzo-Indian Defense"]
+[Termination "Normal"]
+
+1. c4 { [%eval 0.11] } 1... Nf6 { [%eval 0.14] } 2. Nc3 { [%eval 0.12] } 2... e6 { [%eval 0.27] } 3. d4 { [%eval 0.09] } 3... Bb4 { [%eval 0.15] } 4. Bd2 { [%eval 0.0] } 4... b6 { [%eval 0.17] } 5. e3 { [%eval 0.06] } 5... Ba6 { [%eval 0.27] } 6. Nf3 { [%eval 0.2] } 6... d5 { [%eval 4.47] } 7. cxd5 { [%eval 0.26] } 7... Bxf1 { [%eval 0.42] } 8. Rxf1 { [%eval 0.17] } 8... exd5 { [%eval 6.63] } 9. Ne5 { [%eval -0.08] } 9... Nfd7 { [%eval 2.38] } 10. Nxd5 { [%eval 2.18] } 10... Nxe5 { [%eval 3.68] } 11. Bxb4 { [%eval 0.44] } 11... Qxd5 { [%eval 0.39] } 12. dxe5 { [%eval 0.81] } 12... Qxe5 { [%eval 4.37] } 13. Bc3 { [%eval 0.46] } 13... Qxh2 { [%eval 7.37] } 14. Qd5 { [%eval 7.41] } 14... c6 { [%eval 8.2] } 15. Qe4+ { [%eval 6.98] } 15... Kf8 { [%eval 8.44] } 16. Bb4+ { [%eval 8.62] } 16... Kg8 { [%eval #1] } 17. O-O-O { [%eval 6.42] } 17... Qc7 { [%eval #1] } 18. Bd6 { [%eval 6.31] } 18... Qc8 { [%eval 6.3] } 19. Be7 { [%eval 0.89] } 19... Qe6 { [%eval #1] } 20. Rd8# { [%eval #0] } 1-0
+
+
