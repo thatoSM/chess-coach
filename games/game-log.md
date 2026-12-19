@@ -25,6 +25,17 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1515 | WIN | White | aidarf3 (1012) | *pending* |
+| 1514 | WIN | Black | LasPhobia (799) | *pending* |
+| 1513 | LOSS | White | wave_fx4 (1158) | *pending* |
+| 1512 | WIN | White | ChessYOSHI123 (1511) | *pending* |
+| 1511 | WIN | Black | salvatore3 (1603) | *pending* |
+| 1510 | LOSS | Black | teacheralba (1604) | *pending* |
+| 1509 | LOSS | White | helled (1476) | *pending* |
+| 1508 | WIN | Black | WHOOPTYY (857) | *pending* |
+| 1507 | WIN | White | WHOOPTYY (861) | *pending* |
+| 1506 | WIN | White | Luisfone999 (888) | *pending* |
+| 1505 | LOSS | White | mathi_b04 (899) | *pending* |
 | 1504 | LOSS | Black | racourix (1251) | *pending* |
 | 1503 | LOSS | White | Atinaj (1097) | *pending* |
 | 1502 | WIN | White | JBLHeadphones (1024) | *pending* |
@@ -214,17 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1318 | LOSS | Black | Alimjan1962 (1545) | *pending* |
 | 1317 | WIN | White | wed29 (1550) | *pending* |
 | 1316 | WIN | White | Wisja (1595) | *pending* |
-| 1315 | WIN | Black | Hitya (1406) | *pending* |
-| 1314 | DRAW | Black | BobbyFisher71 (1550) | *pending* |
-| 1313 | WIN | White | WAFIFA (1435) | *pending* |
-| 1312 | WIN | White | Math_Khak (1563) | *pending* |
-| 1311 | LOSS | Black | ekfansis (1594) | *pending* |
-| 1310 | WIN | Black | hareeth4k (1548) | *pending* |
-| 1309 | WIN | White | GBGRICH79 (1491) | *pending* |
-| 1308 | LOSS | White | hys_chess (1333) | *pending* |
-| 1307 | LOSS | Black | Iranches (1323) | *pending* |
-| 1306 | LOSS | Black | bgaylor (1519) | *pending* |
-| 1305 | WIN | White | bayram3 (1500) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
