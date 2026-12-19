@@ -1,0 +1,23 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/lNC8EUSi"]
+[Date "2026.12.19"]
+[Round "-"]
+[White "teacheralba"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "lNC8EUSi"]
+[UTCDate "2026.12.19"]
+[UTCTime "07:35:31"]
+[WhiteElo "1604"]
+[BlackElo "1384"]
+[WhiteRatingDiff "+2"]
+[BlackRatingDiff "-3"]
+[Variant "Standard"]
+[TimeControl "900+0"]
+[ECO "D02"]
+[Opening "Queen's Pawn Game: London System"]
+[Termination "Normal"]
+
+1. d4 Nf6 2. Bf4 d5 3. Nf3 e6 4. e3 b6 5. Be2 Bb7 6. c4 dxc4 7. Bxc4 Nbd7 8. Nc3 Bb4 9. a3 Be7 10. O-O O-O 11. Rc1 Re8 12. Re1 Nd5 13. Nxd5 Bxd5 14. Bxd5 exd5 15. Bxc7 Qc8 16. Bxb6 Qb7 17. Ba5 Qxb2 18. a4 Bb4 19. Bxb4 Qxb4 20. Rb1 Qxa4 21. Qxa4 1-0
+
+

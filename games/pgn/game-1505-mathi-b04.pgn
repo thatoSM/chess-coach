@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/vpwmuEVs"]
+[Date "2026.12.19"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "mathi_b04"]
+[Result "0-1"]
+[GameId "vpwmuEVs"]
+[UTCDate "2026.12.19"]
+[UTCTime "06:09:52"]
+[WhiteElo "1018"]
+[BlackElo "899"]
+[WhiteRatingDiff "-8"]
+[BlackRatingDiff "+7"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[Termination "Time forfeit"]
+
+1. e4 d5 2. Nf3 dxe4 3. Ng1 e3 4. fxe3 e5 5. Nf3 c5 6. d4 f6 7. dxc5 e4 0-1
+
+
