@@ -1,0 +1,23 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/jO5ocLUD"]
+[Date "2026.12.20"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Lebence"]
+[Result "1-0"]
+[GameId "jO5ocLUD"]
+[UTCDate "2026.12.20"]
+[UTCTime "08:22:41"]
+[WhiteElo "1392"]
+[BlackElo "1288"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "900+10"]
+[ECO "C45"]
+[Opening "Scotch Game"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Nxd4 { [%eval 0.63] } 5. Qxd4 { [%eval 0.54] } 5... d6 { [%eval 0.91] } 6. Nc3 { [%eval 0.97] } 6... Nf6 { [%eval 0.88] } 7. Bc4 { [%eval 0.61] } 7... Be6 { [%eval 0.76] } 8. O-O { [%eval 0.75] } 8... d5 { [%eval 4.36] } 9. exd5 { [%eval 4.21] } 9... Bb4 { [%eval 7.44] } 10. Bb5+ { [%eval 7.25] } 10... c6 { [%eval 7.18] } 11. Qxb4 { [%eval 7.28] } 11... Nxd5 { [%eval 7.43] } 12. Nxd5 { [%eval 7.11] } 12... Bxd5 { [%eval 7.58] } 13. Re1+ { [%eval 7.48] } 13... Be6 { [%eval 7.61] } 14. Bc4 { [%eval 7.82] } 14... Qd7 { [%eval 8.57] } 15. Bg5 { [%eval 8.33] } 15... a5 { [%eval 9.21] } 16. Qc5 { [%eval 9.0] } 16... h6 { [%eval 9.18] } 17. Rad1 { [%eval 9.23] } 1-0
+
+
