@@ -25,6 +25,16 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1525 | WIN | Black | Jayu9493 (840) | *pending* |
+| 1524 | WIN | Black | Jesus-Siddhartha (1403) | *pending* |
+| 1523 | WIN | Black | django1955 (1402) | *pending* |
+| 1522 | WIN | White | Lebence (1288) | *pending* |
+| 1521 | WIN | Black | Player64291 (1478) | *pending* |
+| 1520 | WIN | White | altan1919 (1335) | *pending* |
+| 1519 | WIN | Black | chaitanyacalfusion (1429) | *pending* |
+| 1518 | LOSS | White | DragonicBlast (1441) | *pending* |
+| 1517 | LOSS | Black | Tatiana1952 (1399) | *pending* |
+| 1516 | WIN | Black | zymona (1596) | *pending* |
 | 1515 | WIN | White | aidarf3 (1012) | *pending* |
 | 1514 | WIN | Black | LasPhobia (799) | *pending* |
 | 1513 | LOSS | White | wave_fx4 (1158) | *pending* |
@@ -215,16 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1328 | LOSS | White | nungrata15 (848) | *pending* |
 | 1327 | LOSS | White | behzadb2025 (1084) | *pending* |
 | 1326 | WIN | Black | paruschess (1053) | *pending* |
-| 1325 | LOSS | White | Atlassubluxation (1047) | *pending* |
-| 1324 | LOSS | Black | Neilmp (1616) | *pending* |
-| 1323 | WIN | White | Makson2018 (1316) | *pending* |
-| 1322 | WIN | Black | Ilya_Karasev (1434) | *pending* |
-| 1321 | LOSS | Black | juriy25 (1603) | *pending* |
-| 1320 | LOSS | White | EdiPopa (1477) | *pending* |
-| 1319 | WIN | Black | staff2018 (1437) | *pending* |
-| 1318 | LOSS | Black | Alimjan1962 (1545) | *pending* |
-| 1317 | WIN | White | wed29 (1550) | *pending* |
-| 1316 | WIN | White | Wisja (1595) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
