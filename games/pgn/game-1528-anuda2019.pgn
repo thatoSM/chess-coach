@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/8m72H08p"]
+[Date "2026.12.21"]
+[Round "-"]
+[White "Anuda2019"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "8m72H08p"]
+[UTCDate "2026.12.21"]
+[UTCTime "10:12:55"]
+[WhiteElo "1534"]
+[BlackElo "1643"]
+[WhiteRatingDiff "-18"]
+[BlackRatingDiff "+4"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense: Hillbilly Attack"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c6 { [%eval 0.31] } 2. Bc4 { [%eval -0.28] } 2... d5 { [%eval -0.2] } 3. exd5 { [%eval -0.29] } 3... cxd5 { [%eval -0.27] } 4. Bb5+ { [%eval -0.34] } 4... Bd7 { [%eval -0.34] } 5. Bxd7+ { [%eval -0.24] } 5... Nxd7 { [%eval -0.34] } 6. Nf3 { [%eval -0.36] } 6... Ngf6 { [%eval -0.26] } 7. O-O { [%eval -0.31] } 7... e6 { [%eval -0.26] } 8. Nc3 { [%eval -0.19] } 8... Be7 { [%eval -0.24] } 9. Re1 { [%eval -0.18] } 9... O-O { [%eval -0.18] } 10. Re2 { [%eval -0.41] } 10... a6 { [%eval -0.44] } 11. Qe1 { [%eval -0.62] } 11... b5 { [%eval -0.63] } 12. a3 { [%eval -0.69] } 12... h6 { [%eval -0.62] } 13. Ne5 { [%eval -4.5] } 13... Bd6 { [%eval -0.58] } 14. Nxd7 { [%eval -1.31] } 14... Qxd7 { [%eval -0.75] } 15. a4 { [%eval -4.1] } 15... Bb4 { [%eval -1.62] } 16. axb5 { [%eval -3.04] } 16... Bxc3 { [%eval -0.58] } 17. bxc3 { [%eval -0.75] } 17... axb5 { [%eval -0.76] } 18. Rxa8 { [%eval -1.87] } 18... Rxa8 { [%eval -1.86] } 19. d4 { [%eval -3.19] } 19... Ra1 { [%eval -2.79] } 20. Rd2 { [%eval -4.15] } 20... Ne4 { [%eval -3.36] } 21. Rd1 { [%eval -4.33] } 21... Qc6 { [%eval -4.37] } 22. Bb2 { [%eval -5.41] } 22... Rxd1 { [%eval -3.8] } 23. Qxd1 { [%eval -3.51] } 23... Nxc3 { [%eval -3.59] } 24. Qd2 { [%eval -4.21] } 24... Na4 { [%eval -3.26] } 25. Qb4 { [%eval -7.92] } 25... Qxc2 { [%eval -7.93] } 0-1
+
+
