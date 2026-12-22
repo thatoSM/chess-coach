@@ -25,6 +25,9 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1528 | WIN | Black | Anuda2019 (1534) | *pending* |
+| 1527 | WIN | White | FerdieNodalo (1488) | *pending* |
+| 1526 | WIN | White | walndinho (1444) | *pending* |
 | 1525 | WIN | Black | Jayu9493 (840) | *pending* |
 | 1524 | WIN | Black | Jesus-Siddhartha (1403) | *pending* |
 | 1523 | WIN | Black | django1955 (1402) | *pending* |
@@ -222,9 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1331 | WIN | White | TZUNAMl (983) | *pending* |
 | 1330 | WIN | Black | itvyzz (1087) | *pending* |
 | 1329 | WIN | Black | Sergeys_Teams (984) | *pending* |
-| 1328 | LOSS | White | nungrata15 (848) | *pending* |
-| 1327 | LOSS | White | behzadb2025 (1084) | *pending* |
-| 1326 | WIN | Black | paruschess (1053) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
