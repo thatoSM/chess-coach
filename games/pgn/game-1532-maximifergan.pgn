@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/ay965yoZ"]
+[Date "2026.12.23"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "MaximIfergan"]
+[Result "1-0"]
+[GameId "ay965yoZ"]
+[UTCDate "2026.12.23"]
+[UTCTime "15:28:40"]
+[WhiteElo "1028"]
+[BlackElo "933"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-4"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C45"]
+[Opening "Scotch Game: Schmidt Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Nf6 { [%eval 0.1] } 5. Nxc6 { [%eval 0.05] } 5... bxc6 { [%eval 0.15] } 6. Nc3 { [%eval 0.13] } 6... c5 { [%eval 3.13] } 7. Be3 { [%eval 1.2] } 7... c4 { [%eval 5.7] } 8. Bxc4 { [%eval 5.78] } 8... Bd6 { [%eval 6.04] } 9. O-O { [%eval 4.68] } 9... O-O { [%eval 4.7] } 10. a4 { [%eval 2.47] } 10... h6 { [%eval 4.96] } 11. Nd5 { [%eval 1.73] } 11... Be5 { [%eval 3.22] } 12. Nxf6+ { [%eval 3.08] } 12... Qxf6 { [%eval 3.02] } 13. c3 { [%eval 3.1] } 13... d6 { [%eval 6.74] } 14. Bd4 { [%eval 1.1] } 14... c5 { [%eval 1.53] } 15. Bxe5 { [%eval 1.43] } 15... Qxe5 { [%eval 1.47] } 16. Qd5 { [%eval 1.33] } 16... Qxd5 { [%eval 1.16] } 17. exd5 { [%eval 1.31] } 17... Bf5 { [%eval 1.51] } 18. Ba2 { [%eval -0.2] } 18... Rfe8 { [%eval 0.82] } 19. c4 { [%eval -0.91] } 19... Rab8 { [%eval -0.28] } 20. b3 { [%eval -0.58] } 20... a5 { [%eval 0.0] } 21. h3 { [%eval -1.2] } 21... Bd3 { [%eval 0.0] } 22. Rfe1 { [%eval 0.0] } 22... Rxe1+ { [%eval -0.07] } 23. Rxe1 { [%eval -0.16] } 23... Kh7 { [%eval 0.0] } 24. g4 { [%eval 0.0] } 24... g5 { [%eval 0.0] } 25. f3 { [%eval 0.0] } 25... Kg6 { [%eval 3.03] } 26. Kf2 { [%eval 0.0] } 26... Bc2 { [%eval 4.79] } 27. Re3 { [%eval 0.01] } 27... Bxb3 { [%eval 5.71] } 28. Bxb3 { [%eval 5.38] } 28... Rxb3 { [%eval 10.09] } 29. Rxb3 { [%eval 9.42] } 29... Kf6 { [%eval 10.28] } 30. Rb5 { [%eval 10.15] } 30... Ke5 { [%eval 10.01] } 31. Rxa5 { [%eval 9.79] } 31... Kd4 { [%eval 9.42] } 32. Ke2 { [%eval 10.08] } 32... Kxc4 { [%eval 9.83] } 33. Ra8 { [%eval 9.54] } 33... Kb4 { [%eval 10.27] } 34. Kd3 { [%eval 10.13] } 34... c4+ { [%eval 10.64] } 35. Kc2 { [%eval 10.08] } 35... c3 { [%eval 12.69] } 36. a5 { [%eval 12.51] } 36... Kc4 { [%eval 12.51] } 37. a6 { [%eval 11.31] } 37... Kxd5 { [%eval #9] } 38. Rc8 { [%eval #8] } 38... Kd4 { [%eval #8] } 39. a7 { [%eval #8] } 39... d5 { [%eval #6] } 40. a8=Q { [%eval #5] } 40... Ke3 { [%eval #5] } 41. Qa3 { [%eval 16.39] } 41... d4 { [%eval #6] } 42. Qa4 { [%eval #7] } 42... d3+ { [%eval #7] } 43. Kxc3 { [%eval #6] } 43... Ke2 { [%eval #5] } 44. Re8+ { [%eval #6] } 44... Kf1 { [%eval #3] } 45. Kxd3 { [%eval #5] } 45... Kg2 { [%eval #5] } 46. Qa1 { [%eval #4] } 46... Kxh3 { [%eval #3] } 47. Qh1+ { [%eval #3] } 47... Kg3 { [%eval #3] } 48. Re3 { [%eval #3] } 48... Kf4 { [%eval #1] } 49. Qh2# { [%eval #0] } 1-0
+
+

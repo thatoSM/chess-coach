@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/eYacXPFT"]
+[Date "2026.12.23"]
+[Round "-"]
+[White "archer711"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "eYacXPFT"]
+[UTCDate "2026.12.23"]
+[UTCTime "17:59:53"]
+[WhiteElo "1415"]
+[BlackElo "1644"]
+[WhiteRatingDiff "-3"]
+[BlackRatingDiff "+3"]
+[Variant "Standard"]
+[TimeControl "900+15"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c6 { [%eval 0.31] } 2. Nc3 { [%eval 0.21] } 2... d5 { [%eval 0.38] } 3. e5 { [%eval -0.23] } 3... Bf5 { [%eval 0.0] } 4. g3 { [%eval -1.19] } 4... e6 { [%eval -0.48] } 5. f4 { [%eval -0.98] } 5... Bg6 { [%eval -0.53] } 6. d4 { [%eval -0.45] } 6... c5 { [%eval -0.42] } 7. Bd3 { [%eval -0.7] } 7... cxd4 { [%eval -0.66] } 8. Bxg6 { [%eval -1.12] } 8... dxc3 { [%eval -1.08] } 9. Bxf7+ { [%eval -4.46] } 9... Kxf7 { [%eval -4.56] } 10. Qh5+ { [%eval -5.59] } 10... Ke7 { [%eval -4.1] } 11. bxc3 { [%eval -3.77] } 11... Qe8 { [%eval -4.16] } 12. Ba3+ { [%eval -5.44] } 12... Kd7 { [%eval -5.47] } 13. Qxe8+ { [%eval -5.34] } 13... Kxe8 { [%eval -5.15] } 14. Bxf8 { [%eval -5.2] } 14... Kxf8 { [%eval -5.07] } 15. Nf3 { [%eval -5.11] } 15... Ne7 { [%eval -3.15] } 16. Kd2 { [%eval -5.19] } 16... Nf5 { [%eval -3.86] } 17. g4 { [%eval -3.88] } 17... Ne7 { [%eval -2.77] } 18. Nd4 { [%eval -4.93] } 18... Nc8 { [%eval 0.04] } 19. a4 { [%eval -2.59] } 19... Nc6 { [%eval -2.78] } 20. Nxe6+ { [%eval -2.69] } 20... Ke7 { [%eval -0.13] } 21. Nxg7 { [%eval -0.16] } 21... Rg8 { [%eval 0.0] } 22. Nf5+ { [%eval 0.0] } 22... Ke6 { [%eval 0.0] } 23. h3 { [%eval 0.0] } 23... N8e7 { [%eval 0.19] } 24. Nd4+ { [%eval 0.18] } 24... Nxd4 { [%eval 1.15] } 25. cxd4 { [%eval 1.19] } 25... Nc6 { [%eval 2.43] } 26. f5+ { [%eval 2.28] } 26... Ke7 { [%eval 2.13] } 27. c3 { [%eval 2.33] } 27... Raf8 { [%eval 3.29] } 28. f6+ { [%eval 1.05] } 28... Ke6 { [%eval 1.0] } 29. Rab1 { [%eval 0.86] } 29... b6 { [%eval 1.11] } 30. Rb5 { [%eval 0.03] } 30... Rc8 { [%eval 0.75] } 31. Rg1 { [%eval 0.78] } 31... Na5 { [%eval 0.92] } 32. Kd3 { [%eval 0.19] } 32... h6 { [%eval 0.49] } 33. h4 { [%eval 0.55] } 33... Nc4 { [%eval 1.17] } 34. Rb4 { [%eval 0.14] } 34... Rg6 { [%eval 0.13] } 35. h5 { [%eval 0.0] } 35... Rg5 { [%eval 0.0] } 36. Ke2 { [%eval -1.54] } 36... Rcg8 { [%eval -1.56] } 37. Kf3 { [%eval -2.5] } 37... Nd2+ { [%eval 0.0] } 38. Kf4 { [%eval 0.0] } 38... Ne4 { [%eval 1.32] } 39. c4 { [%eval 1.23] } 39... Nc3 { [%eval 1.54] } 40. cxd5+ { [%eval -8.55] } 40... Nxd5+ { [%eval -8.42] } 41. Kf3 { [%eval -8.44] } 41... Nxb4 { [%eval -7.9] } 42. Ke4 { [%eval -10.74] } 42... Rxg4+ { [%eval #-17] } 43. Rxg4 { [%eval #-17] } 43... Rxg4+ { [%eval #-17] } 44. Ke3 { [%eval -13.98] } 44... Rh4 { [%eval -10.38] } 0-1
+
+

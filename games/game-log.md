@@ -25,6 +25,11 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1533 | WIN | Black | archer711 (1415) | *pending* |
+| 1532 | WIN | White | MaximIfergan (933) | *pending* |
+| 1531 | DRAW | Black | bicky_b (1595) | *pending* |
+| 1530 | WIN | White | mostafaahmed41 (1556) | *pending* |
+| 1529 | LOSS | White | dim7777 (1591) | *pending* |
 | 1528 | WIN | Black | Anuda2019 (1534) | *pending* |
 | 1527 | WIN | White | FerdieNodalo (1488) | *pending* |
 | 1526 | WIN | White | walndinho (1444) | *pending* |
@@ -220,11 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1336 | LOSS | White | DJ_Bustanut (1040) | *pending* |
 | 1335 | LOSS | White | Kennet_denmark (1209) | *pending* |
 | 1334 | WIN | Black | pbar (1037) | *pending* |
-| 1333 | LOSS | White | thienhoan (1170) | *pending* |
-| 1332 | WIN | Black | AnuelRojas (1092) | *pending* |
-| 1331 | WIN | White | TZUNAMl (983) | *pending* |
-| 1330 | WIN | Black | itvyzz (1087) | *pending* |
-| 1329 | WIN | Black | Sergeys_Teams (984) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
