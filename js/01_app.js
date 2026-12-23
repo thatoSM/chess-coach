@@ -1295,7 +1295,7 @@ function spMovesDraw(){
   let s=''; const off=sp.startFen?(sp.startFen.split(' ')[1]==='b'?1:0):0, n0=sp.startFen?+sp.startFen.split(' ')[5]:1;
   sp.sans.forEach((m,i)=>{ const j=i+off; if(j%2===0) s+=(n0+j/2)+'. '; else if(i===0) s+=n0+'... ';
     const mine=(j%2===0)===(sp.col==='w'); const txt=mine?'<b>'+m+'</b>':m; s+=(i===sp.book-1?txt+' <span class="small">(book ends)</span>':txt)+' '; });
-  $('spMoves').innerHTML=s;
+  $('spMoves').innerHTML=(sp.startFen?'<span class="small">Start position: '+sp.startFen+'</span><br>':'')+s;
 }
 function spButtons(){
   const playing=sp.state==='play'||sp.state==='book';
