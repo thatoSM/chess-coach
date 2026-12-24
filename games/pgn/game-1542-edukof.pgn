@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/dmIJ5wIQ"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "edukof"]
+[Result "1-0"]
+[GameId "dmIJ5wIQ"]
+[UTCDate "2026.12.24"]
+[UTCTime "19:36:29"]
+[WhiteElo "1038"]
+[BlackElo "995"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "30+1"]
+[ECO "B12"]
+[Opening "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense"]
+[Termination "Normal"]
+
+1. e4 c6 2. d4 d5 3. e5 c5 4. c3 e6 5. Nf3 Nc6 6. Bb5 Bd7 7. Bg5 Be7 8. Bxe7 Ngxe7 9. O-O c4 10. Ba4 O-O 11. Nbd2 h6 12. Re1 f6 13. exf6 gxf6 14. h3 Kh8 15. Qe2 Rg8 16. Qe3 f5 17. Qxh6# 1-0
+
+

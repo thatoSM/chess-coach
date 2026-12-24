@@ -25,6 +25,15 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1542 | WIN | White | edukof (995) | *pending* |
+| 1541 | LOSS | Black | pampatiamrutesh (931) | *pending* |
+| 1540 | LOSS | Black | gaby_aziz7 (1715) | *pending* |
+| 1539 | LOSS | Black | nbdr (978) | *pending* |
+| 1538 | LOSS | Black | Palak_Jadhav (1584) | *pending* |
+| 1537 | WIN | White | Nakshp7 (1107) | *pending* |
+| 1536 | WIN | Black | pfanii (961) | *pending* |
+| 1535 | WIN | White | Sriramikkeri (1462) | *pending* |
+| 1534 | LOSS | Black | salvatore3 (1587) | *pending* |
 | 1533 | WIN | Black | archer711 (1415) | *pending* |
 | 1532 | WIN | White | MaximIfergan (933) | *pending* |
 | 1531 | DRAW | Black | bicky_b (1595) | *pending* |
@@ -216,15 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1345 | LOSS | White | CATLegendYT (1500) | *pending* |
 | 1344 | WIN | Black | Prima_59 (1465) | *pending* |
 | 1343 | LOSS | White | hardik262 (1576) | *pending* |
-| 1342 | WIN | White | Leo716916 (1307) | *pending* |
-| 1341 | WIN | Black | guitarman44 (1345) | *pending* |
-| 1340 | LOSS | White | ayanshjaiswal2016 (1640) | *pending* |
-| 1339 | LOSS | White | Alihuen_11 (1344) | *pending* |
-| 1338 | LOSS | Black | t_simas (1632) | *pending* |
-| 1337 | WIN | Black | Denkovich (1143) | *pending* |
-| 1336 | LOSS | White | DJ_Bustanut (1040) | *pending* |
-| 1335 | LOSS | White | Kennet_denmark (1209) | *pending* |
-| 1334 | WIN | Black | pbar (1037) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

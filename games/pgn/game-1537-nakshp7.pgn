@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/RjTLxWVH"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Nakshp7"]
+[Result "1-0"]
+[GameId "RjTLxWVH"]
+[UTCDate "2026.12.24"]
+[UTCTime "13:16:07"]
+[WhiteElo "1038"]
+[BlackElo "1107"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "B30"]
+[Opening "Sicilian Defense: Old Sicilian"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... c5 { [%eval 0.32] } 2. Nf3 { [%eval 0.2] } 2... Nc6 { [%eval 0.3] } 3. c3 { [%eval 0.0] } 3... d6 { [%eval 0.57] } 4. d4 { [%eval 0.7] } 4... cxd4 { [%eval 0.79] } 5. cxd4 { [%eval 0.68] } 5... e5 { [%eval 1.23] } 6. d5 { [%eval 1.02] } 6... Nce7 { [%eval 1.26] } 7. Bb5+ { [%eval 0.92] } 7... Bd7 { [%eval 1.0] } 8. Qd3 { [%eval 0.91] } 8... Bxb5 { [%eval 0.98] } 9. Qxb5+ { [%eval 0.99] } 9... Qd7 { [%eval 1.01] } 10. Nc3 { [%eval 1.02] } 10... Qxb5 { [%eval 0.86] } 11. Nxb5 { [%eval 0.98] } 11... O-O-O { [%eval 3.8] } 12. Nxa7+ { [%eval 3.78] } 12... Kb8 { [%eval 4.58] } 13. Nb5 { [%eval 3.32] } 13... Rc8 { [%eval 6.72] } 14. O-O { [%eval 5.41] } 14... Nf6 { [%eval 6.99] } 15. Nxd6 { [%eval 6.97] } 15... Rd8 { [%eval 8.77] } 16. Nxf7 { [%eval 8.63] } 1-0
+
+

@@ -1,0 +1,23 @@
+[Event "rated ultraBullet game"]
+[Site "https://lichess.org/game/mJ4OjGKS"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "Palak_Jadhav"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "mJ4OjGKS"]
+[UTCDate "2026.12.24"]
+[UTCTime "13:18:46"]
+[WhiteElo "1584"]
+[BlackElo "1500"]
+[WhiteRatingDiff "+3"]
+[BlackRatingDiff "-181"]
+[Variant "Standard"]
+[TimeControl "15+0"]
+[ECO "B15"]
+[Opening "Caro-Kann Defense: Main Line"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nc3 d5 3. d4 dxe4 4. Nxe4 Nf6 5. Nxf6+ exf6 6. f4 Bf5 7. Nf3 Be7 8. Bd3 Bxd3 9. Qxd3 Nd7 10. O-O O-O 11. Ne5 Nxe5 12. fxe5 fxe5 13. dxe5 Qxd3 14. cxd3 Rfe8 15. d4 Bb4 16. Bf4 Rad8 17. Rad1 Bc3 18. a3 1-0
+
+

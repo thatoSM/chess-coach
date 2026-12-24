@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/n2urQYV0"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "pfanii"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "n2urQYV0"]
+[UTCDate "2026.12.24"]
+[UTCTime "12:58:54"]
+[WhiteElo "961"]
+[BlackElo "1033"]
+[WhiteRatingDiff "-12"]
+[BlackRatingDiff "+5"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "A20"]
+[Opening "English Opening: King's English Variation"]
+[Termination "Time forfeit"]
+
+1. c4 e5 2. g3 c5 3. Bg2 d6 4. Nc3 Nc6 5. e3 Qd7 6. d3 b6 7. Nge2 Rb8 8. O-O Be7 9. Bd2 g6 10. Nd5 f5 11. Nxe7 Ngxe7 12. Bxc6 O-O 13. Bxd7 Bxd7 14. e4 fxe4 15. dxe4 Bc6 16. b3 Bxe4 17. f3 Bd5 18. cxd5 Nxd5 19. Nc3 Nxc3 20. Bxc3 Rf5 21. Qxd6 Rd8 22. Qxd8+ Kg7 23. Qd7+ Rf7 24. Bxe5+ Kg8 25. Qd8+ Rf8 0-1
+
+

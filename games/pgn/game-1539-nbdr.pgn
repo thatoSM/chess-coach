@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/7li7xZPT"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "nbdr"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "7li7xZPT"]
+[UTCDate "2026.12.24"]
+[UTCTime "13:19:42"]
+[WhiteElo "978"]
+[BlackElo "1045"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-7"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nf3 d5 3. Be2 dxe4 4. Ng5 1-0
+
+

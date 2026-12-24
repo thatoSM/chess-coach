@@ -1,0 +1,23 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/wZR98wdw"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Sriramikkeri"]
+[Result "1-0"]
+[GameId "wZR98wdw"]
+[UTCDate "2026.12.24"]
+[UTCTime "10:20:14"]
+[WhiteElo "1427"]
+[BlackElo "1462"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "600+0"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Nc6 { [%eval 0.22] } 3. d4 { [%eval 0.07] } 3... exd4 { [%eval 0.04] } 4. Nxd4 { [%eval 0.06] } 4... Bc5 { [%eval 0.22] } 5. Nxc6 { [%eval 0.0] } 5... bxc6 { [%eval 0.22] } 6. Nc3 { [%eval 0.29] } 6... Ne7 { [%eval 0.42] } 7. f3 { [%eval -0.22] } 7... O-O { [%eval 0.1] } 8. Bd3 { [%eval -0.31] } 8... a5 { [%eval -0.28] } 9. a4 { [%eval -2.04] } 9... Bb4 { [%eval 0.07] } 10. Bd2 { [%eval -0.09] } 10... Ba6 { [%eval 0.22] } 11. Bxa6 { [%eval 0.19] } 11... Rxa6 { [%eval 0.22] } 12. Qe2 { [%eval -0.02] } 12... Qc8 { [%eval 0.32] } 13. Na2 { [%eval 0.17] } 13... Bxd2+ { [%eval 0.18] } 14. Qxd2 { [%eval 0.21] } 14... f5 { [%eval 0.48] } 15. exf5 { [%eval 0.5] } 15... Nxf5 { [%eval 0.56] } 16. O-O { [%eval 0.05] } 16... d5 { [%eval 0.23] } 17. b3 { [%eval 0.1] } 17... c5 { [%eval 1.53] } 18. Qxd5+ { [%eval 1.52] } 18... Qe6 { [%eval 1.58] } 19. Qxc5 { [%eval 0.89] } 1-0
+
+

@@ -1,0 +1,23 @@
+[Event "rated ultraBullet game"]
+[Site "https://lichess.org/game/gB23QAg8"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "pampatiamrutesh"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "gB23QAg8"]
+[UTCDate "2026.12.24"]
+[UTCTime "19:35:32"]
+[WhiteElo "931"]
+[BlackElo "1319"]
+[WhiteRatingDiff "+13"]
+[BlackRatingDiff "-346"]
+[Variant "Standard"]
+[TimeControl "15+0"]
+[ECO "A00"]
+[Opening "Van't Kruijs Opening"]
+[Termination "Time forfeit"]
+
+1. e3 e5 2. d3 d5 3. f3 f5 4. e4 dxe4 5. fxe4 fxe4 6. dxe4 Qxd1+ 7. Kxd1 Nf6 8. Be2 Nxe4 9. Nf3 Nc6 10. Ke1 Bd7 11. Nxe5 Nxe5 12. Be3 Nc4 13. Bxc4 Bc6 14. Bd3 O-O-O 15. Bxe4 Bxe4 16. Ke2 Bxc2 17. Kf3 Bxb1 18. Kg3 1-0
+
+

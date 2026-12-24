@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/4i0RevOw"]
+[Date "2026.12.24"]
+[Round "-"]
+[White "salvatore3"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "4i0RevOw"]
+[UTCDate "2026.12.24"]
+[UTCTime "08:19:56"]
+[WhiteElo "1587"]
+[BlackElo "1647"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-7"]
+[Variant "Standard"]
+[TimeControl "1800+20"]
+[ECO "A45"]
+[Opening "Indian Defense"]
+[Termination "Normal"]
+
+1. d4 Nf6 2. Nc3 e6 3. e4 Bb4 4. Bd2 b6 5. a3 Be7 6. e5 Nd5 7. Nxd5 exd5 8. Qg4 g6 9. Qg3 d6 10. exd6 Bxd6 11. Qe3+ Qe7 12. Bb5+ Bd7 13. Qxe7+ Bxe7 14. Bxd7+ Nxd7 15. O-O-O Bf6 16. Re1+ Kd8 17. c3 h5 18. Nf3 c6 19. Bg5 Kc7 20. Bxf6 Nxf6 21. Re7+ Kd6 22. Rhe1 Ne4 23. Rxf7 Rhe8 24. Nh4 Re6 25. Rg7 Nxf2 26. Rxe6+ Kxe6 27. Rxg6+ Kd7 28. Rg7+ Ke6 29. Rg6+ Kd7 30. Rf6 Ng4 31. Rf7+ Ke6 32. Rh7 Nxh2 33. Rxh5 Ng4 34. Nf3 Ne3 35. Re5+ 1-0
+
+
