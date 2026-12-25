@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/VLEFTfaM"]
+[Date "2026.12.25"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "TrainingSchachTM"]
+[Result "0-1"]
+[GameId "VLEFTfaM"]
+[UTCDate "2026.12.25"]
+[UTCTime "09:04:43"]
+[WhiteElo "1640"]
+[BlackElo "1685"]
+[WhiteRatingDiff "-4"]
+[BlackRatingDiff "+134"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Valencian Variation"]
+[Termination "Normal"]
+
+1. e4 { [%eval 0.18] } 1... d5 { [%eval 0.54] } 2. exd5 { [%eval 0.51] } 2... Qxd5 { [%eval 0.52] } 3. Nc3 { [%eval 0.47] } 3... Qd8 { [%eval 0.58] } 4. d4 { [%eval 0.51] } 4... Nf6 { [%eval 0.61] } 5. Nf3 { [%eval 0.69] } 5... e6 { [%eval 0.76] } 6. Bg5 { [%eval 0.77] } 6... Be7 { [%eval 0.57] } 7. a3 { [%eval 0.45] } 7... Bd7 { [%eval 0.83] } 8. Be2 { [%eval 0.58] } 8... a6 { [%eval 0.9] } 9. O-O { [%eval 0.8] } 9... Ng4 { [%eval 1.67] } 10. Bxe7 { [%eval 1.61] } 10... Qxe7 { [%eval 1.48] } 11. Ne5 { [%eval -0.12] } 11... h5 { [%eval 2.26] } 12. Nxg4 { [%eval 1.97] } 12... hxg4 { [%eval 1.99] } 13. Bxg4 { [%eval 1.99] } 13... Qh4 { [%eval 2.04] } 14. h3 { [%eval 2.11] } 14... Nc6 { [%eval 2.76] } 15. Ne4 { [%eval -3.78] } 15... O-O-O { [%eval 0.98] } 16. Ng3 { [%eval -1.71] } 16... f5 { [%eval -1.81] } 17. Bf3 { [%eval -5.03] } 17... Nxd4 { [%eval -5.06] } 18. Qc1 { [%eval -11.8] } 18... Bc6 { [%eval -2.24] } 19. Bxc6 { [%eval -2.57] } 19... Nxc6 { [%eval -1.29] } 20. b4 { [%eval -5.8] } 20... f4 { [%eval -5.66] } 21. Ne2 { [%eval -5.79] } 21... g5 { [%eval -1.3] } 22. f3 { [%eval -1.23] } 22... Ne5 { [%eval -0.45] } 23. c4 { [%eval -4.25] } 23... Rd3 { [%eval -3.35] } 24. Kh1 { [%eval -8.75] } 24... Nxf3 { [%eval -8.85] } 25. Rxf3 { [%eval -8.07] } 25... Rxf3 { [%eval -7.95] } 26. gxf3 { [%eval #-3] } 26... Qxh3+ { [%eval #-2] } 27. Kg1 { [%eval #-2] } 27... Qh1+ { [%eval #-1] } 28. Kf2 { [%eval #-1] } 28... Rh2# { [%eval #0] } 0-1
+
+

@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/Tb0Xbsd4"]
+[Date "2026.12.25"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "connexion77"]
+[Result "0-1"]
+[GameId "Tb0Xbsd4"]
+[UTCDate "2026.12.25"]
+[UTCTime "12:04:39"]
+[WhiteElo "1035"]
+[BlackElo "745"]
+[WhiteRatingDiff "-9"]
+[BlackRatingDiff "+26"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C40"]
+[Opening "King's Knight Opening"]
+[Termination "Time forfeit"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. Nf3 { [%eval 0.18] } 2... Ne7 { [%eval 1.46] } 3. d4 { [%eval 0.81] } 3... c6 { [%eval 2.48] } 4. dxe5 { [%eval 1.56] } 4... d5 { [%eval 2.63] } 5. exd6 { [%eval 1.6] } 5... Ng6 { [%eval 1.53] } 6. Bg5 { [%eval 2.25] } 6... Qxd6 { [%eval 2.24] } 7. Qxd6 { [%eval 2.17] } 7... Bxd6 { [%eval 2.13] } 8. e5 { [%eval 0.32] } 8... Bb4+ { [%eval 1.36] } 9. c3 { [%eval 0.92] } 9... Nf4 { [%eval 7.57] } 10. cxb4 { [%eval 7.05] } 10... b5 { [%eval 9.4] } 11. Nc3 { [%eval 7.44] } 11... Na6 { [%eval 8.72] } 12. O-O-O { [%eval 7.67] } 12... Nxb4 { [%eval #1] } 13. a3 { [%eval 7.26] } 13... Na2+ { [%eval 8.92] } 14. Nxa2 { [%eval 8.81] } 14... Nd3+ { [%eval 10.0] } 15. Rxd3 { [%eval 10.15] } 15... Bf5 { [%eval 10.06] } 16. Rd2 { [%eval 10.02] } 16... Bd3 { [%eval 12.08] } 17. Rxd3 { [%eval 11.37] } 17... f6 { [%eval 11.79] } 18. exf6 { [%eval 11.96] } 18... O-O { [%eval 12.12] } 19. fxg7 { [%eval 12.16] } 19... Kxg7 { [%eval 11.95] } 20. Be7 { [%eval 11.57] } 20... Rf7 { [%eval 11.75] } 21. Re3 { [%eval 11.14] } 21... h6 { [%eval 12.15] } 0-1
+
+

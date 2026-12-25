@@ -25,6 +25,16 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1552 | DRAW | White | plagiat1993 (885) | *pending* |
+| 1551 | LOSS | Black | LongWing (1034) | *pending* |
+| 1550 | LOSS | White | LongWing (1028) | *pending* |
+| 1549 | WIN | Black | LongWing (1034) | *pending* |
+| 1548 | LOSS | White | LongWing (1028) | *pending* |
+| 1547 | WIN | Black | LongWing (1034) | *pending* |
+| 1546 | LOSS | Black | GeggiErik (1486) | *pending* |
+| 1545 | LOSS | White | connexion77 (745) | *pending* |
+| 1544 | LOSS | White | TrainingSchachTM (1685) | *pending* |
+| 1543 | LOSS | White | NurM_34 (935) | *pending* |
 | 1542 | WIN | White | edukof (995) | *pending* |
 | 1541 | LOSS | Black | pampatiamrutesh (931) | *pending* |
 | 1540 | LOSS | Black | gaby_aziz7 (1715) | *pending* |
@@ -215,16 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1355 | LOSS | White | erxciv94 (1519) | *pending* |
 | 1354 | LOSS | White | Grandpa1954 (1540) | *pending* |
 | 1353 | WIN | Black | Passtime731 (1497) | *pending* |
-| 1352 | WIN | Black | Grandpa1954 (1540) | *pending* |
-| 1351 | LOSS | Black | SUBODHKANNAUJIYA (1291) | *pending* |
-| 1350 | LOSS | Black | ampelofilosofos (1277) | *pending* |
-| 1349 | WIN | White | Grisha2282 (1084) | *pending* |
-| 1348 | LOSS | Black | Grisha2282 (1071) | *pending* |
-| 1347 | DRAW | Black | lur3 (1322) | *pending* |
-| 1346 | WIN | White | Ernest-Auguste (1216) | *pending* |
-| 1345 | LOSS | White | CATLegendYT (1500) | *pending* |
-| 1344 | WIN | Black | Prima_59 (1465) | *pending* |
-| 1343 | LOSS | White | hardik262 (1576) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
