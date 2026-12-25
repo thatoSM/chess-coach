@@ -1297,7 +1297,19 @@ function spMovesDraw(){
     const mine=(j%2===0)===(sp.col==='w'); const txt=mine?'<b>'+m+'</b>':m; s+=(i===sp.book-1?txt+' <span class="small">(book ends)</span>':txt)+' '; });
   $('spMoves').innerHTML=(sp.startFen?'<span class="small">Start position: '+sp.startFen+'</span><br>':'')+s;
 }
+// The tab title carries the board, so a screen reader never has to read the page. Jarvis reads only this.
+// fen = now, base + moves = up to 2 moves back (so it can check them), END = nothing was cut off.
+function spTitle(){
+  let t='Opening repertoire drill';
+  if(mode==='spar'&&sp.game&&!sp.view&&(sp.state==='play'||sp.state==='book'||sp.state==='over')&&sp.fens.length===sp.sans.length+1){
+    const n=sp.sans.length, b=Math.max(0,n-2);
+    t='Repertoire drill; SPAR; ply='+n+'; last='+(n?sp.sans[n-1]:'-')+'; state='+(sp.state==='over'?'over':'play')+'; fen='+sp.fens[n]+'; base='+sp.fens[b]+'; moves='+(sp.ucis.slice(b).join(',')||'-')+'; END';
+  }
+  if(document.title!==t) document.title=t;
+}
+setInterval(spTitle,250); // covers leaving Spar, which draws nothing
 function spButtons(){
+  spTitle();
   const playing=sp.state==='play'||sp.state==='book';
   $('spNew').textContent=playing?'Abandon and start the next game':'Start the game';
   $('spResign').disabled=sp.state!=='play';
@@ -1360,7 +1372,7 @@ function spEndBook(){ if(!sp.inBook) return; sp.inBook=false; sp.book=sp.sans.le
   spMsg('Your book ends here'+(sp.sans.length?' after <b>'+sp.sans[sp.sans.length-1]+'</b>':'')+'. From now on it is you against '+sp.lv.name+'.'+(sp.game.turn()===sp.col?' Your move.':'')); }
 function spPlay(san){ const before=sp.game.fen(); const r=typeof san==='string'?sp.game.move(san):sp.game.move(san); if(!r) return null;
   sp.fens.push(sp.game.fen()); sp.sans.push(r.san); sp.ucis.push(r.from+r.to+(r.promotion||'')); sp.last={from:r.from,to:r.to};
-  spMovesDraw(); spDraw(); return r; }
+  spMovesDraw(); spDraw(); spTitle(); return r; }
 function spOver(){ const g=sp.game;
   if(g.in_checkmate()) return g.turn()===sp.col?['loss','Checkmate. Stockfish wins.']:['win','Checkmate. You win.'];
   if(g.in_stalemate()) return ['draw','Stalemate.'];
