@@ -25,6 +25,14 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1560 | WIN | Black | Umulius (1068) | *pending* |
+| 1559 | DRAW | White | AFC1950 (1575) | *pending* |
+| 1558 | LOSS | White | narayanagogu (1526) | *pending* |
+| 1557 | LOSS | Black | SErDed1959lll (1623) | *pending* |
+| 1556 | WIN | Black | fig-vam (1608) | *pending* |
+| 1555 | LOSS | White | Azizabiwka (1127) | *pending* |
+| 1554 | LOSS | White | Jc94tb (1436) | *pending* |
+| 1553 | WIN | Black | DidiaMartinsChika (992) | *pending* |
 | 1552 | DRAW | White | plagiat1993 (885) | *pending* |
 | 1551 | LOSS | Black | LongWing (1034) | *pending* |
 | 1550 | LOSS | White | LongWing (1028) | *pending* |
@@ -217,14 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1363 | WIN | Black | Springtrap02 (1481) | *pending* |
 | 1362 | WIN | White | leonruben (1492) | *pending* |
 | 1361 | WIN | White | joachimhof (1540) | *pending* |
-| 1360 | LOSS | Black | ar0109 (1573) | *pending* |
-| 1359 | WIN | Black | fun07 (1422) | *pending* |
-| 1358 | LOSS | Black | dimkov14 (1354) | *pending* |
-| 1357 | DRAW | White | Scotty228 (1516) | *pending* |
-| 1356 | LOSS | Black | Francis17101954 (1439) | *pending* |
-| 1355 | LOSS | White | erxciv94 (1519) | *pending* |
-| 1354 | LOSS | White | Grandpa1954 (1540) | *pending* |
-| 1353 | WIN | Black | Passtime731 (1497) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
