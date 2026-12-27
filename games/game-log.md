@@ -25,6 +25,17 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1571 | LOSS | Black | SonnySixkiller (1769) | *pending* |
+| 1570 | DRAW | White | Wolfganglindel (1707) | *pending* |
+| 1569 | LOSS | Black | Vazzy0912 (1739) | *pending* |
+| 1568 | WIN | White | X-26 (1467) | *pending* |
+| 1567 | DRAW | White | Dachkou (1242) | *pending* |
+| 1566 | LOSS | Black | Dachkou (1235) | *pending* |
+| 1565 | LOSS | Black | syzvh (1508) | *pending* |
+| 1564 | WIN | White | Igrok0707 (1071) | *pending* |
+| 1563 | LOSS | Black | harunkocaaga (921) | *pending* |
+| 1562 | LOSS | White | bilal537 (1085) | *pending* |
+| 1561 | LOSS | Black | jaypatel1206 (1036) | *pending* |
 | 1560 | WIN | Black | Umulius (1068) | *pending* |
 | 1559 | DRAW | White | AFC1950 (1575) | *pending* |
 | 1558 | LOSS | White | narayanagogu (1526) | *pending* |
@@ -214,17 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1374 | WIN | White | Cristo_Pyro (1473) | *pending* |
 | 1373 | WIN | White | DHANVIK2026 (1520) | *pending* |
 | 1372 | LOSS | Black | shakerybardia822a (888) | *pending* |
-| 1371 | LOSS | Black | archibass84 (1511) | *pending* |
-| 1370 | WIN | White | alvarouncastillo (1548) | *pending* |
-| 1369 | LOSS | White | Bahdoon453 (1500) | *pending* |
-| 1368 | LOSS | Black | Teshaa (1441) | *pending* |
-| 1367 | LOSS | White | BaoNam1800 (1552) | *pending* |
-| 1366 | WIN | White | AK7995 (1498) | *pending* |
-| 1365 | LOSS | White | banwari8623 (1575) | *pending* |
-| 1364 | LOSS | Black | nsdsujatha1 (1566) | *pending* |
-| 1363 | WIN | Black | Springtrap02 (1481) | *pending* |
-| 1362 | WIN | White | leonruben (1492) | *pending* |
-| 1361 | WIN | White | joachimhof (1540) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
