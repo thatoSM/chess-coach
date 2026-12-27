@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/G8Vr6o62"]
+[Date "2026.12.27"]
+[Round "-"]
+[White "jaypatel1206"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "G8Vr6o62"]
+[UTCDate "2026.12.27"]
+[UTCTime "13:15:36"]
+[WhiteElo "1036"]
+[BlackElo "1019"]
+[WhiteRatingDiff "+19"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. Nf3 d5 3. Bd3 dxe4 4. Bxe4 Nf6 5. d3 Nxe4 6. dxe4 Qxd1+ 7. Kxd1 Bg4 8. Re1 e6 9. h3 Bxf3+ 10. gxf3 Bc5 11. Be3 Bxe3 12. Rxe3 Ke7 13. Nc3 Rd8+ 14. Ke2 Rd5 15. exd5 cxd5 16. Rd1 Nc6 17. Rd2 b6 18. Kd1 a6 19. Kc1 b5 20. Kb1 Rb8 21. Rd1 a5 22. f4 b4 23. Na4 Na7 24. Rd4 Nc6 25. Rdd3 e5 26. f3 Kf6 27. fxe5+ Nxe5 28. Rxd5 Rd8 29. Rdxe5 1-0
+
+

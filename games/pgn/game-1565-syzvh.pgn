@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/xhyr7zXP"]
+[Date "2026.12.27"]
+[Round "-"]
+[White "syzvh"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "xhyr7zXP"]
+[UTCDate "2026.12.27"]
+[UTCTime "13:34:01"]
+[WhiteElo "1508"]
+[BlackElo "1013"]
+[WhiteRatingDiff "+0"]
+[BlackRatingDiff "-1"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "B18"]
+[Opening "Caro-Kann Defense: Classical Variation"]
+[Termination "Normal"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng5 h6 6. Nxf7 Kxf7 7. Bc4+ e6 8. Nf3 Nd7 9. O-O Be7 10. Bf4 Ke8 11. Bxe6 Ngf6 12. Bxf5 Nd5 13. Bg3 N7f6 14. Bg6+ Kf8 15. Ne5 Qd6 16. Nf7 Rg8 17. Nxd6 Bxd6 18. Bxd6+ Ne7 19. Qe2 Re8 20. Rfe1 Nd5 21. Bxe8 Kxe8 22. Bxe7 Nxe7 23. Qxe7# 1-0
+
+
