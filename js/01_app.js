@@ -1159,16 +1159,18 @@ function mkEngine(){
     E.ready=(typeof WebAssembly==='object'?tryOne('sf/stockfish-19-lite-single.js',12000,'wasm'):Promise.reject(new Error('no wasm')))
       .catch(()=>tryOne('sf/stockfish-19-asm.js',60000,'asm'))
       .then(w=>{ E.w=w; w.onmessage=ev=>{ const m=String(ev.data), R=E.cur; if(!R) return;
-          if(m.startsWith('info ')&&m.includes(' pv ')&&m.includes(' score ')&&!/ multipv [2-9]/.test(m)){
+          if(m.startsWith('info ')&&m.includes(' pv ')&&m.includes(' score ')){
+            const mp=/ multipv (\d+)/.exec(m), second=mp&&mp[1]!=='1';
             const cp=/ score cp (-?\d+)/.exec(m), mt=/ score mate (-?\d+)/.exec(m), pv=/ pv (.+)$/.exec(m), dp=/ depth (\d+)/.exec(m);
-            if(/ (upper|lower)bound/.test(m)&&R.info) return;
-            R.info={cp:cp?+cp[1]:null,mate:mt?+mt[1]:null,pv:pv?pv[1].split(' '):[],depth:dp?+dp[1]:0}; }
-          else if(m.startsWith('bestmove')){ const b=m.split(' ')[1]; E.cur=null; R.done(Object.assign({best:b&&b!=='(none)'?b:null},R.info||{cp:0,mate:null,pv:[]})); } };
+            if(/ (upper|lower)bound/.test(m)&&(second?R.second:R.info)) return;
+            const o={cp:cp?+cp[1]:null,mate:mt?+mt[1]:null,pv:pv?pv[1].split(' '):[],depth:dp?+dp[1]:0}; if(!second) R.info=o; else if(mp[1]==='2') R.second=o; }
+          else if(m.startsWith('bestmove')){ const b=m.split(' ')[1]; E.cur=null; R.done(Object.assign({best:b&&b!=='(none)'?b:null},R.info||{cp:0,mate:null,pv:[]},R.second?{second:R.second}:null)); } };
         w.onerror=e=>{ if(e&&e.preventDefault) e.preventDefault(); }; w.postMessage('setoption name Hash value 32'); return w; })
       .catch(e=>{ E.ready=null; throw e; });
     return E.ready; };
   // opts: {elo:number|null (null = full strength), depth, ms}
-  E.go=(fen,opts)=>{ const run=()=>E.init().then(w=>new Promise(res=>{ E.cur={done:res,info:null};
+  E.go=(fen,opts)=>{ const run=()=>E.init().then(w=>new Promise(res=>{ E.cur={done:res,info:null,second:null};
+      w.postMessage('setoption name MultiPV value '+(opts.multipv||1));
       const lim=opts.elo!=null; w.postMessage('setoption name UCI_LimitStrength value '+(lim?'true':'false'));
       if(lim) w.postMessage('setoption name UCI_Elo value '+Math.max(1320,Math.min(3190,Math.round(opts.elo))));
       w.postMessage('position fen '+fen);
@@ -1280,15 +1282,16 @@ function spDraw(){
   const V=sp.view, g=V?V.game:sp.game;
   if(!g){ drawGrid(sp.orient,()=>{},true); return; }
   const marks=V?V.marks:sp.marks, last=V?V.last:sp.last, targets=new Set();
-  if(!V&&sp.sel&&sp.state==='play') for(const m of g.moves({square:sp.sel,verbose:true})) targets.add(m.to);
+  if(sp.sel&&(sp.retry||(!V&&sp.state==='play'))) for(const m of g.moves({square:sp.sel,verbose:true})) targets.add(m.to);
   drawGrid(sp.orient,(sq,d)=>{
     const p=g.get(sq);
     if(p){ d.insertAdjacentHTML('beforeend',pieceHTML(p.color,p.type)); if(dragging&&sq===sp.sel) d.lastChild.style.opacity='.3'; }
     if(last&&(last.from===sq||last.to===sq)) d.classList.add('last');
-    if(!V&&sp.sel===sq) d.classList.add('sel');
+    if((!V||sp.retry)&&sp.sel===sq) d.classList.add('sel');
     if(targets.has(sq)) d.classList.add(g.get(sq)?'tcap':'tdot');
     if(marks[sq]) d.classList.add(marks[sq]);
   },true);
+  if(V) spOverlay(V);
 }
 function spMsg(t,cls){ const el=$('spStatus'); el.innerHTML=t; el.className='status'+(cls?' '+cls:''); }
 function spMovesDraw(){
@@ -1342,7 +1345,7 @@ function spClkDraw(){ const C=sp.clk; if(!C) return; const f=ms=>{ const s=Math.
 function spNew(again){
   sfStop(); sp.token++; const tk=sp.token;
   sp.view=null; sp.review=null; sp.rev=null; sp.pending=null; sp.ev={}; sp.res=null; sp.marks={}; sp.sel=null; sp.last=null; sp.think=[]; try{ spHistDraw(); }catch(e){}
-  $('spRev').classList.remove('show'); $('spRevBtns').hidden=true; $('spPgnMsg').textContent='';
+  spRvClose(); spPasteMsg('');
   let book=[];
   if(!(again&&sp.startFen&&!sp.v)) sp.wi=null;
   if(again&&sp.startFen&&!sp.v){ /* replay from a chosen position: keep colour and start */ }
@@ -1414,13 +1417,17 @@ function spUser(from,to){ sp.sel=null;
     spMsg('Your book ends here. From now on it is you against '+sp.lv.name+'.'+(sp.game.turn()===sp.col?' Your move.':'')); }
   spNext(); }
 function spDown(e,sq){
+  if(sp.retry){ const r=sp.retry; if(r.busy||r.done) return; const g=new Chess(sp.revFens[r.i]), p=g.get(sq);
+    if(sp.sel&&sp.sel!==sq&&g.moves({square:sp.sel,verbose:true}).some(m=>m.to===sq)){ spRetryMove(sp.sel,sq); return; }
+    if(p&&p.color===g.turn()){ sp.view={game:g,marks:{},last:null,i:sp.ply}; sp.sel=sq; dragging=true; startGhost(e,p.color,p.type); } else sp.sel=null; spDraw(); return; }
   if(sp.view||sp.state!=='play'||!sp.game||sp.game.turn()!==sp.col) return;
   const p=sp.game.get(sq);
   if(sp.sel&&sp.sel!==sq&&spLegal(sp.sel,sq)){ spUser(sp.sel,sq); return; }
   if(p&&p.color===sp.col){ sp.sel=sq; dragging=true; startGhost(e,p.color,p.type); spDraw(); }
   else { sp.sel=null; spDraw(); }
 }
-function spUp(sq){ if(sq&&sp.sel&&sq!==sp.sel&&sp.state==='play'&&spLegal(sp.sel,sq)) spUser(sp.sel,sq); else spDraw(); }
+function spUp(sq){ if(sp.retry){ const from=sp.sel; if(sq&&from&&sq!==from&&new Chess(sp.revFens[sp.retry.i]).moves({square:from,verbose:true}).some(m=>m.to===sq)) spRetryMove(from,sq); else spDraw(); return; }
+  if(sq&&sp.sel&&sq!==sp.sel&&sp.state==='play'&&spLegal(sp.sel,sq)) spUser(sp.sel,sq); else spDraw(); }
 
 // ---- End of game and the full game check ----
 // Every game is saved as a full record: moves, your think time per move, Stockfish's score at every position after the book,
@@ -1452,76 +1459,98 @@ function spFens(G){ const g=G.startFen?new Chess(G.startFen):new Chess(); const 
 const spMoveNo=(G,i)=>{ const off=G.startFen&&G.startFen.split(' ')[1]==='b'?1:0, n0=G.startFen?+G.startFen.split(' ')[5]:1; return n0+Math.floor((i+off)/2); };
 const spIsMine=(G,i,fens)=>new Chess(fens[i]).turn()===G.col;
 const spLabel=(G,i,fens)=>spMoveNo(G,i)+(new Chess(fens[i]).turn()==='w'?'.':'...')+G.sans[i];
-const SP_CLS={great:'Great find',best:'Best',good:'Good',inacc:'Inaccuracy',mist:'Mistake',blun:'Blunder',book:'Book'};
+const SP_CLS=RV.LABEL;
 
-// Classify every one of your moves from the stored depth-22 scores (no engine needed, so older games can be re-graded too).
+// ---- Game Review: every move of both players labelled from two engine lines (js/13_review.js) ----
+const spMine=(G,i)=>spDec(G.ev[i]);
+const spFlip=s=>s?{cp:s.cp==null?null:-s.cp,mate:s.mate==null?null:-s.mate}:null;
+const spTurn=fen=>fen.split(' ')[1];
+function spR(G){ const fens=spFens(G), R={fens,ucis:G.ucis,sans:G.sans,startFen:G.startFen||null,drillBook:G.book||0,val:[],an:[]};
+  for(let i=0;i<fens.length;i++){ const s=spDec(G.ev&&G.ev[i]); R.val[i]=s&&spTurn(fens[i])!==G.col?spFlip(s):s;
+    const a=G.an&&G.an[i];
+    if(a) R.an[i]={b:a.b,f:spDec(a.f),s:spDec(a.s),pv:a.pv?a.pv.split(' '):[],d:a.d};
+    else if(G.best&&G.best[i]){ const m=new Chess(fens[i]).move(G.best[i]); if(m) R.an[i]={b:m.from+m.to+(m.promotion||''),pv:[]}; } }
+  return R; }
+const spLabC=new WeakMap();
+function spLabels(G){ const R=spR(G), lab=RV.labels(R); G.cls=lab.map(o=>o.cls); G.accW=RV.accuracy(lab,R.fens,'w'); G.accB=RV.accuracy(lab,R.fens,'b'); spLabC.set(G,{R,lab}); return spLabC.get(G); }
+const spData=G=>spLabC.get(G)||spLabels(G);
+
+// The moments below drive Leak #1, the Calculate "Spar mistakes" positions and the mentor. Your moves only, after the drill book.
 // A mate counts as found only if you played the fastest one: with mate in 1-3 on the board, a slower move is Leak #1 even if it still mates later.
 function spClassify(G){
-  const F=spFens(G), acc={all:[],mid:[],end:[]}; G.cls=G.sans.map((m,i)=>i<G.book?'book':''); G.moms=[];
+  const F=spFens(G), acc={mid:[],end:[]}; spLabels(G); G.moms=[];
   const oldReply={}; (G._oldMoms||[]).forEach(m=>{ const r=/they have <b>([^<]+)<\/b>/.exec(m.txt||''); if(r) oldReply[m.i]=r[1]; });
   for(let i=G.book;i<G.sans.length;i++){ if(!spIsMine(G,i,F)) continue;
     const b=spDec(G.ev[i]), a=spDec(G.ev[i+1]); if(!b||!a) continue;
     const drop=spWp(b)-spWp(a), A=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,drop))-3.1669));
-    acc.all.push(A); acc[spPhase(F[i])].push(A);
+    acc[spPhase(F[i])].push(A);
     const best=G.best[i], played=G.sans[i], forcingP=/[+#x]/.test(played), forcingB=best&&/[+#x]/.test(best);
     const reply=(G.reply&&G.reply[i])||oldReply[i]||null, secs=G.think&&G.think[i]!=null?Math.round(G.think[i]/1000):null;
     const fast=secs!=null&&secs<=5?' You moved in '+secs+'s: the first idea fooled you.':'';
-    let c, kind=null, txt='';
+    let kind=null, txt='';
     if(b.mate!=null&&b.mate>0){
       const quickest=played.includes('#')||played===best||(a.mate!=null&&a.mate>0&&a.mate<b.mate);
-      if(quickest){ c=forcingP?'great':'best'; if(c==='great'){ kind='right'; txt=(b.mate===1?'Mate in 1, and you played it.':'Mate in '+b.mate+' on the board, and you played the fastest way.')+(secs!=null?' ('+secs+'s)':''); } }
-      else if(a.mate!=null&&a.mate>0){ c=b.mate<=3?'inacc':'good';
-        if(b.mate<=3){ kind='leak'; txt='Missed mate in '+b.mate+': <b>'+best+'</b>'+(b.mate===1?' mates at once':' mates fastest')+'. You played '+played+', still mating but slower (mate in '+(a.mate+1)+'). In a real game a slower mate gives them time to escape and costs you clock. Mate first in the scan.'+fast; } }
-      else { c=drop>=15?'blun':drop>=10?'mist':drop>=5?'inacc':'good'; kind='leak'; txt='Missed mate in '+b.mate+'. <b>'+best+'</b> mates. You played '+played+' ('+spCpTxt(a)+' after it). Mate comes first in the scan.'+fast; }
+      if(quickest){ if(forcingP){ kind='right'; txt=(b.mate===1?'Mate in 1, and you played it.':'Mate in '+b.mate+' on the board, and you played the fastest way.')+(secs!=null?' ('+secs+'s)':''); } }
+      else if(a.mate!=null&&a.mate>0){ if(b.mate<=3){ kind='leak'; txt='Missed mate in '+b.mate+': <b>'+best+'</b>'+(b.mate===1?' mates at once':' mates fastest')+'. You played '+played+', still mating but slower (mate in '+(a.mate+1)+'). In a real game a slower mate gives them time to escape and costs you clock. Mate first in the scan.'+fast; } }
+      else { kind='leak'; txt='Missed mate in '+b.mate+'. <b>'+best+'</b> mates. You played '+played+' ('+spCpTxt(a)+' after it). Mate comes first in the scan.'+fast; }
     } else {
       const winning=b.mate==null&&b.cp>=200;
-      if(played===best) c=winning&&forcingP?'great':'best';
-      else c=drop>=15?'blun':drop>=10?'mist':drop>=5?'inacc':'good';
       // Same rule as scripts/leak-scan.py: at least +1.00 before, a fall of 1.50 or more, and the best move was a check, capture or mate
       const cpA=a.mate!=null?(a.mate>0?1000:-1000):a.cp;
       if(b.cp>=100&&b.cp-cpA>=150&&forcingB&&best!==played){ kind='leak'; txt='You were winning ('+spCpTxt(b)+'). The forcing move <b>'+best+'</b> '+(/[+#]/.test(best)?'(a check)':'(a capture)')+' kept it; '+played+' dropped to '+spCpTxt(a)+'.'+(played.includes('x')&&/[+#]/.test(best)?' You captured before checking: checks come before captures.':'')+fast; }
-      else if(drop>=10){ kind='wrong'; txt='Best was <b>'+best+'</b>.'+(reply&&/[+#x]/.test(reply)?' After your move they have <b>'+reply+'</b>. That is the reply to check before you move.':'')+fast; }
-      else if(c==='great'){ kind='right'; txt='Winning ('+spCpTxt(b)+') and you found the best forcing move. That is the scan working.'+(secs!=null?' ('+secs+'s)':''); }
+      else if(drop>=10&&best!==played){ kind='wrong'; txt='Best was <b>'+best+'</b>.'+(reply&&/[+#x]/.test(reply)?' After your move they have <b>'+reply+'</b>. That is the reply to check before you move.':'')+fast; }
+      else if(played===best&&winning&&forcingP){ kind='right'; txt='Winning ('+spCpTxt(b)+') and you found the best forcing move. That is the scan working.'+(secs!=null?' ('+secs+'s)':''); }
     }
-    G.cls[i]=c;
-    if(kind) G.moms.push({i,kind,tag:kind==='leak'?'Leak #1':(kind==='right'?'Great find':SP_CLS[c]),txt,sc:spCpTxt(b)+' → '+(played.includes('#')?'checkmate':spCpTxt(a))});
+    if(kind) G.moms.push({i,kind,tag:kind==='leak'?'Leak #1':(kind==='right'?'Found it':SP_CLS[G.cls[i]]||'Mistake'),txt,sc:spCpTxt(b)+' → '+(played.includes('#')?'checkmate':spCpTxt(a))});
   }
   if(G.devi){ const d=G.devi, b=spDec(G.ev[d.i]), a=spDec(G.ev[d.i+1]); G.moms.push({i:d.i,kind:'book',tag:'Opening note',txt:'You played '+d.played+'; your drill line has <b>'+d.exp+'</b>. Not a mistake to worry about here — the drill will show you the line again quietly.',sc:b&&a?spCpTxt(b)+' → '+spCpTxt(a):''}); }
   const avg=x=>x.length?Math.round(x.reduce((p,q)=>p+q,0)/x.length):null;
-  Object.assign(G,{v:4,acc:avg(acc.all),mid:avg(acc.mid),end:avg(acc.end),leak:G.moms.filter(m=>m.kind==='leak').length,
-    blun:G.cls.filter(c=>c==='blun'||c==='mist').length,great:G.cls.filter(c=>c==='great').length});
+  const myCls=G.cls.filter((c,i)=>spIsMine(G,i,F));
+  Object.assign(G,{v:5,acc:G.col==='w'?G.accW:G.accB,mid:avg(acc.mid),end:avg(acc.end),leak:G.moms.filter(m=>m.kind==='leak').length,
+    blun:myCls.filter(c=>c==='blun'||c==='mist').length,great:myCls.filter(c=>c==='great'||c==='brill').length});
   delete G._oldMoms; return G;
 }
-// Re-grade games saved before this rule existed (their depth-22 scores are kept; only the grading changes)
+// Re-grade games saved before the current rules (their stored scores are kept; only the grading changes)
 function spUpgrade(){ let ch=false; spGames.forEach(G=>{ if((G.v||1)<4&&G.ev&&G.best){ G._oldMoms=G.moms; spClassify(G); G.mentor=null; G.saved=false; ch=true;
     const h=spHist.g.find(x=>x.id===G.id); if(h) Object.assign(h,{acc:G.acc,leak:G.leak,blun:G.blun}); } });
   if(ch){ store.set('ckd-spargames',spGames); store.set('ckd-spar',spHist); CALC.splice(0,CALC.length,...CALC.filter(c=>!c.spar)); spSync(); } return ch; }
+
+// ---- the engine run (one engine, one thread) ----
+const spRunning={};
+function spApply(G,R,keep){ const F=R.fens;
+  for(let i=0;i<F.length;i++){ const v=R.val[i]; if(v&&!(keep&&G.ev[i])) G.ev[i]=spEnc(spTurn(F[i])===G.col?v:spFlip(v)); else if(G.ev[i]===undefined) G.ev[i]=null; }
+  if(!G.an) G.an=[];
+  for(let i=0;i<F.length;i++){ const a=R.an[i]; if(a) G.an[i]={b:a.b||null,f:spEnc(a.f),s:spEnc(a.s),pv:(a.pv||[]).join(' '),d:a.d}; else if(G.an[i]===undefined) G.an[i]=null; }
+  if(!keep){ for(let i=0;i<G.sans.length;i++){ const mine=spTurn(F[i])===G.col; G.best[i]=mine&&G.an[i]?spUciSan(F[i],G.an[i].b):null; G.reply[i]=mine&&G.an[i+1]?spUciSan(F[i+1],G.an[i+1].b):null; }
+    spClassify(G); } else spLabels(G); }
+// o: {pgn, keep, stop, quick, prog, done, fail}
+function spAnalyse(G,o){
+  if(spRunning[G.id]) return spRunning[G.id];
+  const F=spFens(G), seen={}, reps=F.map(f=>{ const k=f.split(' ').slice(0,4).join(' '); seen[k]=(seen[k]||0)+1; return seen[k]>=3; });
+  const R={fens:F,ucis:G.ucis,sans:G.sans,startFen:G.startFen||null,drillBook:G.book||0,val:[],an:[]};
+  G.prog={ph:'quick',d:0,t:F.length};
+  const p=SFR.init().then(()=>{ const w=SFR.kind==='wasm'; G.depth=w?18:14;
+    return RV.analyse(R,{go:SFR.go,quick:w?12:9,quickPgn:w?11:8,deep:G.depth,deepMs:6000,pgn:o.pgn,reps,stop:o.stop,
+      onQuick:()=>{ spApply(G,R,o.keep); G.prog={ph:'deep',d:0,t:0}; if(o.quick) o.quick(); },
+      onProgress:(ph,d,t)=>{ G.prog={ph,d,t}; if(ph==='deep') spApply(G,R,o.keep); if(o.prog) o.prog(); } }); })
+   .then(r=>{ delete spRunning[G.id]; G.prog=null; if(r){ spApply(G,R,o.keep); if(o.done) o.done(); } return r; })
+   .catch(e=>{ delete spRunning[G.id]; G.prog=null; console.error(e); if(o.fail) o.fail(e); return null; });
+  return spRunning[G.id]=p; }
+const spRefresh=G=>{ if(sp.rev===G&&mode==='spar') spRvUpdate(); };
+
 async function spReview(S){
-  const fens=S.fens, col=S.col, idx=[], depth=await SFR.init().then(()=>SFR.kind==="wasm"?22:16).catch(()=>0);
-  if(!depth){ if(sp.pending===S.id) spMsg(S.why+' The game check needs Stockfish, which couldn’t load.','bad'); return; }
-  for(let i=S.book;i<S.sans.length;i++) if(new Chess(fens[i]).turn()===col) idx.push(i);
-  const need=[]; for(let i=Math.min(S.book,fens.length-1);i<fens.length;i++) need.push(i);
-  const ev={}; let done=0;
-  for(const i of need){
-    if(!spTerminal(fens[i],col)){ try{ ev[i]=await SFR.go(fens[i],{elo:null,depth}); }catch(e){ if(sp.pending===S.id) spMsg(S.why+' The game check needs Stockfish, which couldn’t load.','bad'); return; } }
-    done++; spChecking={done,total:need.length,depth}; if(sp.pending===S.id&&sp.state==='over') spMsg(S.why+(S.rdelta!=null?' Spar rating '+(S.rdelta>=0?'+':'')+S.rdelta+'.':'')+' Checking every move at depth '+depth+'… '+done+'/'+need.length,S.res==='win'?'good':(S.res==='loss'?'bad':'')); if(done%4===0||done===need.length) spHistDraw();
-  }
-  spChecking=null;
-  // Every score from YOUR side
-  const my=i=>{ const T=spTerminal(fens[i],col); if(T) return T.draw?{cp:0,mate:null}:{cp:null,mate:T.mine?1:-1};
-    const e=ev[i]; if(!e) return null; const flip=new Chess(fens[i]).turn()!==col; return flip?{cp:e.cp==null?null:-e.cp,mate:e.mate==null?null:-e.mate}:{cp:e.cp,mate:e.mate}; };
-  const G={id:S.id,v:1,t:Date.now(),d:today(),line:S.line?S.line.name:(S.startFen?'Own position':'Move 1'),lineId:S.lineId||null,
-    variation:S.v?S.v.path.join(' '):null,lv:S.lv.id,lvName:S.lv.name,col,res:S.res,why:S.why,book:S.book,startFen:S.startFen||null,
-    clock:S.clock,rdelta:S.rdelta,rating:S.rating,devi:S.devi||null,sans:S.sans.slice(),ucis:S.ucis.slice(),think:S.think.slice(),ev:[],best:[],reply:[],cls:[],moms:[],depth};
-  for(let i=0;i<fens.length;i++) G.ev[i]=i>=S.book?spEnc(my(i)):null;
-  for(let i=0;i<S.sans.length;i++){ G.best[i]=null; G.reply[i]=null; }
-  for(let i=S.book;i<S.sans.length;i++){ if(new Chess(fens[i]).turn()===col){ G.best[i]=spUciSan(fens[i],ev[i]&&ev[i].best); G.reply[i]=ev[i+1]?spUciSan(fens[i+1],ev[i+1].best):null; } }
-  spClassify(G);
-  G.pgn=spPgnOf(G);
-  spHist.g.push({d:G.d,line:G.line,lv:G.lv,col,res:G.res,acc:G.acc,leak:G.leak,blun:G.blun,n:G.sans.length,id:G.id});
-  spHist.g=spHist.g.slice(-200); store.set('ckd-spar',spHist);
-  spSaveGame(G); spAddCalc(G); if(sp.pending===S.id&&sp.state==='over'){ spOpen(G,true);
-  spMsg(S.why+(G.leak?' Leak #1 showed up '+G.leak+' time'+(G.leak===1?'':'s')+'.':' No Leak #1 moments.'),S.res==='win'?'good':(S.res==='loss'?'bad':'')); }
+  const G={id:S.id,v:5,t:Date.now(),d:today(),line:S.line?S.line.name:(S.startFen?'Own position':'Move 1'),lineId:S.lineId||null,
+    variation:S.v?S.v.path.join(' '):null,lv:S.lv.id,lvName:S.lv.name,col:S.col,res:S.res,why:S.why,book:S.book,startFen:S.startFen||null,
+    clock:S.clock,rdelta:S.rdelta,rating:S.rating,devi:S.devi||null,sans:S.sans.slice(),ucis:S.ucis.slice(),think:S.think.slice(),ev:[],best:S.sans.map(()=>null),reply:S.sans.map(()=>null),cls:[],moms:[],partial:true};
+  const tail=()=>S.why+(S.rdelta!=null?' Spar rating '+(S.rdelta>=0?'+':'')+S.rdelta+'.':''), tone=S.res==='win'?'good':(S.res==='loss'?'bad':'');
+  let hist=null;
+  const record=()=>{ G.pgn=spPgnOf(G); if(!hist){ hist={d:G.d,line:G.line,lv:G.lv,col:G.col,res:G.res,n:G.sans.length,id:G.id}; spHist.g.push(hist); spHist.g=spHist.g.slice(-200); }
+    Object.assign(hist,{acc:G.acc,leak:G.leak,blun:G.blun}); store.set('ckd-spar',spHist); spSaveGame(G); };
+  await spAnalyse(G,{
+    quick:()=>{ record(); if(sp.pending===S.id&&sp.state==='over'){ spOpen(G,true); spMsg(tail()+' Summary ready; checking the sharp moves more deeply…',tone); } },
+    prog:()=>{ spChecking=G.prog?{done:G.prog.d,total:G.prog.t,depth:G.depth,ph:G.prog.ph}:null; if(sp.pending===S.id&&sp.state==='over'&&G.prog&&sp.rev!==G) spMsg(tail()+' Checking every move… '+G.prog.d+'/'+G.prog.t,tone); if(G.prog&&G.prog.d%4===0) spHistDraw(); spRefresh(G); },
+    done:()=>{ spChecking=null; G.partial=false; record(); spAddCalc(G); spRefresh(G); if(sp.pending===S.id&&sp.state==='over') spMsg(S.why+(G.leak?' Leak #1 showed up '+G.leak+' time'+(G.leak===1?'':'s')+'.':' No Leak #1 moments.'),tone); },
+    fail:()=>{ spChecking=null; if(sp.pending===S.id) spMsg(S.why+' The game check needs Stockfish, which couldn’t load.','bad'); } });
 }
 
 // ---- Saving full games: this browser + your Claude account ----
@@ -1530,75 +1559,230 @@ const spCol=()=>window.ckdUser?window.ckdUser.db.collection('data/users/'+window
 function spSaveGame(G){ if(!G.no) G.no=spGames.reduce((m,x)=>Math.max(m,x.no||0),0)+1; G.saved=false; spGames=spGames.filter(x=>x.id!==G.id).concat(G).slice(-40); store.set('ckd-spargames',spGames); spSync(); spHistDraw(); }
 let spSyncing=false;
 async function spSync(){ const c=spCol(); if(!c||spSyncing) return; spSyncing=true;
-  try{ for(const G of spGames.filter(x=>!x.saved)){ const body=Object.assign({},G); delete body.saved; await c.doc(G.id).set(body); G.saved=true; }
+  try{ for(const G of spGames.filter(x=>!x.saved)){ const body=Object.assign({},G); delete body.saved; delete body.prog; await c.doc(G.id).set(body); G.saved=true; }
     store.set('ckd-spargames',spGames); }catch(e){} spSyncing=false; spHistDraw(); }
 async function spLoadCloud(){ const c=spCol(); if(!c) return;
   try{ const snap=await c.limit(500).get(); let add=false;
     snap.docs.forEach(d=>{ const G=d.data(); if(G&&G.id&&G.sans&&!spGames.some(x=>x.id===G.id)){ G.saved=true; spGames.push(G); add=true; } });
     if(add){ spNumber(); spUpgrade(); spGames.forEach(spAddCalc); spGames.sort((a,b)=>a.t-b.t); spGames=spGames.slice(-40); store.set('ckd-spargames',spGames); spHistDraw(); } }catch(e){} }
 
-// ---- Reading a game back, move by move ----
-function spOpen(G,fresh){ sp.rev=G; sp.revFens=spFens(G); sp.orient=G.col; sp.ply=G.sans.length; sp.view=null;
-  if(!fresh){ sp.state='idle'; sp.game=new Chess(sp.revFens[sp.revFens.length-1]); }
-  spRevDraw(); spGo(fresh?G.sans.length:(G.moms.length?G.moms[0].i:G.sans.length)); spButtons(); }
-function spGo(ply){ const G=sp.rev; if(!G) return; const n=G.sans.length; ply=Math.max(0,Math.min(n,ply)); sp.ply=ply;
-  const F=sp.revFens; const g=new Chess(F[ply]); const marks={}; let last=null;
-  if(ply<n){ const u=G.ucis[ply], c=G.cls[ply], mine=spIsMine(G,ply,F);
-    const tone=!mine||c==='book'||c==='good'?'last':(c==='great'||c==='best'?'good':(c==='inacc'?'hint':'bad'));
-    if(tone==='last') last={from:u.slice(0,2),to:u.slice(2,4)}; else { marks[u.slice(0,2)]=tone; marks[u.slice(2,4)]=tone; }
-    if(mine&&G.best[ply]&&G.best[ply]!==G.sans[ply]&&c!=='good'&&c!=='best'&&c!=='great'){ const bm=g.moves({verbose:true}).find(m=>m.san===G.best[ply]); if(bm){ marks[bm.from]='hint'; marks[bm.to]='hint'; } } }
-  else if(n){ const u=G.ucis[n-1]; last={from:u.slice(0,2),to:u.slice(2,4)}; }
-  sp.view={game:g,marks,last,i:ply}; $('spFromHere').hidden=!(ply<n); spDetail(); spDraw();
-  $('spRevBody').querySelectorAll('.rmv').forEach(b=>b.classList.toggle('on',+b.dataset.p===ply));
-  const dot=$('spGraphAt'); if(dot) spGraphMark(ply); }
-function spDetail(){ const G=sp.rev, i=sp.ply, n=G.sans.length, F=sp.revFens, el=$('spDetail'); if(!el) return;
-  if(i>=n){ el.innerHTML='<b>Final position.</b> '+G.why+' Use ‹ › or tap a move to step through the game.'; return; }
-  const mine=spIsMine(G,i,F), c=G.cls[i], s0=spDec(G.ev[i]), s1=spDec(G.ev[i+1]), lab=spLabel(G,i,F);
-  if(c==='book'){ el.innerHTML='<b>'+lab+'</b> · book move from your drill.'; return; }
-  if(!mine){ el.innerHTML='<b>'+lab+'</b> · Stockfish. Position now '+spCpTxt(s1)+' for you.'+(G.sans[i].match(/[+x]/)?' A '+(G.sans[i].includes('+')?'check':'capture')+': what does it attack, and what are your forcing replies?':''); return; }
-  const m=G.moms.find(x=>x.i===i), secs=G.think&&G.think[i]!=null?Math.round(G.think[i]/1000)+'s':'';
-  el.innerHTML='<b>'+lab+'</b> · <span class="cl '+c+'">'+SP_CLS[c]+'</span> · '+spCpTxt(s0)+' → '+spCpTxt(s1)+(secs?' · '+secs:'')+
-    (G.best[i]&&G.best[i]!==G.sans[i]?'<br>Stockfish’s move: <b>'+G.best[i]+'</b>'+(c==='good'?' (yours is about as good).':', outlined in gold.'):'')+(m?'<br>'+m.txt:''); }
-function spGraph(G){ const F=sp.revFens, n=G.sans.length, W=300, H=70; const pts=[];
-  for(let i=G.book;i<=n;i++){ const s=spDec(G.ev[i]); if(s) pts.push([i,spWp(s)]); }
-  if(pts.length<2) return '';
-  const x=i=>((i-G.book)/(Math.max(1,n-G.book)))*W, y=w=>H-(w/100)*H;
-  const line=pts.map((p,k)=>(k?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
-  const area=line+' L'+x(pts[pts.length-1][0]).toFixed(1)+' '+H+' L'+x(pts[0][0]).toFixed(1)+' '+H+' Z';
-  let dots=''; for(let i=G.book;i<n;i++){ const c=G.cls[i]; if(!['great','blun','mist'].includes(c)) continue; const s=spDec(G.ev[i+1]); if(!s) continue;
-    dots+='<circle cx="'+x(i+1).toFixed(1)+'" cy="'+y(spWp(s)).toFixed(1)+'" r="3.2" class="gd '+c+'"/>'; }
-  let hits=''; const step=W/Math.max(1,n-G.book); for(let i=G.book;i<=n;i++) hits+='<rect x="'+(x(i)-step/2).toFixed(1)+'" y="0" width="'+step.toFixed(1)+'" height="'+H+'" data-p="'+Math.min(i,n)+'"/>';
-  return '<div class="spgraph"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Your winning chances through the game"><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" class="gmid"/><path d="'+area+'" class="garea"/><path d="'+line+'" class="gline"/>'+dots+'<line id="spGraphAt" x1="0" x2="0" y1="0" y2="'+H+'" class="gat"/><g class="ghit">'+hits+'</g></svg><div class="gleg"><span>Your winning chances after the book</span><span>top = winning · middle = equal</span></div></div>'; }
-function spGraphMark(ply){ const G=sp.rev, n=G.sans.length, el=$('spGraphAt'); if(!el) return; const X=((Math.max(ply,G.book)-G.book)/Math.max(1,n-G.book))*300; el.setAttribute('x1',X); el.setAttribute('x2',X); }
-function spRevDraw(){
-  const G=sp.rev; if(!G) return; const F=sp.revFens, f=x=>x==null?'—':x+'%';
-  const cnt=k=>G.cls.filter((c,i)=>c===k&&spIsMine(G,i,F)).length;
-  let h='<div class="mentor" id="spMentor"><b>Mentor</b>'+(G.mentor?esc(G.mentor):'<span class="small">Only the games you pick get a written review. About 1,500 to 3,000 tokens, once per game.</span><br><button id="spMentorGo" class="primary" style="margin-top:6px">Get the mentor’s review</button>')+'</div>'+(G.moms.some(m=>m.kind!=='right')?'<div class="row" style="margin:-4px 0 12px"><button id="spDrill">Solve this game’s mistakes now (Calculate)</button></div>':'')+'<div class="spnums"><div><span>Accuracy after book</span><b>'+f(G.acc)+'</b></div><div><span>Middlegame</span><b>'+f(G.mid)+'</b></div><div><span>Endgame</span><b>'+f(G.end)+'</b></div><div><span>Leak #1 moments</span><b>'+G.leak+'</b></div></div>';
-  h+='<div class="clsrow">'+['great','best','good','inacc','mist','blun'].map(k=>'<span class="cl '+k+'">'+SP_CLS[k]+' '+cnt(k)+'</span>').join('')+'</div>';
-  { const mine=G.sans.map((m,i)=>i).filter(i=>i>=G.book&&spIsMine(G,i,F)&&G.think&&G.think[i]!=null);
-    const bad=mine.filter(i=>['inacc','mist','blun'].includes(G.cls[i])), ok=mine.filter(i=>!bad.includes(i)), av=L=>L.length?Math.round(L.reduce((a,i)=>a+G.think[i],0)/L.length/1000):null;
-    if(mine.length) h+='<p class="small" style="margin:0 0 8px">Average think time: '+[ok.length?'<b>'+av(ok)+'s</b> on your good moves':'',bad.length?'<b>'+av(bad)+'s</b> on your inaccuracies, mistakes and blunders':''].filter(Boolean).join(', ')+'.'+(bad.length&&ok.length&&av(bad)<av(ok)?' You went wrong when you moved faster than usual.':'')+(G.rdelta!=null?' Spar rating '+(G.rdelta>=0?'+':'')+G.rdelta+' → '+G.rating+'.':'')+'</p>'; }
-  h+=spGraph(G);
+// ---- Pasted games: reviewed and cached here only. They never touch the Spar rating, record, leak counts or Calculate. ----
+let spReviews=store.get('ckd-spreviews',[]), spPasteTok=0, spJob=0;
+const spPasteMsg=(t,bad)=>{ const el=$('rvMsg'); el.innerHTML=t; el.className='rvmsg'+(bad?' bad':''); };
+function spKeepReview(G){ const c=Object.assign({},G); delete c.prog; spReviews=spReviews.filter(x=>x.id!==G.id).concat(c).slice(-8); store.set('ckd-spreviews',spReviews); spRecentDraw(); }
+function spRecentDraw(){ const el=$('rvRecent'); if(!el) return; el.innerHTML=spReviews.length?'<details class="help"><summary>Recent reviews</summary><div class="glist">'+spReviews.slice().reverse().map(x=>'<button class="gitem" data-g="'+x.id+'">'+esc(x.wn)+' – '+esc(x.bn)+' · '+Math.ceil(x.sans.length/2)+' moves'+(x.d?' <span class="small">'+esc(x.d)+'</span>':'')+'</button>').join('')+'</div></details>':'';
+  el.querySelectorAll('.gitem').forEach(b=>b.addEventListener('click',()=>{ if(sp.state==='play'||sp.state==='book') return spPasteMsg('Finish or resign your current game first.',true); const g=spReviews.find(x=>x.id===b.dataset.g); if(g) spOpen(g,false); })); }
+async function spPaste(text){
+  const tok=++spPasteTok; spPasteMsg('');
+  if(sp.state==='play'||sp.state==='book') return spPasteMsg('Finish or resign your current game first. Game Review only takes finished games.',true);
+  if(RV.isChessComLink(text)) return spPasteMsg('A Chess.com link can’t be read from here. Open the game on Chess.com, press Share, copy the <b>PGN</b> and paste that.',true);
+  const id=RV.lichessId(text);
+  if(id){ spPasteMsg('Getting the game from Lichess…');
+    try{ const r=await fetch('https://lichess.org/game/export/'+id+'?evals=1&clocks=1',{headers:{Accept:'application/x-chess-pgn'}});
+      if(!r.ok) throw new Error(r.status); text=await r.text(); }
+    catch(e){ if(tok===spPasteTok) spPasteMsg('Couldn’t get that game from Lichess'+(window.CKD_STANDALONE===false?' inside Claude':'')+'. Open it there, press “Share &amp; export”, copy the <b>PGN</b> and paste that.',true); return; }
+    if(tok!==spPasteTok) return; }
+  const P=RV.parse(text);
+  if(P.error) return spPasteMsg(esc(P.error),true);
+  const col=RV.side(P.headers), note=P.extra?' Only the first game in that text was read.':'';
+  if(col){ spPasteMsg(note); return spPasted(P,col,text); }
+  spPasteMsg('Which side were you?'+note+' <button id="rvW">White'+(P.headers.White?' ('+esc(P.headers.White)+')':'')+'</button> <button id="rvB">Black'+(P.headers.Black?' ('+esc(P.headers.Black)+')':'')+'</button>');
+  $('rvW').addEventListener('click',()=>{ spPasteMsg(''); spPasted(P,'w',text); }); $('rvB').addEventListener('click',()=>{ spPasteMsg(''); spPasted(P,'b',text); });
+}
+function spPasted(P,col,text){
+  if(sp.state==='play'||sp.state==='book') return spPasteMsg('Finish or resign your current game first.',true);
+  let x=2166136261; const s=(P.startFen||'')+P.ucis.join(' ')+col; for(let i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,16777619); }
+  const id='p'+(x>>>0).toString(36), old=spReviews.find(y=>y.id===id);
+  if(spRunning[id]) return; // already on it
+  if(old){ $('rvText').value=''; spOpen(old,false); return; }
+  const h=P.headers, res=P.result;
+  const G={id,pasted:true,v:5,t:Date.now(),d:h.Date?String(h.Date).replace(/\./g,'-'):'',col,wn:h.White||'White',bn:h.Black||'Black',line:h.Opening||'Pasted game',
+    res:res==='1/2-1/2'?'draw':res?((res==='1-0')===(col==='w')?'win':'loss'):null,result:res,book:0,startFen:P.startFen,sans:P.sans,ucis:P.ucis,think:[],ev:[],best:P.sans.map(()=>null),reply:P.sans.map(()=>null),cls:[],moms:[],pgn:text,partial:true};
+  const tok=++spJob, t0=Date.now(); let opened=false;
+  const bar=()=>spPasteMsg('Reviewing… '+(G.prog?G.prog.d+'/'+G.prog.t:'')+'<progress max="'+(G.prog&&G.prog.t||1)+'" value="'+(G.prog?G.prog.d:0)+'"></progress>');
+  bar();
+  spAnalyse(G,{pgn:P.evals,stop:()=>tok!==spJob,
+    quick:()=>{ G.quickMs=Date.now()-t0; if(tok!==spJob||sp.state==='play'||sp.state==='book') return; opened=true; spPasteMsg(''); $('rvText').value=''; spOpen(G,false); },
+    prog:()=>{ if(!opened&&tok===spJob) bar(); else spRefresh(G); },
+    done:()=>{ G.partial=false; G.fullMs=Date.now()-t0; spKeepReview(G); spRefresh(G); },
+    fail:()=>spPasteMsg('The review needs Stockfish, which couldn’t load. Check your connection and paste again.',true) });
+}
+
+// ---- The review screen ----
+const SP_MARK={brill:'!!',great:'!',inacc:'?!',mist:'?',miss:'✗',blun:'??'};
+const SP_ICON={brill:['#0f9d8a','!!'],great:['#3b78c2','!'],book:['#94714a','≡'],best:['#3f8f3a','★'],excel:['#5ba04a','✓'],good:['#7d917a','●'],inacc:['#c99a12','?!'],mist:['#dd7a1f','?'],miss:['#d6584f','✗'],blun:['#b3261e','??']};
+const spIcon=c=>SP_ICON[c]?'<svg class="rvic" viewBox="0 0 20 20" role="img" aria-label="'+SP_CLS[c]+'"><circle cx="10" cy="10" r="9.2" fill="'+SP_ICON[c][0]+'" stroke="#fff" stroke-width="1.4"/><text x="10" y="10.5" text-anchor="middle" dominant-baseline="middle" font-size="'+(SP_ICON[c][1].length>1?9.5:12)+'" font-weight="800" fill="#fff">'+SP_ICON[c][1]+'</text></svg>':'';
+const spName=(G,c)=>G.pasted?(c==='w'?G.wn:G.bn):(c===G.col?'You':'Stockfish');
+// score from White's side: +0.3, -1.2, #3, -#3
+const spWhite=(G,i)=>{ const s=spDec(G.ev[i]); return s&&G.col==='b'?spFlip(s):s; };
+function spEvTxt(G,i){ const s=spWhite(G,i); if(!s) return ''; if(s.mate!=null){ if(s.mate===0){ const w=spTurn(spData(G).R.fens[i])==='w'; return w?'0-1':'1-0'; } return (s.mate<0?'-':'')+'#'+Math.abs(s.mate); }
+  const v=Math.round(s.cp/10)/10; return v===0?'0.0':(v>0?'+':'')+v.toFixed(1); }
+window.spEvalNow=()=>{ const G=sp.rev; if(!G||!sp.view) return null; const i=sp.side?sp.side.from:(sp.retry?sp.retry.i:sp.ply), s=spDec(G.ev[i]); return s?{cp:s.cp,mate:s.mate,d:G.an&&G.an[i]?G.an[i].d:G.depth||22}:null; };
+let spTab='sum', spFold=store.get('ckd-rvfold',false), spMute=store.get('ckd-spmute',false), spAC=null, spPlayT=null;
+function spSound(c){ if(spMute||(c!=='brill'&&c!=='great')) return; try{ spAC=spAC||new (window.AudioContext||window.webkitAudioContext)(); if(spAC.state==='suspended') spAC.resume();
+  (c==='brill'?[659,880,1319]:[587,784]).forEach((f,k)=>{ const o=spAC.createOscillator(), g=spAC.createGain(), t=spAC.currentTime+k*.08; o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.22); o.connect(g); g.connect(spAC.destination); o.start(t); o.stop(t+.25); }); }catch(e){} }
+function spRvClose(){ clearTimeout(spPlayT); sp.retry=null; sp.side=null; $('mSpar').classList.remove('reviewing'); $('spRev').classList.remove('show'); $('spRevBtns').hidden=true; $('spPgnMsg').textContent=''; }
+function spClose(){ const G=sp.rev; spRvClose(); sp.rev=null; sp.view=null; sp.orient=sp.col; if(G&&(G.pasted||!sp.sans.length||sp.fens.length!==sp.sans.length+1)){ sp.state='idle'; sp.game=new Chess(); sp.fens=[sp.game.fen()]; sp.sans=[]; sp.ucis=[]; sp.orient='w'; } spDraw(); spButtons(); spHistDraw(); }
+function spOpen(G,fresh){
+  clearTimeout(spPlayT); sp.retry=null; sp.side=null; sp.rev=G; if(!G.cls||!G.cls.length||G.accW===undefined||!spLabC.has(G)) spLabels(G);
+  sp.revFens=spData(G).R.fens; sp.orient=G.col; sp.view={}; spTab='sum';
+  if(!fresh){ sp.state='idle'; sp.game=new Chess(sp.revFens[sp.revFens.length-1]); if(G.pasted){ sp.sans=[]; sp.fens=[sp.game.fen()]; sp.ucis=[]; } }
+  $('mSpar').classList.add('reviewing'); $('spRev').classList.add('show'); sp.ply=G.sans.length;
+  spRvBuild(); spGo(G.sans.length); spButtons();
+  // older saved games have no second engine line, and an unfinished check is finished here
+  if((!G.an||G.partial)&&!spRunning[G.id]){
+    spAnalyse(G,{keep:!G.partial,quick:()=>spRefresh(G),prog:()=>spRefresh(G),done:()=>{ G.partial=false; if(G.pasted) spKeepReview(G); else { const h=spHist.g.find(x=>x.id===G.id); if(h) Object.assign(h,{acc:G.acc,leak:G.leak,blun:G.blun}); store.set('ckd-spar',spHist); spAddCalc(G); spSaveGame(G); } spRefresh(G); }}); }
+}
+function spRvBuild(){
+  $('spRevBody').innerHTML='<div id="rvSum"></div><div id="rvStep" hidden><div id="rvEval" class="rveval"></div><div id="rvCoach" class="rvcoach"></div><div id="rvList" class="rvlist"></div>'+
+    '<div class="rvnav"><button id="rvFirst" aria-label="First move">⏮</button><button id="spPrev" aria-label="Previous move">‹</button><button id="spNextM" aria-label="Next move">›</button><button id="rvLast" aria-label="Last move">⏭</button><button id="rvNotes"></button><button id="rvMute"></button></div></div>';
+  $('rvFirst').addEventListener('click',()=>spGo(0)); $('spPrev').addEventListener('click',()=>spStep(-1)); $('spNextM').addEventListener('click',()=>spStep(1)); $('rvLast').addEventListener('click',()=>spGo(sp.rev.sans.length));
+  $('rvNotes').addEventListener('click',()=>{ spFold=!spFold; store.set('ckd-rvfold',spFold); spListDraw(); spScroll(); });
+  $('rvMute').addEventListener('click',()=>{ spMute=!spMute; store.set('ckd-spmute',spMute); spStepDraw(); });
+  spRvUpdate();
+}
+function spRvUpdate(){ const G=sp.rev; if(!G||!$('rvSum')) return; sp.revFens=spData(G).R.fens;
+  $('rvSum').hidden=spTab!=='sum'; $('rvStep').hidden=spTab!=='step';
+  const who=G.pasted?esc(G.wn)+' – '+esc(G.bn)+(G.result?' · '+G.result.replace(/1\/2/g,'½'):''):(G.no?'#'+G.no+' ':'')+({win:'Won',draw:'Drew',loss:'Lost'})[G.res]+' as '+(G.col==='w'?'White':'Black')+' vs '+esc(spLvName(G));
+  $('spRevT').innerHTML='<span>'+who+'</span><button id="rvClose" aria-label="Close review">✕</button>'; $('rvClose').addEventListener('click',spClose);
+  $('spRevBtns').hidden=spTab!=='sum';
+  $('spFromHere').hidden=!!G.pasted||G.sans.length<2;
+  if(spTab==='sum') spSumDraw(); else { spListDraw(); spStepDraw(); } }
+const spProg=G=>G.prog?'<span class="rvprog">'+(G.prog.ph==='quick'?'Reviewing '+G.prog.d+'/'+G.prog.t:'Deepening sharp moves '+(G.prog.t?G.prog.d+'/'+G.prog.t:'…'))+'</span>':'';
+function spSumDraw(){
+  const G=sp.rev, F=sp.revFens, el=$('rvSum'), f=x=>x==null?'—':x+'%';
+  const cnt=(k,c)=>G.cls.filter((v,i)=>v===k&&spTurn(F[i])===c).length;
+  const tbl=ks=>'<table class="rvcnt"><tr><th></th><th title="White">W</th><th title="Black">B</th></tr>'+ks.map(k=>'<tr><td>'+spIcon(k)+SP_CLS[k]+'</td><td>'+cnt(k,'w')+'</td><td>'+cnt(k,'b')+'</td></tr>').join('')+'</table>';
+  const open=!!(el.querySelector('#rvMore')||{}).open;
+  let h=spProg(G)+'<div class="rvacc">'+['w','b'].map(c=>'<div><span>'+esc(spName(G,c))+' · '+(c==='w'?'White':'Black')+'</span><b>'+f(c==='w'?G.accW:G.accB)+'</b></div>').join('')+'</div>'+
+    spGraph(G)+'<button class="primary rvgo" id="rvStart">Start review</button><div class="rvcnts">'+tbl(RV.ORDER.slice(0,5))+tbl(RV.ORDER.slice(5))+'</div><p class="small rvnote">Accuracy and labels are this app’s own, worked out with Stockfish. They are not Chess.com’s.</p>';
+  const mine=G.sans.map((m,i)=>i).filter(i=>i>=G.book&&spIsMine(G,i,F)&&G.think&&G.think[i]!=null);
+  const bad=mine.filter(i=>['inacc','mist','miss','blun'].includes(G.cls[i])), ok=mine.filter(i=>!bad.includes(i)), av=L=>L.length?Math.round(L.reduce((a,i)=>a+G.think[i],0)/L.length/1000):null;
   const right=G.moms.filter(m=>m.kind==='right'), wrong=G.moms.filter(m=>m.kind!=='right');
-  const list=(L,empty)=>L.length?'<div class="momlist">'+L.map(m=>'<button class="mom '+m.kind+'" data-p="'+m.i+'"><i>'+m.tag+'</i><span><b>'+spLabel(G,m.i,F)+'</b> '+(m.kind==='wrong'&&m.sc?m.sc+'. ':'')+m.txt+'</span></button>').join('')+'</div>':'<p class="small">'+empty+'</p>';
-  h+='<h3 class="rh">Where you went wrong</h3>'+list(wrong,'Nothing: no missed mates, no lost wins, no drop of 10% or more in your winning chances.');
-  h+='<h3 class="rh">Where you went right</h3>'+list(right,'No winning forcing moves came up for you this game.');
-  h+='<h3 class="rh">Every move</h3><p class="small">Tap a move to see the position before it. Your move is coloured by its class; when there was a better one, it is outlined in gold.</p><div class="rmoves">';
-  const off=G.startFen&&G.startFen.split(' ')[1]==='b'?1:0;
-  G.sans.forEach((m,i)=>{ const j=i+off; if(j%2===0) h+='<span class="rno">'+spMoveNo(G,i)+'.</span>'; else if(i===0) h+='<span class="rno">'+spMoveNo(G,i)+'...</span>';
-    const mine=spIsMine(G,i,F); h+='<button class="rmv '+(mine?G.cls[i]||'':'opp')+(G.cls[i]==='book'?' bk':'')+'" data-p="'+i+'">'+m+'</button>'; });
-  h+='<button class="rmv" data-p="'+G.sans.length+'">end</button></div>';
-  h+='<div class="spdet" id="spDetail"></div><div class="row" style="margin-top:8px"><button id="spPrev" aria-label="Previous move">‹ Prev</button><button id="spNextM" aria-label="Next move">Next ›</button></div>';
-  $('spRevBody').innerHTML=h; $('spRevT').textContent='Game '+(G.no?'#'+G.no+' ':'')+'check · '+({win:'Won',draw:'Drew',loss:'Lost'})[G.res]+' as '+(G.col==='w'?'White':'Black')+' · '+G.line+' · vs '+spLvName(G)+(G.depth?' · depth '+G.depth:'');
-  $('spRev').classList.add('show'); $('spRevBtns').hidden=false; $('spBack').hidden=false;
-  $('spRevBody').querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>spGo(+b.dataset.p)));
+  const list=(L,empty)=>L.length?'<div class="momlist">'+L.map(m=>'<button class="mom '+m.kind+'" data-p="'+(m.i+1)+'"><i>'+m.tag+'</i><span><b>'+spLabel(G,m.i,F)+'</b> '+(m.kind==='wrong'&&m.sc?m.sc+'. ':'')+m.txt+'</span></button>').join('')+'</div>':'<p class="small">'+empty+'</p>';
+  h+='<details id="rvMore" class="help"'+(open?' open':'')+'><summary>Your moments'+(G.pasted?'':', mentor and more')+'</summary>';
+  if(!G.pasted) h+='<div class="mentor" id="spMentor"><b>Mentor</b>'+(G.mentor?esc(G.mentor):'<span class="small">Only the games you pick get a written review. About 1,500 to 3,000 tokens, once per game.</span><br><button id="spMentorGo" class="primary" style="margin-top:6px">Get the mentor’s review</button>')+'</div>'+(G.moms.some(m=>m.kind!=='right')?'<div class="row"><button id="spDrill">Solve this game’s mistakes now (Calculate)</button></div>':'');
+  h+='<div class="spnums"><div><span>Middlegame</span><b>'+f(G.mid)+'</b></div><div><span>Endgame</span><b>'+f(G.end)+'</b></div><div><span>Leak #1 moments</span><b>'+(G.leak==null?'—':G.leak)+'</b></div></div>';
+  if(mine.length) h+='<p class="small">Average think time: '+[ok.length?'<b>'+av(ok)+'s</b> on your good moves':'',bad.length?'<b>'+av(bad)+'s</b> on your inaccuracies, mistakes and blunders':''].filter(Boolean).join(', ')+'.'+(bad.length&&ok.length&&av(bad)<av(ok)?' You went wrong when you moved faster than usual.':'')+(G.rdelta!=null?' Spar rating '+(G.rdelta>=0?'+':'')+G.rdelta+' → '+G.rating+'.':'')+'</p>';
+  h+='<h3 class="rh">Where you went wrong</h3>'+list(wrong,'Nothing: no missed mates, no lost wins, no drop of 10% or more in your winning chances.')+'<h3 class="rh">Where you went right</h3>'+list(right,'No winning forcing moves came up for you this game.')+'</details>';
+  const top=el.scrollTop; el.innerHTML=h; el.scrollTop=top;
+  $('rvStart').addEventListener('click',()=>{ spTab='step'; spRvUpdate(); spGo(0); spStep(1); });
+  el.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{ spTab='step'; spRvUpdate(); spGo(+b.dataset.p); }));
   { const d=$('spDrill'); if(d) d.addEventListener('click',()=>{ calcKind='spar'; store.set('ckd-calckind',calcKind); PV.calc.cur=null; fromDaily=false; setMode('calc'); }); }
   { const mg=$('spMentorGo'); if(mg&&!G.mentor) mg.addEventListener('click',()=>spMentor(G,true)); }
-  $('spPrev').addEventListener('click',()=>spGo(sp.ply-1)); $('spNextM').addEventListener('click',()=>spGo(sp.ply+1));
 }
-document.addEventListener('keydown',e=>{ if(mode!=='spar'||!sp.rev||sp.state==='play'||/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return;
-  if(e.key==='ArrowLeft'){ spGo(sp.ply-1); e.preventDefault(); } else if(e.key==='ArrowRight'){ spGo(sp.ply+1); e.preventDefault(); } });
-function spCheckHtml(){ return spChecking?'<p class="leak" style="margin:0 0 10px">Checking your last game at depth '+spChecking.depth+': '+spChecking.done+'/'+spChecking.total+' positions. You can start your next game; the check keeps running.</p>':''; }
+function spGraph(G){ const n=G.sans.length, W=300, H=70; const pts=[];
+  for(let i=0;i<=n;i++){ const s=spWhite(G,i); if(s) pts.push([i,s.mate===0?(spTurn(sp.revFens[i])==='w'?0:100):spWp(s)]); }
+  if(pts.length<2) return '';
+  const x=i=>(i/Math.max(1,n))*W, y=w=>H-(w/100)*H;
+  const line=pts.map((p,k)=>(k?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
+  const area=line+' L'+x(pts[pts.length-1][0]).toFixed(1)+' '+H+' L'+x(pts[0][0]).toFixed(1)+' '+H+' Z';
+  let dots=''; pts.forEach(p=>{ const c=p[0]&&G.cls[p[0]-1]; if(['brill','great','mist','miss','blun'].includes(c)) dots+='<circle cx="'+x(p[0]).toFixed(1)+'" cy="'+y(p[1]).toFixed(1)+'" r="3" fill="'+SP_ICON[c][0]+'"/>'; });
+  let hits=''; const step=W/Math.max(1,n); for(let i=0;i<=n;i++) hits+='<rect x="'+(x(i)-step/2).toFixed(1)+'" y="0" width="'+step.toFixed(1)+'" height="'+H+'" data-p="'+i+'"/>';
+  return '<div class="spgraph"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="White’s winning chances through the game"><path d="'+area+'" class="garea"/><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" class="gmid"/><path d="'+line+'" class="gline"/>'+dots+'<g class="ghit">'+hits+'</g></svg></div>'; }
+// move number of ply i, as "12." or "12..."
+const spNo=(G,i)=>spMoveNo(G,i)+(spTurn(sp.revFens[i])==='w'?'.':'...');
+const spPvC=new Map();
+function spPvSans(fen,pv){ const k=fen+pv.join(); if(!spPvC.has(k)){ const g=new Chess(fen), out=[]; for(const u of pv.slice(0,10)){ const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||undefined}); if(!m) break; out.push({u,san:m.san,fen:g.fen()}); } spPvC.set(k,out); } return spPvC.get(k); }
+const spPvOf=(G,i)=>{ const a=spData(G).R.an[i]; return a&&a.pv&&a.pv.length?a.pv:(a&&a.b?[a.b]:[]); };
+function spListDraw(){
+  const G=sp.rev, el=$('rvList'); if(!G||!el) return; const F=sp.revFens, R=spData(G).R, n=G.sans.length;
+  const cell=i=>{ const c=G.cls[i]; return '<button class="rvm '+(SP_MARK[c]?c:'')+'" data-p="'+(i+1)+'"><span class="san">'+G.sans[i]+(SP_MARK[c]?'<em title="'+SP_CLS[c]+'">'+SP_MARK[c]+'</em>':'')+'</span><span class="ev">'+spEvTxt(G,i+1)+'</span></button>'; };
+  const note=i=>{ const c=G.cls[i]; if(!['inacc','mist','miss','blun'].includes(c)) return ''; const a=R.an[i], best=a&&a.b&&a.b!==G.ucis[i]?RV.san(F[i],a.b):null;
+    let line=''; if(best){ const L=spPvSans(F[i],spPvOf(G,i)); const off=spTurn(F[i])==='w'?0:1, n0=spMoveNo(G,i);
+      line='<div class="rvpv">'+L.map((m,k)=>{ const j=k+off; return (j%2===0?'<span class="rno">'+(n0+j/2)+'.</span>':(k===0?'<span class="rno">'+n0+'...</span>':''))+'<button data-l="'+i+':'+(k+1)+'">'+m.san+'</button>'; }).join(' ')+'</div>'; }
+    return '<div class="rvn '+c+'"><b>'+SP_CLS[c]+'.</b>'+(best?' '+best+' was best.':'')+(spFold?'':line)+'</div>'; };
+  let h='', i=0;
+  while(i<n){ const no=spMoveNo(G,i), white=spTurn(F[i])==='w';
+    if(white){ const b=i+1<n?i+1:null, nw=note(i);
+      if(nw){ h+='<div class="rvrow"><span class="num">'+no+'.</span>'+cell(i)+'<span class="gap">…</span></div>'+nw; if(b!=null) h+='<div class="rvrow"><span class="num">'+no+'.</span><span class="gap">…</span>'+cell(b)+'</div>'+note(b); }
+      else h+='<div class="rvrow"><span class="num">'+no+'.</span>'+cell(i)+(b!=null?cell(b):'<span></span>')+'</div>'+(b!=null?note(b):'');
+      i+=b!=null?2:1; }
+    else { h+='<div class="rvrow"><span class="num">'+no+'.</span><span class="gap">…</span>'+cell(i)+'</div>'+note(i); i++; } }
+  const top=el.scrollTop; el.innerHTML=h; el.scrollTop=top;
+  el.querySelectorAll('.rvm').forEach(b=>b.addEventListener('click',()=>spGo(+b.dataset.p)));
+  el.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{ const [i,k]=b.dataset.l.split(':').map(Number); spLine(i,k); }));
+  $('rvNotes').textContent=spFold?'Show lines':'Fold lines';
+  spMarkList(); }
+function spMarkList(){ const el=$('rvList'); if(!el) return; el.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));
+  const q=sp.side?el.querySelector('[data-l="'+sp.side.i+':'+sp.side.k+'"]'):el.querySelector('.rvm[data-p="'+sp.ply+'"]'); if(q) q.classList.add('on'); return q; }
+// scrolls the list only, never the page
+function spScroll(){ const el=$('rvList'); if(!el) return; const q=spMarkList(); if(!q){ if(!sp.side&&!sp.ply) el.scrollTop=0; return; }
+  const a=q.getBoundingClientRect(), b=el.getBoundingClientRect(); if(a.top<b.top+4||a.bottom>b.bottom-4) el.scrollTop+=a.top-b.top-el.clientHeight*.35; }
+function spStepDraw(){
+  const G=sp.rev, el=$('rvCoach'); if(!G||!el) return; const F=sp.revFens, {R,lab}=spData(G), i=sp.ply-1;
+  const at=sp.side?sp.side.from:(sp.retry?sp.retry.i:sp.ply), a=R.an[at], d=a&&a.d!=null?a.d:G.depth;
+  $('rvEval').innerHTML='<b>'+(spEvTxt(G,at)||'…')+'</b> <span>'+(d===99?'game over':d===0?'eval from the PGN':d?'depth '+d:'')+'</span>'+spProg(G);
+  $('rvMute').textContent=spMute?'🔇':'🔊'; $('rvMute').setAttribute('aria-label',spMute?'Sound is off':'Sound is on'); $('rvNotes').textContent=spFold?'Show lines':'Fold lines';
+  let h='', btns='';
+  if(sp.retry){ h='<p><b>Your turn.</b> Find a better move for '+(spTurn(F[sp.retry.i])==='w'?'White':'Black')+'.</p><p class="rvfb '+(sp.retry.tone||'')+'">'+(sp.retry.msg||'')+'</p>'; btns='<button id="rvBack" class="primary">Back to game</button>'+(sp.retry.shown?'':'<button id="rvGive">Show me</button>'); }
+  else if(sp.side){ h='<p><b>Looking at the best line.</b> '+(sp.side.k?'After '+spPvSans(F[sp.side.i],sp.side.pv)[sp.side.k-1].san+'.':'')+'</p>'; btns='<button id="rvBack" class="primary">Back to game</button>'; }
+  else if(i<0) h='<p>Start of the game. Press › or use the arrow keys.</p>';
+  else { const c=G.cls[i];
+    h='<p class="rvt">'+spIcon(c)+'<b>'+spNo(G,i)+G.sans[i]+'</b> '+(SP_CLS[c]||'')+'</p><p>'+(c?RV.sentence(R,lab,i):'Still being checked…')+'</p>';
+    if(R.an[i]&&R.an[i].b) btns+='<button id="rvLine">Show line</button>';
+    if(['inacc','mist','miss','blun'].includes(c)&&R.an[i]&&R.an[i].b) btns+='<button id="rvRetry">Retry</button>';
+    btns+='<button id="rvSumB">Summary</button>'; }
+  if(i<0&&!sp.side&&!sp.retry) btns+='<button id="rvSumB">Summary</button>';
+  el.innerHTML=h+'<div class="rvbtns">'+btns+'</div>';
+  const on=(id,fn)=>{ const b=$(id); if(b) b.addEventListener('click',fn); };
+  on('rvBack',()=>spGo(sp.ply)); on('rvSumB',()=>{ spTab='sum'; spRvUpdate(); });
+  on('rvLine',()=>spLine(i,1,true)); on('rvRetry',()=>{ clearTimeout(spPlayT); sp.side=null; sp.retry={i}; spShow(F[i],null,{}); });
+  on('rvGive',()=>{ const r=sp.retry; r.shown=true; const u=R.an[r.i].b; r.msg='The engine plays <b>'+RV.san(F[r.i],u)+'</b>.'; spShow(F[r.i],null,{arrow:u}); });
+}
+// put a position on the board, with the badge, arrow and slide that go with it
+function spShow(fen,last,x){
+  sp.view={game:new Chess(fen),marks:{},last,i:sp.ply,badge:x.badge||null,arrow:x.arrow||null}; sp.sel=null; spDraw(); if(x.slide) spSlide(x.slide[0],x.slide[1]); spStepDraw(); spScroll(); }
+function spSlide(from,to){ const a=boardEl.querySelector('[data-sq="'+from+'"]'), b=boardEl.querySelector('[data-sq="'+to+'"]'), p=b&&b.querySelector('.pc'); if(!a||!p||!p.animate) return;
+  const A=a.getBoundingClientRect(), B=b.getBoundingClientRect(); p.style.zIndex=3; p.animate([{transform:'translate('+(A.left-B.left)+'px,'+(A.top-B.top)+'px)'},{transform:'none'}],{duration:180,easing:'ease-out'}); }
+const spRook={e1g1:['h1','f1'],e1c1:['a1','d1'],e8g8:['h8','f8'],e8c8:['a8','d8']};
+// ply = number of moves played; the move shown is ply-1
+function spGo(ply){ const G=sp.rev; if(!G) return; clearTimeout(spPlayT); const was=sp.side||sp.retry?null:sp.ply; sp.side=null; sp.retry=null;
+  const n=G.sans.length; ply=Math.max(0,Math.min(n,ply)); sp.ply=ply; const F=sp.revFens, i=ply-1;
+  const u=i>=0?G.ucis[i]:null, c=i>=0?G.cls[i]:null, a=i>=0&&spData(G).R.an[i];
+  const x={badge:u&&c?{sq:u.slice(2,4),cls:c}:null,arrow:a&&a.b&&a.b!==u&&!['book','best','brill','great'].includes(c)?a.b:null};
+  if(was!=null&&ply===was+1) x.slide=[u.slice(0,2),u.slice(2,4)];
+  else if(was!=null&&ply===was-1&&G.ucis[ply]) x.slide=[G.ucis[ply].slice(2,4),G.ucis[ply].slice(0,2)];
+  $('spPgnMsg').textContent='';
+  spShow(F[ply],u?{from:u.slice(0,2),to:u.slice(2,4)}:null,x);
+  if(x.slide&&ply===was+1&&/^O-O/.test(G.sans[i])&&spRook[u]) spSlide(spRook[u][0],spRook[u][1]);
+  if(spTab==='step'&&was!==ply) spSound(c); }
+const spStep=d=>{ if(sp.side){ spLine(sp.side.i,sp.side.k+d); return; } spGo(sp.ply+d); };
+// the best line from before move i, k half-moves in
+function spLine(i,k,auto){ const G=sp.rev, F=sp.revFens, pv=spPvOf(G,i), L=spPvSans(F[i],pv); if(!L.length) return; clearTimeout(spPlayT);
+  k=Math.max(0,Math.min(L.length,k)); sp.retry=null; sp.side={i,k,pv,from:i};
+  const m=k?L[k-1]:null; spShow(m?m.fen:F[i],m?{from:m.u.slice(0,2),to:m.u.slice(2,4)}:null,{slide:m?[m.u.slice(0,2),m.u.slice(2,4)]:null});
+  if(auto&&k<L.length) spPlayT=setTimeout(()=>{ if(sp.rev===G&&sp.side&&sp.side.i===i&&mode==='spar') spLine(i,sp.side.k+1,true); },800); }
+function spRetryMove(from,to){
+  const G=sp.rev, r=sp.retry, F=sp.revFens, {R}=spData(G), best=R.an[r.i].b;
+  const g=new Chess(F[r.i]); const m=g.move({from,to,promotion:best.slice(0,4)===from+to&&best[4]?best[4]:'q'}); if(!m){ spDraw(); return; }
+  const u=from+to+(m.promotion||''), last={from,to};
+  const say=(msg,tone,badge)=>{ if(sp.retry!==r) return; r.msg=msg; r.tone=tone; spShow(g.fen(),last,{badge}); };
+  if(u===best){ r.done=true; say('<b>'+m.san+'</b> is the best move. Well found.','good',{sq:to,cls:'best'}); return; }
+  r.busy=true; say('Checking <b>'+m.san+'</b>…','',null);
+  const T=RV.terminal(g.fen());
+  (T?Promise.resolve(T):SFR.go(g.fen(),{depth:G.depth||16,ms:2500})).then(s=>{ if(sp.retry!==r) return; r.busy=false;
+    const loss=(RV.wp(R.val[r.i])-(100-RV.wp(s)))/100;
+    if(loss<=0.02){ r.done=true; say('<b>'+m.san+'</b> works too.','good',{sq:to,cls:'excel'}); return; }
+    say('<b>'+m.san+'</b> is not it. Try again.','bad',{sq:to,cls:loss<=0.1?'inacc':loss<=0.2?'mist':'blun'});
+    spPlayT=setTimeout(()=>{ if(sp.retry===r&&!r.shown) spShow(F[r.i],null,{}); },900); });
+}
+function spOverlay(V){
+  if(V.badge&&V.badge.cls){ const d=boardEl.querySelector('[data-sq="'+V.badge.sq+'"]'); if(d) d.insertAdjacentHTML('beforeend','<span class="rvbadge'+(V.badge.cls==='brill'||V.badge.cls==='great'?' pop':'')+'">'+spIcon(V.badge.cls)+'</span>'); }
+  if(V.arrow){ const xy=s=>{ const f=s.charCodeAt(0)-97, r=+s[1]-1; return sp.orient==='w'?[f+.5,7.5-r]:[7.5-f,r+.5]; };
+    const [x1,y1]=xy(V.arrow.slice(0,2)), [x2,y2]=xy(V.arrow.slice(2,4)), an=Math.atan2(y2-y1,x2-x1), c=Math.cos(an), s=Math.sin(an), bx=x2-c*.42, by=y2-s*.42;
+    boardEl.insertAdjacentHTML('beforeend','<svg class="rvarrow" viewBox="0 0 8 8" aria-hidden="true"><line x1="'+x1+'" y1="'+y1+'" x2="'+bx+'" y2="'+by+'"/><polygon points="'+x2+','+y2+' '+(bx-s*.26)+','+(by+c*.26)+' '+(bx+s*.26)+','+(by-c*.26)+'"/></svg>'); }
+}
+document.addEventListener('keydown',e=>{ if(mode!=='spar'||!sp.rev||sp.state==='play'||sp.state==='book'||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) return;
+  const k=e.key; if(k!=='ArrowLeft'&&k!=='ArrowRight'&&k!=='Home'&&k!=='End') return;
+  e.preventDefault(); if(spTab==='sum'){ spTab='step'; spRvUpdate(); if(k==='ArrowRight'){ spGo(0); spStep(1); return; } }
+  if(k==='ArrowLeft') spStep(-1); else if(k==='ArrowRight') spStep(1); else spGo(k==='Home'?0:sp.rev.sans.length); });
+$('rvGo').addEventListener('click',()=>spPaste($('rvText').value));
+$('rvText').addEventListener('paste',()=>setTimeout(()=>spPaste($('rvText').value),0));
+$('rvText').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||/lichess\.org|chess\.com/.test($('rvText').value))){ e.preventDefault(); spPaste($('rvText').value); } });
+spRecentDraw();
+
+function spCheckHtml(){ return spChecking?'<p class="leak" style="margin:0 0 10px">Checking your last game: '+(spChecking.ph==='deep'?'sharp moves ':'')+spChecking.done+'/'+spChecking.total+' positions. You can start your next game; the check keeps running.</p>':''; }
 function spHistDraw(){
   const G=spHist.g; if(!G.length&&!spGames.length){ $('spHist').innerHTML=spCheckHtml()+'<p class="small">No games yet. Your results, accuracy and Leak #1 count per game will collect here.</p>'; return; }
   const L=G.slice(-20), w=L.filter(x=>x.res==='win').length, d=L.filter(x=>x.res==='draw').length, l=L.length-w-d;
@@ -1608,7 +1792,7 @@ function spHistDraw(){
   $('spHist').innerHTML=spCheckHtml()+'<p class="small" style="margin:0 0 8px">Last '+L.length+' game'+(L.length===1?'':'s')+'</p><div class="sphrow"><div><span>Won · drawn · lost</span><b>'+w+' · '+d+' · '+l+'</b></div><div><span>Accuracy after book</span><b>'+(ac.length?Math.round(ac.reduce((a,x)=>a+x.acc,0)/ac.length)+'%':'—')+'</b></div><div><span>Leak #1 per game</span><b>'+lk+'</b>'+(lk0!=null?'<span>previous 20: '+lk0+'</span>':'')+'</div><div><span>Spar rating</span><b>'+Math.round(spRate.r)+'</b><span>'+spRate.n+' rated game'+(spRate.n===1?'':'s')+'</span></div></div>'+
     (spGames.length?'<h3 class="rh">Open a game</h3><div class="glist">'+spGames.slice().reverse().slice(0,15).map(x=>'<button class="gitem'+(sp.rev&&sp.rev.id===x.id?' on':'')+'" data-g="'+x.id+'"><b>'+(x.no?'#'+x.no+' ':'')+({win:'Won',draw:'Drew',loss:'Lost'})[x.res]+'</b> as '+(x.col==='w'?'White':'Black')+' · '+x.line+' · vs '+spLvName(x).replace('Stockfish ','')+' · '+(x.acc==null?'':x.acc+'% · ')+x.leak+' Leak #1 <span class="small">'+x.d+'</span></button>').join('')+'</div>':'')+
     '<p class="small" style="margin-top:8px">'+(spCol()?(unsaved?unsaved+' game'+(unsaved===1?'':'s')+' waiting to save to your account.':'Every game is saved to your Claude account. To have Claude analyse some of them, name them by number in your Chess project, e.g. “analyse spar games #3 and #5”.'):'Games are kept on this device. Sign in to Claude to save them to your account so Claude can read them.')+'</p>';
-  $('spHist').querySelectorAll('.gitem').forEach(b=>b.addEventListener('click',()=>{ if(sp.state==='play'||sp.state==='book') return; const g=spGames.find(x=>x.id===b.dataset.g); if(g){ spOpen(g,false); spHistDraw(); $('spRev').scrollIntoView({behavior:'smooth',block:'start'}); } }));
+  $('spHist').querySelectorAll('.gitem').forEach(b=>b.addEventListener('click',()=>{ if(sp.state==='play'||sp.state==='book') return; const g=spGames.find(x=>x.id===b.dataset.g); if(g){ spOpen(g,false); spHistDraw(); } }));
 }
 function spPgnOf(G){
   const res=G.res==='draw'?'1/2-1/2':((G.res==='win')===(G.col==='w')?'1-0':'0-1');
@@ -1619,7 +1803,7 @@ function spPgnOf(G){
   const off=G.startFen&&G.startFen.split(' ')[1]==='b'?1:0; let s='';
   G.sans.forEach((m,i)=>{ const j=i+off; if(j%2===0) s+=spMoveNo(G,i)+'. '; else if(i===0) s+=spMoveNo(G,i)+'... '; s+=m+' '; });
   return h+'\n'+s+res+'\n'; }
-function spEnter(){ spChips(); spHistDraw(); spButtons(); spDraw(); spLoadCloud().then(spSync); SFR.init().catch(()=>{});
+function spEnter(){ spChips(); spHistDraw(); spButtons(); if(sp.rev) spRvUpdate(); spDraw(); spLoadCloud().then(spSync); SFR.init().catch(()=>{});
   if(!sp.game){ spMsg('Loading Stockfish…'); sfInit().then(()=>{ if(!sp.game&&mode==='spar') spMsg('Stockfish is ready'+(SF.kind==='asm'?' (slower mode on this device: WebAssembly is blocked, so the game check runs at depth 16)':'')+'. Pick an opponent and press <b>New game</b>.'); })
     .catch(()=>{ if(!sp.game) spMsg('Stockfish couldn’t load. Check your connection, then press New game to try again.','bad'); }); } }
 
@@ -1627,13 +1811,12 @@ $('spNew').addEventListener('click',()=>{ if(sp.state==='play'||sp.state==='book
 $('spAgain').addEventListener('click',()=>spNew(true));
 
 $('spResign').addEventListener('click',()=>{ if(sp.state==='play') spEnd('loss','You resigned.'); });
-$('spBack').addEventListener('click',()=>{ if(sp.rev) spGo(sp.rev.sans.length); });
 $('spFromHere').addEventListener('click',()=>{ if(!sp.rev||sp.ply>=sp.rev.sans.length) return; sp.col=sp.rev.col; sp.startFen=sp.revFens[sp.ply]; sp.v=null; sp.line=null; sp.lineId=null; spNew(true); });
 $('spPgn').addEventListener('click',()=>{ if(!sp.rev) return; const t=sp.rev.pgn||spPgnOf(sp.rev); const fb=()=>{ $('spPgnMsg').innerHTML=''; const ta=document.createElement('textarea'); ta.id='spPgnTxt'; ta.value=t; ta.rows=6; ta.style.cssText='width:100%;font:13px monospace;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px'; $('spPgnMsg').appendChild(document.createTextNode('Select all and copy:')); $('spPgnMsg').appendChild(ta); ta.select(); };
   try{ navigator.clipboard.writeText(t).then(()=>{ $('spPgnMsg').textContent='Copied. Paste it at lichess.org/paste for a full computer analysis.'; },fb); }catch(e){ fb(); } });
 
 // Every Leak #1 moment and mistake from your Spar games becomes a Calculate position ("Spar mistakes" filter), with the same spaced repetition
-function spAddCalc(G){ if(!G||!G.moms) return; let F=null;
+function spAddCalc(G){ if(!G||!G.moms||G.partial) return; let F=null;
   G.moms.forEach(m=>{ if(m.kind==='right') return; const id='sp'+G.id+'_'+m.i; if(CALC.some(c=>c.id===id)) return; const best=G.best&&G.best[m.i]; if(!best) return;
     F=F||spFens(G); const side=G.col==='w'?'White':'Black';
     CALC.push({id,fen:F[m.i],orient:G.col,steps:[{acc:[best],main:best}],tag:'Your spar game ('+G.d+'), move '+spMoveNo(G,m.i),q:'You are '+side+'. What do you play?',
