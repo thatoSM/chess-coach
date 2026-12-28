@@ -360,10 +360,16 @@ body:not(.flagok) #flagBtn{display:none}
 .rvacc span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rvacc b{font-size:20px}
 #rvSum .spgraph svg{height:64px}
 .rvgo{display:block;width:100%;margin:4px 0}
-.rvcnts{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
-.rvcnt{border-collapse:collapse;font-size:13px;width:100%}.rvcnt th{font-size:11px;color:var(--muted);text-align:right}
-.rvcnt td{padding:2px 0;border-top:1px solid var(--line)}.rvcnt td+td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;width:24px}
-.rvcnt .rvic{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.rvcnt{border-collapse:collapse;font-size:14px;width:100%}.rvcnt th{font-size:11px;color:var(--muted);text-align:center}
+.rvcnt td{padding:1px 0;border-top:1px solid var(--line);text-align:center}
+.rvcnt td+td:not(:last-child){text-align:left;padding-left:18%}
+.rvcnt td:first-child,.rvcnt td:last-child{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;width:54px}
+.rvcnt .rvic{width:17px;height:17px;vertical-align:-3px;margin-right:8px}
+.rvdec{display:block;width:100%;text-align:left;white-space:normal;font-weight:400;font-size:13.5px;line-height:1.35;padding:5px 9px;margin-bottom:6px;background:var(--panel)}
+#rvGraph{position:relative;touch-action:pan-y;cursor:pointer}#rvGraph i{position:absolute;pointer-events:none}
+.rvdot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;box-shadow:0 0 0 1px var(--panel)}
+.rvcur{top:0;bottom:0;width:1px;background:var(--brass)}.rvcur[hidden]{display:none}
+.rvtip{position:absolute;top:2px;font-size:12px;font-weight:700;white-space:pre;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;pointer-events:none}.rvtip[hidden]{display:none}
 .rvnote{margin:6px 0}
 .rveval{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}.rveval b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
 .rvprog{font-size:12px;color:var(--muted);margin-left:auto}
@@ -383,6 +389,14 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
 .rvpv{margin-top:2px;line-height:1.7;color:var(--muted)}.rvpv .rno{font-size:12px;margin:0}
 .rvpv button{border:0;background:none;color:var(--ink);padding:1px 3px;font-size:13px;font-weight:500;border-radius:4px}
 .rvnav{display:flex;gap:4px;flex:none}.rvnav button{flex:1;padding:6px 2px;white-space:nowrap}
+.llist{max-height:190px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:var(--panel);word-spacing:normal}
+.lrow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);align-items:center;border-top:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
+.lrow:first-child{border-top:0}.lrow .num{color:var(--muted);font-size:12px;text-align:right;padding-right:6px}
+.lrow button{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border:0;background:none;border-radius:4px;padding:4px 8px;font-size:14px;font-weight:500;text-align:left}
+.lrow button .me{font-weight:700}.lrow button i{font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.lrow small{font-size:11px;color:var(--muted)}
+.lrow button.on{background:color-mix(in srgb,var(--brass) 35%,transparent)}.lback{width:100%;margin-top:6px}
+.rvm .tm{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:auto;font-weight:400}
+@media (max-width:860px){#mSpar.live .rvpaste{display:none}.llist{max-height:150px}}
 .rvbadge{position:absolute;right:-1px;top:-1px;width:42%;height:42%;z-index:4;pointer-events:none}.rvbadge svg{display:block;width:100%;height:100%}
 .rvbadge.pop{animation:rvpop .5s ease-out}@keyframes rvpop{0%{transform:scale(0)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
 .rvarrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.78}
@@ -395,8 +409,8 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
   body:has(#mSpar.reviewing:not([hidden])) .modes,body:has(#mSpar.reviewing:not([hidden])) #flagBtn,body:has(#mSpar.reviewing:not([hidden])) #boardcol>:not(.bwrap){display:none!important}
   #mSpar.reviewing #rvSum .spgraph svg{height:44px}
 }
-@media (max-height:720px) and (max-width:860px){#rvSum .spgraph{display:none}.rveval b{font-size:15px}}
-</style><link rel="preload" as="script" href="env.js?v=b9c41e07"><link rel="preload" as="script" href="js/12_book.js?v=b9c41e07"><link rel="preload" as="script" href="js/13_review.js?v=b9c41e07"><link rel="preload" as="script" href="js/01_app.js?v=b9c41e07"><link rel="preload" as="script" href="js/02_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/03_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/04_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/05_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/06_ckxJs.js?v=b9c41e07"><link rel="preload" as="script" href="js/07_sfxJs.js?v=b9c41e07"><link rel="preload" as="script" href="js/08_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/09_evbarJs.js?v=b9c41e07"><link rel="preload" as="script" href="js/10_countMode.js?v=b9c41e07"><link rel="preload" as="script" href="e19.js?v=b9c41e07"><link rel="preload" as="script" href="t1.js?v=b9c41e07"><link rel="preload" as="script" href="egown.js?v=b9c41e07"><link rel="preload" as="script" href="eg_glue.js?v=b9c41e07"><link rel="preload" as="script" href="backup.js?v=b9c41e07"><link rel="preload" as="script" href="planlib.js?v=b9c41e07"><link rel="preload" as="script" href="plancore.js?v=b9c41e07"><link rel="preload" as="script" href="plan.js?v=b9c41e07"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=b9c41e07"><link rel="preload" as="fetch" href="predata.json?v=b9c41e07" crossorigin>
+@media (max-height:720px) and (max-width:860px){#rvSum .spgraph svg{height:36px}.rveval b{font-size:15px}}
+</style><link rel="preload" as="script" href="env.js?v=c3d58a12"><link rel="preload" as="script" href="js/12_book.js?v=c3d58a12"><link rel="preload" as="script" href="js/13_review.js?v=c3d58a12"><link rel="preload" as="script" href="js/01_app.js?v=c3d58a12"><link rel="preload" as="script" href="js/02_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/03_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/04_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/05_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/06_ckxJs.js?v=c3d58a12"><link rel="preload" as="script" href="js/07_sfxJs.js?v=c3d58a12"><link rel="preload" as="script" href="js/08_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/09_evbarJs.js?v=c3d58a12"><link rel="preload" as="script" href="js/10_countMode.js?v=c3d58a12"><link rel="preload" as="script" href="e19.js?v=c3d58a12"><link rel="preload" as="script" href="t1.js?v=c3d58a12"><link rel="preload" as="script" href="egown.js?v=c3d58a12"><link rel="preload" as="script" href="eg_glue.js?v=c3d58a12"><link rel="preload" as="script" href="backup.js?v=c3d58a12"><link rel="preload" as="script" href="planlib.js?v=c3d58a12"><link rel="preload" as="script" href="plancore.js?v=c3d58a12"><link rel="preload" as="script" href="plan.js?v=c3d58a12"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=c3d58a12"><link rel="preload" as="fetch" href="predata.json?v=c3d58a12" crossorigin>
 </head>
 <body>
 <nav class="modes" aria-label="Training modes">
@@ -733,6 +747,6 @@ window.addEventListener('error',function(e){ var b=document.getElementById('errB
 </html>
 <div id="bootMsg" style="position:fixed;left:0;right:0;bottom:0;padding:6px 10px;font:13px sans-serif;background:#ffd;color:#000;z-index:9999">Loading drill data…</div>
 <script id="bootJs">
-(function(){var V="b9c41e07",L=["env.js", "js/12_book.js", "js/13_review.js", "js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "oplay.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
+(function(){var V="c3d58a12",L=["env.js", "js/12_book.js", "js/13_review.js", "js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "oplay.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
 </script>
 </body></html>
