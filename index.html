@@ -337,7 +337,66 @@ body:not(.flagok) #flagBtn{display:none}
 <style>
 @media (max-width:640px) and (max-height:720px){body.live details.filt:not([open]),body.live #eCats,body.live #ePuz,body.live #ePlay,body.live #eConv,body.live #eHold{display:none!important}#subtitle,#spInfo{display:none!important}.side .leak{font-size:12.5px;padding:4px 8px;margin-bottom:6px}}
 @media (max-width:640px){.modes-in{flex-wrap:wrap;overflow-x:visible;padding:3px 4px;gap:2px 2px}.mode{padding:4px 5px;font-size:12.5px}.modes-in .autotog{margin-left:0;font-size:0;gap:3px}.modes-in .autotog::after{content:'Auto';font-size:11px}#syncSt{display:none}#boardBtn,#themeBtn{font-size:0;padding:2px 5px;margin-left:0!important}#boardBtn::before{content:'\25A6';font-size:14px}#themeBtn::before{content:'\25D0';font-size:14px}.bdg{margin-left:3px;min-width:16px;font-size:11px;line-height:16px}.modes-in #flagBtn{position:static;box-shadow:none;font-size:12px;padding:2px 6px;border-radius:8px}}
-</style><link rel="preload" as="script" href="env.js?v=1557cdd7"><link rel="preload" as="script" href="js/01_app.js?v=1557cdd7"><link rel="preload" as="script" href="js/02_part.js?v=1557cdd7"><link rel="preload" as="script" href="js/03_part.js?v=1557cdd7"><link rel="preload" as="script" href="js/04_part.js?v=1557cdd7"><link rel="preload" as="script" href="js/05_part.js?v=1557cdd7"><link rel="preload" as="script" href="js/06_ckxJs.js?v=1557cdd7"><link rel="preload" as="script" href="js/07_sfxJs.js?v=1557cdd7"><link rel="preload" as="script" href="js/08_part.js?v=1557cdd7"><link rel="preload" as="script" href="js/09_evbarJs.js?v=1557cdd7"><link rel="preload" as="script" href="js/10_countMode.js?v=1557cdd7"><link rel="preload" as="script" href="e19.js?v=1557cdd7"><link rel="preload" as="script" href="t1.js?v=1557cdd7"><link rel="preload" as="script" href="egown.js?v=1557cdd7"><link rel="preload" as="script" href="eg_glue.js?v=1557cdd7"><link rel="preload" as="script" href="backup.js?v=1557cdd7"><link rel="preload" as="script" href="planlib.js?v=1557cdd7"><link rel="preload" as="script" href="plancore.js?v=1557cdd7"><link rel="preload" as="script" href="plan.js?v=1557cdd7"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=1557cdd7"><link rel="preload" as="fetch" href="predata.json?v=1557cdd7" crossorigin>
+
+/* ===== Game Review ===== */
+.rvpaste{margin:8px 0}.rvpaste label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.rvpaste>div:first-of-type{display:flex;gap:6px;align-items:stretch}
+.rvpaste textarea{flex:1;min-width:0;resize:vertical;font:12.5px/1.35 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.rvmsg{font-size:14px}.rvmsg:not(:empty){margin-top:6px}.rvmsg.bad{color:var(--bad)}.rvmsg progress{display:block;width:100%}
+.side:has(#mSpar.reviewing:not([hidden])){overflow:hidden}
+#mSpar.reviewing:not([hidden]){height:100%;display:flex;flex-direction:column;min-height:0}
+#mSpar.reviewing>.card.picker{display:none}
+#mSpar.reviewing>.card:first-child{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 10px}
+#mSpar.reviewing>.card:first-child>:not(#spRev){display:none!important}
+#mSpar.reviewing #spRev{display:flex;flex-direction:column;flex:1;min-height:0;margin:0;padding:0;border:0;background:none}
+#mSpar.reviewing #spRevT{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:4px}
+#spRevT button{padding:2px 8px;flex:none}
+#mSpar.reviewing #spRevBody{flex:1;min-height:0;display:flex;flex-direction:column}
+#rvSum{flex:1;min-height:0;overflow-y:auto}#rvSum[hidden],#rvStep[hidden]{display:none!important}
+#rvStep{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+#spRevBtns{display:flex;gap:6px;margin-top:6px}#spRevBtns[hidden]{display:none}#spPgnMsg:empty{display:none}
+.rvacc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rvacc div{border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--panel);min-width:0}
+.rvacc span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rvacc b{font-size:20px}
+#rvSum .spgraph svg{height:64px}
+.rvgo{display:block;width:100%;margin:4px 0}
+.rvcnts{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+.rvcnt{border-collapse:collapse;font-size:13px;width:100%}.rvcnt th{font-size:11px;color:var(--muted);text-align:right}
+.rvcnt td{padding:2px 0;border-top:1px solid var(--line)}.rvcnt td+td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;width:24px}
+.rvcnt .rvic{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.rvnote{margin:6px 0}
+.rveval{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}.rveval b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rvprog{font-size:12px;color:var(--muted);margin-left:auto}
+.rvcoach{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 9px;font-size:14px;line-height:1.35;flex:none;min-height:98px}
+.rvcoach p{margin:0 0 4px}.rvt .rvic{width:19px;height:19px;vertical-align:-4px;margin-right:6px}
+.rvbtns{display:flex;gap:6px;flex-wrap:wrap}.rvbtns button{padding:4px 10px;font-size:13px}
+.rvfb:empty{display:none}.rvfb.good{color:var(--good)}.rvfb.bad{color:var(--bad)}
+.rvlist{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px}
+.rvrow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);align-items:center;border-top:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
+.rvrow .num{color:var(--muted);font-size:12px;text-align:right;padding-right:6px}.rvrow .gap{color:var(--muted);padding-left:8px}
+button.rvm{display:flex;justify-content:space-between;gap:6px;align-items:baseline;border:0;border-radius:4px;padding:3px 8px;background:none;color:var(--ink);font-size:14px;font-weight:600;min-width:0}
+.rvm em{font-style:normal;margin-left:1px;font-weight:800}.rvm .ev{font-size:11.5px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.rvm.brill .san{color:#0f9d8a}.rvm.great .san{color:#3b78c2}.rvm.inacc .san{color:#a87f08}.rvm.mist .san{color:#d06d12}.rvm.miss .san{color:#c9453c}.rvm.blun .san{color:#c4342b}
+button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,transparent)}
+.rvn{margin:0;padding:3px 8px 5px 34px;font-size:13px;border-left:3px solid #c99a12;background:color-mix(in srgb,var(--line) 22%,transparent)}
+.rvn.mist{border-color:#dd7a1f}.rvn.miss{border-color:#d6584f}.rvn.blun{border-color:#b3261e}
+.rvpv{margin-top:2px;line-height:1.7;color:var(--muted)}.rvpv .rno{font-size:12px;margin:0}
+.rvpv button{border:0;background:none;color:var(--ink);padding:1px 3px;font-size:13px;font-weight:500;border-radius:4px}
+.rvnav{display:flex;gap:4px;flex:none}.rvnav button{flex:1;padding:6px 2px;white-space:nowrap}
+.rvbadge{position:absolute;right:-1px;top:-1px;width:42%;height:42%;z-index:4;pointer-events:none}.rvbadge svg{display:block;width:100%;height:100%}
+.rvbadge.pop{animation:rvpop .5s ease-out}@keyframes rvpop{0%{transform:scale(0)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+.rvarrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.78}
+.rvarrow line{stroke:#2f8a55;stroke-width:.19;stroke-linecap:round}.rvarrow polygon{fill:#2f8a55}
+@media (prefers-reduced-motion: reduce){.rvbadge.pop{animation:none}}
+@media (max-width:860px), (max-aspect-ratio:1/1){.rvcoach{min-height:0;font-size:13.5px}.rvnav button{padding:5px 2px;font-size:13px}}
+#spRev:not(:has(#rvMore[open])) #spRevBtns{display:none}
+@media (max-width:860px), (max-aspect-ratio:1/1){
+  body:has(#mSpar.reviewing:not([hidden])){--navh:0px;--bw:min(calc(100vw - 2*var(--pad)),calc(100dvh - 370px))}
+  body:has(#mSpar.reviewing:not([hidden])) .modes,body:has(#mSpar.reviewing:not([hidden])) #flagBtn,body:has(#mSpar.reviewing:not([hidden])) #boardcol>:not(.bwrap){display:none!important}
+  #mSpar.reviewing #rvSum .spgraph svg{height:44px}
+}
+@media (max-height:720px) and (max-width:860px){#rvSum .spgraph{display:none}.rveval b{font-size:15px}}
+</style><link rel="preload" as="script" href="env.js?v=b9c41e07"><link rel="preload" as="script" href="js/12_book.js?v=b9c41e07"><link rel="preload" as="script" href="js/13_review.js?v=b9c41e07"><link rel="preload" as="script" href="js/01_app.js?v=b9c41e07"><link rel="preload" as="script" href="js/02_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/03_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/04_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/05_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/06_ckxJs.js?v=b9c41e07"><link rel="preload" as="script" href="js/07_sfxJs.js?v=b9c41e07"><link rel="preload" as="script" href="js/08_part.js?v=b9c41e07"><link rel="preload" as="script" href="js/09_evbarJs.js?v=b9c41e07"><link rel="preload" as="script" href="js/10_countMode.js?v=b9c41e07"><link rel="preload" as="script" href="e19.js?v=b9c41e07"><link rel="preload" as="script" href="t1.js?v=b9c41e07"><link rel="preload" as="script" href="egown.js?v=b9c41e07"><link rel="preload" as="script" href="eg_glue.js?v=b9c41e07"><link rel="preload" as="script" href="backup.js?v=b9c41e07"><link rel="preload" as="script" href="planlib.js?v=b9c41e07"><link rel="preload" as="script" href="plancore.js?v=b9c41e07"><link rel="preload" as="script" href="plan.js?v=b9c41e07"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=b9c41e07"><link rel="preload" as="fetch" href="predata.json?v=b9c41e07" crossorigin>
 </head>
 <body>
 <nav class="modes" aria-label="Training modes">
@@ -479,6 +538,7 @@ body:not(.flagok) #flagBtn{display:none}
    <div id="mSpar" hidden>
     <div class="card">
       <h1>Spar</h1>
+      <div class="rvpaste"><label for="rvText">Review a game</label><div><textarea id="rvText" rows="2" spellcheck="false" placeholder="Paste a PGN, a move list or a lichess.org link"></textarea><button id="rvGo" class="primary">Review</button></div><div id="rvMsg" class="rvmsg" role="status" aria-live="polite"></div><div id="rvRecent"></div></div>
       <details class="help"><summary>How Spar works</summary><p class="sub">Your mentor sets up every game: the opponent’s strength, the line, the clock and what to focus on. You just play. Afterwards every move is checked at depth 22, and the mentor tells you where you went wrong, where you went right, and the one thing to fix next game.</p></details>
       <p class="leak">Every move: <b>mate?</b> → <b>checks</b> → <b>captures</b> → then <b>their threats</b>. No hints during the game, same as Lichess.</p>
       <div class="clocks" id="spClocks" hidden><div class="clk" id="spClkThem"><span>Stockfish</span><b>10:00</b></div><div class="clk" id="spClkMe"><span>You</span><b>10:00</b></div></div>
@@ -490,13 +550,12 @@ body:not(.flagok) #flagBtn{display:none}
       </div>
       <div class="moves" id="spMoves"></div>
       <div class="mplan" id="spPlan"></div>
-      <div class="why" id="spRev"><strong id="spRevT">Game check</strong><div id="spRevBody"></div></div>
-      <div class="row" id="spRevBtns" style="margin-top:12px" hidden>
-        <button id="spBack">Final position</button>
-        <button id="spFromHere" hidden>Replay from this position</button>
+      <div class="why" id="spRev"><strong id="spRevT">Game review</strong><div id="spRevBody"></div>
+      <div class="row" id="spRevBtns" hidden>
+        <button id="spFromHere">Replay from this position</button>
         <button id="spPgn">Copy game (PGN)</button>
       </div>
-      <p class="small" id="spPgnMsg"></p>
+      <p class="small" id="spPgnMsg"></p></div>
     </div>
     <div class="card picker">
       <h2>Your spar record</h2>
@@ -674,6 +733,6 @@ window.addEventListener('error',function(e){ var b=document.getElementById('errB
 </html>
 <div id="bootMsg" style="position:fixed;left:0;right:0;bottom:0;padding:6px 10px;font:13px sans-serif;background:#ffd;color:#000;z-index:9999">Loading drill data…</div>
 <script id="bootJs">
-(function(){var V="1557cdd7",L=["env.js", "js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "oplay.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
+(function(){var V="b9c41e07",L=["env.js", "js/12_book.js", "js/13_review.js", "js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "oplay.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
 </script>
 </body></html>

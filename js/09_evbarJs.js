@@ -45,7 +45,7 @@
           if(a&&a[san]&&a[san].cp!=null){ o=fromStm(-a[san].cp,fen.split(' ')[1],me); src='Stockfish 17.1 d22 / Lichess cloud'; } } }catch(e){} }
     } else if(mode==='calc'||mode==='eg'){ const P=PV[mode]; if(!P||!P.game||!P.done||P.play){ hide(); return; } fen=P.game.fen(); o=lookup(fen,me); src='Stockfish 17.1 d22'; }
     else if(mode==='spar'){ if(sp.state==='play'||!sp.rev||!sp.revFens||!sp.revFens.length){ hide(); return; }
-      const i=Math.max(0,Math.min(sp.ply||0,sp.revFens.length-1)); fen=sp.revFens[i]; o=lookup(fen,me); src='Stockfish 17.1 d22'; }
+      fen=sp.view&&sp.view.game?sp.view.game.fen():sp.revFens[0]; const s=window.spEvalNow&&window.spEvalNow(); if(s){ const k=sp.orient===sp.rev.col?1:-1; o=s.mate!=null?{mate:s.mate*k}:{cp:s.cp*k}; src=s.d&&s.d<99?'d'+s.d:''; } else return hide(); }
     else if(mode==='setup'){ const f=(typeof suFen==='function')?suFen():''; if(!f){ hide(); return; } fen=f; o=lookup(fen,me); src='Stockfish 17.1 d22'; }
     else { hide(); return; }
     const g=new Chess(fen);
