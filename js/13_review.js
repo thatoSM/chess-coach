@@ -105,7 +105,10 @@ RV.labels=function(R){
     inBook=drill||(inBook&&!R.startFen&&RV.inBook(R.fens[i+1])&&(o.w0==null||o.w0-o.w1<=5));
     if(inBook){ o.cls='book'; o.loss=0; continue; }
     if(o.w0==null) continue;
-    const a=R.an[i]||{}, played=R.ucis[i], isBest=a.b===played;
+    const a=R.an[i]||{}, played=R.ucis[i];
+    // Best is the engine's first move, or one it scored exactly the same in the same search. A loss of 0 is not enough:
+    // in a lost (or won) position the win-chance curve is flat and every move loses "nothing".
+    const isBest=a.b===played||(a.u===played&&!!a.f&&!!a.s&&a.f.cp===a.s.cp&&a.f.mate===a.s.mate)||R.sans[i].includes('#');
     const loss=o.loss=isBest?0:Math.max(0,(o.w0-o.w1)/100);
     const g=new Chess(R.fens[i]), legal=g.moves().length, second=a.s?wp(a.s):null, first=a.f?wp(a.f):null;
     if(loss<=0.02&&o.w1>=45&&legal>1){
@@ -114,7 +117,7 @@ RV.labels=function(R){
       if(sac&&second!=null&&second<RV.CLEAR){ o.cls='brill'; o.sac=sac; continue; }
     }
     if(isBest&&legal>1&&g.moves({verbose:true}).every(m=>m.from+m.to+(m.promotion||'')!==played||!m.san.includes('#'))&&second!=null&&first-second>=10&&o.w1>=40&&second<RV.CLEAR&&!obvious(R,i)){ o.cls='great'; continue; }
-    if(loss<0.0005){ o.cls='best'; continue; }
+    if(isBest){ o.cls='best'; continue; }
     const prev=out[i-1];
     const missedMate=v0.mate>0&&v0.mate<=3&&!(v1.mate<0||v1.mate===0);
     if(missedMate&&o.w1>=50){ o.cls='miss'; continue; }
@@ -175,6 +178,15 @@ RV.sentence=function(R,lab,i){
   return (reply?'Now '+them+' has '+reply:'This gives '+them+' the better of it')+(best?'; '+best+' was better.':'.');
 };
 // ---- the engine run: a quick pass over every position, then a deeper look at the sharp ones ----
+// time spent on each move in ms, from the [%clk] comments and the TimeControl increment; nothing where the game has no clocks
+RV.times=function(P){ const tc=/^(\d+)(?:\+(\d+))?$/.exec(String((P.headers||{}).TimeControl||'').trim()), out=[]; if(!tc) return out;
+  const base=+tc[1], inc=+(tc[2]||0), secs=c=>c.split(':').reduce((a,x)=>a*60+ +x,0);
+  (P.clocks||[]).forEach((c,i)=>{ if(c==null) return; const first=i<2, prev=first?base:(P.clocks[i-2]!=null?secs(P.clocks[i-2]):null); if(prev==null) return;
+    const now=secs(c); if(first&&now===base){ out[i]=0; return; } // lichess does not run the clock on the first move
+    const t=prev-now+inc; if(t>-0.5) out[i]=Math.max(0,Math.round(t*1000)); });
+  return out; };
+RV.timeText=function(ms){ if(ms==null) return ''; const s=ms/1000; if(s<59.95) return s.toFixed(1)+'s'; const t=Math.round(s); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };
+
 RV.terminal=function(fen){ const g=new Chess(fen); if(g.in_checkmate()) return {cp:null,mate:0}; if(g.in_stalemate()||g.insufficient_material()||g.in_draw()) return {cp:0,mate:null}; return null; };
 // opts: {go(fen,{depth,multipv,ms}), quick, quickPgn, deep, pgn:[White's view or null], reps:bool[] positions drawn by repetition, onQuick(R), onProgress(phase,done,total), stop()}
 RV.analyse=async function(R,opts){
@@ -182,7 +194,7 @@ RV.analyse=async function(R,opts){
   R.val=R.val||[]; R.an=R.an||[];
   const fixed=i=>RV.terminal(R.fens[i])||(opts.reps&&opts.reps[i]?{cp:0,mate:null}:null);
   const look=async(i,depth,ms)=>{ const r=await opts.go(R.fens[i],{elo:null,depth,ms,multipv:2});
-    const s=r.second; R.an[i]={b:r.best,f:{cp:r.cp,mate:r.mate},s:s?{cp:s.cp,mate:s.mate}:null,pv:(r.pv||[]).slice(0,8),d:r.depth||depth}; R.val[i]=R.an[i].f; };
+    const s=r.second; R.an[i]={b:r.best,f:{cp:r.cp,mate:r.mate},s:s?{cp:s.cp,mate:s.mate}:null,u:s&&s.pv?s.pv[0]:null,pv:(r.pv||[]).slice(0,8),d:r.depth||depth}; R.val[i]=R.an[i].f; };
   for(let i=0;i<n;i++){ if(opts.stop&&opts.stop()) return null;
     const T=fixed(i), P=opts.pgn&&opts.pgn[i]?stm(opts.pgn[i],i):null;
     if(T){ R.val[i]=T; R.an[i]={b:null,f:T,s:null,pv:[],d:99}; }

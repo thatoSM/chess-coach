@@ -1294,19 +1294,40 @@ function spDraw(){
   if(V) spOverlay(V);
 }
 function spMsg(t,cls){ const el=$('spStatus'); el.innerHTML=t; el.className='status'+(cls?' '+cls:''); }
+// One row per full move with the time spent on each. No scores, labels, arrows or best moves here: they would give answers away.
 function spMovesDraw(){
-  let s=''; const off=sp.startFen?(sp.startFen.split(' ')[1]==='b'?1:0):0, n0=sp.startFen?+sp.startFen.split(' ')[5]:1;
-  sp.sans.forEach((m,i)=>{ const j=i+off; if(j%2===0) s+=(n0+j/2)+'. '; else if(i===0) s+=n0+'... ';
-    const mine=(j%2===0)===(sp.col==='w'); const txt=mine?'<b>'+m+'</b>':m; s+=(i===sp.book-1?txt+' <span class="small">(book ends)</span>':txt)+' '; });
-  $('spMoves').innerHTML=(sp.startFen?'<span class="small">Start position: '+sp.startFen+'</span><br>':'')+s;
-}
+  const el=$('spMoves'), off=sp.startFen&&sp.startFen.split(' ')[1]==='b'?1:0, n0=sp.startFen?+sp.startFen.split(' ')[5]:1, n=sp.sans.length;
+  const back=sp.view&&sp.view.live!=null?sp.view.live:null, cur=back!=null?back:n;
+  const cell=i=>{ if(i<0||i>=n) return '<span class="gap">'+(i<0?'…':'')+'</span>'; const t=RV.timeText(sp.think[i]);
+    return '<button class="'+(i===cur-1?'on':'')+'" data-p="'+(i+1)+'"><span'+(((i+off)%2===0)===(sp.col==='w')?' class="me"':'')+'>'+sp.sans[i]+(i===sp.book-1?' <small>(book ends)</small>':'')+'</span><i>'+t+'</i></button>'; };
+  let h=''; for(let i=-off;i<n;i+=2) h+='<div class="lrow"><span class="num">'+(n0+(i+off)/2)+'.</span>'+cell(i)+cell(i+1)+'</div>';
+  const old=el.querySelector('.llist'), top=old?old.scrollTop:0;
+  el.innerHTML=(sp.startFen?'<span class="small">Start position: '+sp.startFen+'</span>':'')+(h?'<div class="llist">'+h+'</div>':'')+(back!=null?'<button class="primary lback">Back to the live board</button>':'');
+  const L=el.querySelector('.llist'); if(!L) return; if(back==null) L.scrollTop=L.scrollHeight; else L.scrollTop=top; }
+// show an earlier position while the game goes on; ply = moves played
+function spLiveShow(ply){ const n=sp.sans.length; if(sp.rev||!sp.game) return;
+  if(ply>=n||ply<1) sp.view=null;
+  else { const u=sp.ucis[ply-1]; sp.view={game:new Chess(sp.fens[ply]),marks:{},last:{from:u.slice(0,2),to:u.slice(2,4)},live:ply}; }
+  sp.sel=null; spDraw(); spMovesDraw(); spTitle(); }
+$('spMoves').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; spLiveShow(b.classList.contains('lback')?sp.sans.length:+b.dataset.p); });
 // The tab title carries the board, so a screen reader never has to read the page. Jarvis reads only this.
 // fen = now, base + moves = up to 2 moves back (so it can check them), END = nothing was cut off.
+// what is on the board in a review or while looking back: the moves leading to it
+function spOnBoard(){
+  const V=sp.view, G=sp.rev;
+  if(!V) return sp.game&&(sp.state==='play'||sp.state==='book'||sp.state==='over')&&sp.fens.length===sp.sans.length+1?{fens:sp.fens,sans:sp.sans,ucis:sp.ucis}:null;
+  if(!V.game) return null;
+  if(!G) return V.live!=null?{fens:sp.fens.slice(0,V.live+1),sans:sp.sans.slice(0,V.live),ucis:sp.ucis.slice(0,V.live)}:null;
+  const F=sp.revFens, at=sp.side?sp.side.i:(sp.retry?sp.retry.i:sp.ply), O={fens:F.slice(0,at+1),sans:G.sans.slice(0,at),ucis:G.ucis.slice(0,at)};
+  const add=(u,san,fen)=>{ O.ucis.push(u); O.sans.push(san); O.fens.push(fen); };
+  if(sp.side) spPvSans(F[at],sp.side.pv).slice(0,sp.side.k).forEach(m=>add(m.u,m.san,m.fen));
+  else if(sp.retry&&V.game.fen()!==F[at]){ const g=new Chess(F[at]), u=sp.retry.u, m=u&&g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||undefined}); if(m) add(u,m.san,g.fen()); }
+  return O; }
 function spTitle(){
   let t='Opening repertoire drill';
-  if(mode==='spar'&&sp.game&&!sp.view&&(sp.state==='play'||sp.state==='book'||sp.state==='over')&&sp.fens.length===sp.sans.length+1){
-    const n=sp.sans.length, b=Math.max(0,n-2);
-    t='Repertoire drill; SPAR; ply='+n+'; last='+(n?sp.sans[n-1]:'-')+'; state='+(sp.state==='over'?'over':'play')+'; fen='+sp.fens[n]+'; base='+sp.fens[b]+'; moves='+(sp.ucis.slice(b).join(',')||'-')+'; END';
+  const O=mode==='spar'?spOnBoard():null;
+  if(O){ const n=O.sans.length, b=Math.max(0,n-2), over=sp.rev||sp.state==='over';
+    t='Repertoire drill; SPAR; ply='+n+'; last='+(n?O.sans[n-1]:'-')+'; state='+(over?'over':'play')+'; fen='+O.fens[n]+'; base='+O.fens[b]+'; moves='+(O.ucis.slice(b).join(',')||'-')+'; END';
   }
   if(document.title!==t) document.title=t;
 }
@@ -1314,6 +1335,7 @@ setInterval(spTitle,250); // covers leaving Spar, which draws nothing
 function spButtons(){
   spTitle();
   const playing=sp.state==='play'||sp.state==='book';
+  $('mSpar').classList.toggle('live',playing);
   $('spNew').textContent=playing?'Abandon and start the next game':'Start the game';
   $('spResign').disabled=sp.state!=='play';
   $('spAgain').disabled=playing||!(sp.v||sp.startFen);
@@ -1388,6 +1410,7 @@ function spNext(){ if(sp.state!=='play') return; const o=spOver(); if(o){ spEnd(
   if(sp.game.turn()===sp.col){ sp.tStart=Date.now(); spDraw(); return; }
   if(sp.inBook){ const tk=sp.token, nb=sp.bookLine[sp.sans.length];
     setTimeout(()=>{ if(tk!==sp.token||sp.state!=='play') return; const mv=spPlay(nb); if(!mv){ spEndBook(); spNext(); return; }
+      sp.think[sp.sans.length-1]=500; spMovesDraw();
       spClkMove(sp.col==='w'?'b':'w'); if(sp.sans.length<sp.bookLine.length) spMsg('They played <b>'+mv.san+'</b>. Your move.'); spNext(); },500);
     return; }
   const tk=sp.token, L=sp.lv, t0=Date.now(); spDraw();
@@ -1397,7 +1420,7 @@ function spNext(){ if(sp.state!=='play') return; const o=spOver(); if(o){ spEnd(
     setTimeout(()=>{ if(tk!==sp.token||sp.state!=='play') return;
       if(!r.best){ spNext(); return; }
       const mv=spPlay({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]||undefined});
-      if(!mv) return; spClkMove(sp.col==='w'?'b':'w'); sp.marks={};
+      if(!mv) return; sp.think[sp.sans.length-1]=Date.now()-t0; spMovesDraw(); spClkMove(sp.col==='w'?'b':'w'); if(!(sp.view&&sp.view.live!=null)) sp.marks={};
       const chk=/[+#]/.test(mv.san), cap=mv.san.includes('x');
       if(!spOver()) spMsg('Stockfish played <b>'+mv.san+'</b>.'+(chk||cap?' What does it attack? Then scan: mate, checks, captures.':' Your move.'));
       spNext(); },wait);
@@ -1408,7 +1431,7 @@ function spUser(from,to){ sp.sel=null;
   if(sp.state!=='play'||sp.game.turn()!==sp.col||!spLegal(from,to)){ spDraw(); return; }
   const ply=sp.sans.length, dt=Date.now()-(sp.tStart||Date.now());
   const exp=sp.inBook?sp.bookLine[ply]:null; const spFenBefore=sp.game.fen();
-  const r=spPlay({from,to,promotion:'q'}); if(!r){ spDraw(); return; } sp.think[ply]=dt;
+  const r=spPlay({from,to,promotion:'q'}); if(!r){ spDraw(); return; } sp.think[ply]=dt; spMovesDraw();
   spClkMove(sp.col); sp.marks={};
   const spA=exp&&r.san!==exp?(ACC[key(spFenBefore)]||{})[r.san]:null;
   if(spA){ sp.inBook=false; sp.book=ply; spMovesDraw(); spMsg('<b>'+r.san+'</b> is good too ('+(spA.cp>=0?'+':'\u2212')+(Math.abs(spA.cp)/100).toFixed(2)+'). Your book ends here; from now on it is you against '+sp.lv.name+'.'); }
@@ -1468,7 +1491,7 @@ const spTurn=fen=>fen.split(' ')[1];
 function spR(G){ const fens=spFens(G), R={fens,ucis:G.ucis,sans:G.sans,startFen:G.startFen||null,drillBook:G.book||0,val:[],an:[]};
   for(let i=0;i<fens.length;i++){ const s=spDec(G.ev&&G.ev[i]); R.val[i]=s&&spTurn(fens[i])!==G.col?spFlip(s):s;
     const a=G.an&&G.an[i];
-    if(a) R.an[i]={b:a.b,f:spDec(a.f),s:spDec(a.s),pv:a.pv?a.pv.split(' '):[],d:a.d};
+    if(a) R.an[i]={b:a.b,f:spDec(a.f),s:spDec(a.s),u:a.u,pv:a.pv?a.pv.split(' '):[],d:a.d};
     else if(G.best&&G.best[i]){ const m=new Chess(fens[i]).move(G.best[i]); if(m) R.an[i]={b:m.from+m.to+(m.promotion||''),pv:[]}; } }
   return R; }
 const spLabC=new WeakMap();
@@ -1520,7 +1543,7 @@ const spRunning={};
 function spApply(G,R,keep){ const F=R.fens;
   for(let i=0;i<F.length;i++){ const v=R.val[i]; if(v&&!(keep&&G.ev[i])) G.ev[i]=spEnc(spTurn(F[i])===G.col?v:spFlip(v)); else if(G.ev[i]===undefined) G.ev[i]=null; }
   if(!G.an) G.an=[];
-  for(let i=0;i<F.length;i++){ const a=R.an[i]; if(a) G.an[i]={b:a.b||null,f:spEnc(a.f),s:spEnc(a.s),pv:(a.pv||[]).join(' '),d:a.d}; else if(G.an[i]===undefined) G.an[i]=null; }
+  for(let i=0;i<F.length;i++){ const a=R.an[i]; if(a) G.an[i]={b:a.b||null,f:spEnc(a.f),s:spEnc(a.s),u:a.u||null,pv:(a.pv||[]).join(' '),d:a.d}; else if(G.an[i]===undefined) G.an[i]=null; }
   if(!keep){ for(let i=0;i<G.sans.length;i++){ const mine=spTurn(F[i])===G.col; G.best[i]=mine&&G.an[i]?spUciSan(F[i],G.an[i].b):null; G.reply[i]=mine&&G.an[i+1]?spUciSan(F[i+1],G.an[i+1].b):null; }
     spClassify(G); } else spLabels(G); }
 // o: {pgn, keep, stop, quick, prog, done, fail}
@@ -1593,11 +1616,12 @@ function spPasted(P,col,text){
   if(sp.state==='play'||sp.state==='book') return spPasteMsg('Finish or resign your current game first.',true);
   let x=2166136261; const s=(P.startFen||'')+P.ucis.join(' ')+col; for(let i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,16777619); }
   const id='p'+(x>>>0).toString(36), old=spReviews.find(y=>y.id===id);
+  if(old){ old.think=RV.times(P); old.pgn=text; }
   if(spRunning[id]) return; // already on it
   if(old){ $('rvText').value=''; spOpen(old,false); return; }
   const h=P.headers, res=P.result;
   const G={id,pasted:true,v:5,t:Date.now(),d:h.Date?String(h.Date).replace(/\./g,'-'):'',col,wn:h.White||'White',bn:h.Black||'Black',line:h.Opening||'Pasted game',
-    res:res==='1/2-1/2'?'draw':res?((res==='1-0')===(col==='w')?'win':'loss'):null,result:res,book:0,startFen:P.startFen,sans:P.sans,ucis:P.ucis,think:[],ev:[],best:P.sans.map(()=>null),reply:P.sans.map(()=>null),cls:[],moms:[],pgn:text,partial:true};
+    res:res==='1/2-1/2'?'draw':res?((res==='1-0')===(col==='w')?'win':'loss'):null,result:res,book:0,startFen:P.startFen,sans:P.sans,ucis:P.ucis,think:RV.times(P),ev:[],best:P.sans.map(()=>null),reply:P.sans.map(()=>null),cls:[],moms:[],pgn:text,partial:true};
   const tok=++spJob, t0=Date.now(); let opened=false;
   const bar=()=>spPasteMsg('Reviewing… '+(G.prog?G.prog.d+'/'+G.prog.t:'')+'<progress max="'+(G.prog&&G.prog.t||1)+'" value="'+(G.prog?G.prog.d:0)+'"></progress>');
   bar();
@@ -1622,9 +1646,9 @@ let spTab='sum', spFold=store.get('ckd-rvfold',false), spMute=store.get('ckd-spm
 function spSound(c){ if(spMute||(c!=='brill'&&c!=='great')) return; try{ spAC=spAC||new (window.AudioContext||window.webkitAudioContext)(); if(spAC.state==='suspended') spAC.resume();
   (c==='brill'?[659,880,1319]:[587,784]).forEach((f,k)=>{ const o=spAC.createOscillator(), g=spAC.createGain(), t=spAC.currentTime+k*.08; o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.22); o.connect(g); g.connect(spAC.destination); o.start(t); o.stop(t+.25); }); }catch(e){} }
 function spRvClose(){ clearTimeout(spPlayT); sp.retry=null; sp.side=null; $('mSpar').classList.remove('reviewing'); $('spRev').classList.remove('show'); $('spRevBtns').hidden=true; $('spPgnMsg').textContent=''; }
-function spClose(){ const G=sp.rev; spRvClose(); sp.rev=null; sp.view=null; sp.orient=sp.col; if(G&&(G.pasted||!sp.sans.length||sp.fens.length!==sp.sans.length+1)){ sp.state='idle'; sp.game=new Chess(); sp.fens=[sp.game.fen()]; sp.sans=[]; sp.ucis=[]; sp.orient='w'; } spDraw(); spButtons(); spHistDraw(); }
+function spClose(){ const G=sp.rev; spRvClose(); sp.rev=null; sp.view=null; sp.orient=sp.col; if(G&&(G.pasted||!sp.sans.length||sp.fens.length!==sp.sans.length+1)){ sp.state='idle'; sp.game=new Chess(); sp.fens=[sp.game.fen()]; sp.sans=[]; sp.ucis=[]; sp.orient='w'; sp.think=[]; sp.book=0; sp.startFen=null; } spMovesDraw(); spDraw(); spButtons(); spHistDraw(); }
 function spOpen(G,fresh){
-  clearTimeout(spPlayT); sp.retry=null; sp.side=null; sp.rev=G; if(!G.cls||!G.cls.length||G.accW===undefined||!spLabC.has(G)) spLabels(G);
+  clearTimeout(spPlayT); sp.retry=null; sp.side=null; sp.rev=G; if(G.pasted&&G.pgn&&!(G.think&&G.think.length)){ const P=RV.parse(G.pgn); if(!P.error) G.think=RV.times(P); } if(!G.cls||!G.cls.length||G.accW===undefined||!spLabC.has(G)) spLabels(G);
   sp.revFens=spData(G).R.fens; sp.orient=G.col; sp.view={}; spTab='sum';
   if(!fresh){ sp.state='idle'; sp.game=new Chess(sp.revFens[sp.revFens.length-1]); if(G.pasted){ sp.sans=[]; sp.fens=[sp.game.fen()]; sp.ucis=[]; } }
   $('mSpar').classList.add('reviewing'); $('spRev').classList.add('show'); sp.ply=G.sans.length;
@@ -1652,34 +1676,67 @@ const spProg=G=>G.prog?'<span class="rvprog">'+(G.prog.ph==='quick'?'Reviewing '
 function spSumDraw(){
   const G=sp.rev, F=sp.revFens, el=$('rvSum'), f=x=>x==null?'—':x+'%';
   const cnt=(k,c)=>G.cls.filter((v,i)=>v===k&&spTurn(F[i])===c).length;
-  const tbl=ks=>'<table class="rvcnt"><tr><th></th><th title="White">W</th><th title="Black">B</th></tr>'+ks.map(k=>'<tr><td>'+spIcon(k)+SP_CLS[k]+'</td><td>'+cnt(k,'w')+'</td><td>'+cnt(k,'b')+'</td></tr>').join('')+'</table>';
   const open=!!(el.querySelector('#rvMore')||{}).open;
-  let h=spProg(G)+'<div class="rvacc">'+['w','b'].map(c=>'<div><span>'+esc(spName(G,c))+' · '+(c==='w'?'White':'Black')+'</span><b>'+f(c==='w'?G.accW:G.accB)+'</b></div>').join('')+'</div>'+
-    spGraph(G)+'<button class="primary rvgo" id="rvStart">Start review</button><div class="rvcnts">'+tbl(RV.ORDER.slice(0,5))+tbl(RV.ORDER.slice(5))+'</div><p class="small rvnote">Accuracy and labels are this app’s own, worked out with Stockfish. They are not Chess.com’s.</p>';
+  const dec=spDecided(G);
+  let h=spProg(G)+(dec?'<button class="rvdec"'+(dec.ply!=null?' data-p="'+dec.ply+'"':'')+'>'+dec.txt+'</button>':'')+
+    '<div class="rvacc">'+['w','b'].map(c=>'<div><span>'+esc(spName(G,c))+' · '+(c==='w'?'White':'Black')+'</span><b>'+f(c==='w'?G.accW:G.accB)+'</b></div>').join('')+'</div>'+
+    spGraph(G)+'<button class="primary rvgo" id="rvStart">Start review</button><table class="rvcnt"><tr><th>White</th><th></th><th>Black</th></tr>'+
+    RV.ORDER.map(k=>'<tr><td style="color:'+SP_ICON[k][0]+'">'+cnt(k,'w')+'</td><td>'+spIcon(k)+SP_CLS[k]+'</td><td style="color:'+SP_ICON[k][0]+'">'+cnt(k,'b')+'</td></tr>').join('')+
+    '</table><p class="small rvnote">Accuracy and labels are this app’s own, worked out with Stockfish. They are not Chess.com’s.</p>';
   const mine=G.sans.map((m,i)=>i).filter(i=>i>=G.book&&spIsMine(G,i,F)&&G.think&&G.think[i]!=null);
   const bad=mine.filter(i=>['inacc','mist','miss','blun'].includes(G.cls[i])), ok=mine.filter(i=>!bad.includes(i)), av=L=>L.length?Math.round(L.reduce((a,i)=>a+G.think[i],0)/L.length/1000):null;
   const right=G.moms.filter(m=>m.kind==='right'), wrong=G.moms.filter(m=>m.kind!=='right');
   const list=(L,empty)=>L.length?'<div class="momlist">'+L.map(m=>'<button class="mom '+m.kind+'" data-p="'+(m.i+1)+'"><i>'+m.tag+'</i><span><b>'+spLabel(G,m.i,F)+'</b> '+(m.kind==='wrong'&&m.sc?m.sc+'. ':'')+m.txt+'</span></button>').join('')+'</div>':'<p class="small">'+empty+'</p>';
-  h+='<details id="rvMore" class="help"'+(open?' open':'')+'><summary>Your moments'+(G.pasted?'':', mentor and more')+'</summary>';
+  h+='<details id="rvMore" class="help"'+(open?' open':'')+'><summary>Middlegame, endgame, Leak #1, where you went wrong and right</summary>';
   if(!G.pasted) h+='<div class="mentor" id="spMentor"><b>Mentor</b>'+(G.mentor?esc(G.mentor):'<span class="small">Only the games you pick get a written review. About 1,500 to 3,000 tokens, once per game.</span><br><button id="spMentorGo" class="primary" style="margin-top:6px">Get the mentor’s review</button>')+'</div>'+(G.moms.some(m=>m.kind!=='right')?'<div class="row"><button id="spDrill">Solve this game’s mistakes now (Calculate)</button></div>':'');
   h+='<div class="spnums"><div><span>Middlegame</span><b>'+f(G.mid)+'</b></div><div><span>Endgame</span><b>'+f(G.end)+'</b></div><div><span>Leak #1 moments</span><b>'+(G.leak==null?'—':G.leak)+'</b></div></div>';
   if(mine.length) h+='<p class="small">Average think time: '+[ok.length?'<b>'+av(ok)+'s</b> on your good moves':'',bad.length?'<b>'+av(bad)+'s</b> on your inaccuracies, mistakes and blunders':''].filter(Boolean).join(', ')+'.'+(bad.length&&ok.length&&av(bad)<av(ok)?' You went wrong when you moved faster than usual.':'')+(G.rdelta!=null?' Spar rating '+(G.rdelta>=0?'+':'')+G.rdelta+' → '+G.rating+'.':'')+'</p>';
   h+='<h3 class="rh">Where you went wrong</h3>'+list(wrong,'Nothing: no missed mates, no lost wins, no drop of 10% or more in your winning chances.')+'<h3 class="rh">Where you went right</h3>'+list(right,'No winning forcing moves came up for you this game.')+'</details>';
   const top=el.scrollTop; el.innerHTML=h; el.scrollTop=top;
+  spGraphHover(G);
   $('rvStart').addEventListener('click',()=>{ spTab='step'; spRvUpdate(); spGo(0); spStep(1); });
   el.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{ spTab='step'; spRvUpdate(); spGo(+b.dataset.p); }));
   { const d=$('spDrill'); if(d) d.addEventListener('click',()=>{ calcKind='spar'; store.set('ckd-calckind',calcKind); PV.calc.cur=null; fromDaily=false; setMode('calc'); }); }
   { const mg=$('spMentorGo'); if(mg&&!G.mentor) mg.addEventListener('click',()=>spMentor(G,true)); }
 }
+const SP_KEY=['brill','great','inacc','mist','miss','blun'];
+// White's winning chances in the position after i moves
+const spWw=(G,i)=>{ const s=spWhite(G,i); return s?(s.mate===0?(spTurn(sp.revFens[i])==='w'?0:100):spWp(s)):null; };
+// One line on what decided the game, from the engine scores only. {txt, ply}
+function spDecided(G){
+  if(G.partial&&G.prog&&G.prog.ph==='quick') return null;
+  const n=G.sans.length, res=G.pasted?G.result:(G.res==='draw'?'1/2-1/2':((G.res==='win')===(G.col==='w')?'1-0':'0-1'));
+  const W=[]; for(let i=0;i<=n;i++){ W[i]=spWw(G,i); if(W[i]==null) return null; }
+  const mv=i=>spNo(G,i)+G.sans[i], side=c=>c==='w'?'White':'Black', lab=i=>SP_KEY.includes(G.cls[i])&&!['brill','great'].includes(G.cls[i])?' ('+SP_CLS[G.cls[i]].toLowerCase()+')':'';
+  if(res==='1-0'||res==='0-1'){ const win=res==='1-0'?'w':'b', v=W.map(x=>win==='w'?x:100-x);
+    let k=n; while(k>=0&&v[k]>=70) k--;
+    if(k===n) return {txt:side(win)+' won, but not on the board: the engine did not give them a winning position at the end.',ply:n};
+    if(k<0) return {txt:side(win)+' was winning from the first position and kept it.'};
+    // the winner's own move cannot create the advantage: the engine only saw it a ply late, so name the move before
+    if(k>0&&spTurn(sp.revFens[k])===win) k--;
+    return {txt:'<b>Decided by '+mv(k)+lab(k)+'</b>: from here '+side(win)+' stayed winning.',ply:k+1}; }
+  let p=0; W.forEach((x,i)=>{ if(Math.abs(x-50)>Math.abs(W[p]-50)) p=i; });
+  if(Math.abs(W[p]-50)<25) return {txt:(res?'A draw':'No result')+': neither side ever got a winning position.'};
+  const up=W[p]>50?'w':'b'; let k=p; while(k<n&&(up==='w'?W[k]:100-W[k])>=65) k++;
+  if((up==='w'?W[k]:100-W[k])>=65) return {txt:side(up)+' was winning at the end'+(res?', but the game was drawn.':'.'),ply:n};
+  return {txt:'<b>'+side(up)+' let a winning position go with '+mv(k-1)+lab(k-1)+'</b>.',ply:k}; }
 function spGraph(G){ const n=G.sans.length, W=300, H=70; const pts=[];
-  for(let i=0;i<=n;i++){ const s=spWhite(G,i); if(s) pts.push([i,s.mate===0?(spTurn(sp.revFens[i])==='w'?0:100):spWp(s)]); }
+  for(let i=0;i<=n;i++){ const v=spWw(G,i); if(v!=null) pts.push([i,v]); }
   if(pts.length<2) return '';
   const x=i=>(i/Math.max(1,n))*W, y=w=>H-(w/100)*H;
   const line=pts.map((p,k)=>(k?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
   const area=line+' L'+x(pts[pts.length-1][0]).toFixed(1)+' '+H+' L'+x(pts[0][0]).toFixed(1)+' '+H+' Z';
-  let dots=''; pts.forEach(p=>{ const c=p[0]&&G.cls[p[0]-1]; if(['brill','great','mist','miss','blun'].includes(c)) dots+='<circle cx="'+x(p[0]).toFixed(1)+'" cy="'+y(p[1]).toFixed(1)+'" r="3" fill="'+SP_ICON[c][0]+'"/>'; });
-  let hits=''; const step=W/Math.max(1,n); for(let i=0;i<=n;i++) hits+='<rect x="'+(x(i)-step/2).toFixed(1)+'" y="0" width="'+step.toFixed(1)+'" height="'+H+'" data-p="'+i+'"/>';
-  return '<div class="spgraph"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="White’s winning chances through the game"><path d="'+area+'" class="garea"/><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" class="gmid"/><path d="'+line+'" class="gline"/>'+dots+'<g class="ghit">'+hits+'</g></svg></div>'; }
+  const dots=pts.map(p=>{ const c=p[0]&&G.cls[p[0]-1]; return SP_KEY.includes(c)?'<i class="rvdot" style="left:'+(p[0]/n*100).toFixed(2)+'%;top:'+(100-p[1]).toFixed(1)+'%;background:'+SP_ICON[c][0]+'"></i>':''; }).join('');
+  return '<div class="spgraph" id="rvGraph"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="White’s winning chances through the game"><path d="'+area+'" class="garea"/><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" class="gmid"/><path d="'+line+'" class="gline"/></svg>'+dots+'<i class="rvcur" hidden></i><span class="rvtip" hidden></span></div>'; }
+// hover or tap shows the score there; click (or a second tap on the same spot) opens that move
+function spGraphHover(G){ const el=$('rvGraph'); if(!el) return; const n=G.sans.length, tip=el.querySelector('.rvtip'), cur=el.querySelector('.rvcur'); let at=null;
+  const ply=e=>{ const r=el.getBoundingClientRect(); return Math.max(0,Math.min(n,Math.round((e.clientX-r.left)/r.width*n))); };
+  const show=i=>{ const c=i&&G.cls[i-1]; tip.hidden=cur.hidden=false; cur.style.left=tip.style.left=(i/Math.max(1,n)*100)+'%'; tip.style.transform='translateX(-'+(i/Math.max(1,n)*100)+'%)';
+    tip.textContent=(i?spNo(G,i-1)+G.sans[i-1]+(SP_MARK[c]||''):'Start')+'  '+spEvTxt(G,i); };
+  const go=i=>{ spTab='step'; spRvUpdate(); spGo(i); };
+  el.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') show(ply(e)); });
+  el.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') tip.hidden=cur.hidden=true; });
+  el.addEventListener('pointerup',e=>{ const i=ply(e); if(e.pointerType==='mouse'||(at!=null&&Math.abs(at-i)<=1)) return go(e.pointerType==='mouse'?i:at); at=i; show(i); }); }
 // move number of ply i, as "12." or "12..."
 const spNo=(G,i)=>spMoveNo(G,i)+(spTurn(sp.revFens[i])==='w'?'.':'...');
 const spPvC=new Map();
@@ -1687,7 +1744,7 @@ function spPvSans(fen,pv){ const k=fen+pv.join(); if(!spPvC.has(k)){ const g=new
 const spPvOf=(G,i)=>{ const a=spData(G).R.an[i]; return a&&a.pv&&a.pv.length?a.pv:(a&&a.b?[a.b]:[]); };
 function spListDraw(){
   const G=sp.rev, el=$('rvList'); if(!G||!el) return; const F=sp.revFens, R=spData(G).R, n=G.sans.length;
-  const cell=i=>{ const c=G.cls[i]; return '<button class="rvm '+(SP_MARK[c]?c:'')+'" data-p="'+(i+1)+'"><span class="san">'+G.sans[i]+(SP_MARK[c]?'<em title="'+SP_CLS[c]+'">'+SP_MARK[c]+'</em>':'')+'</span><span class="ev">'+spEvTxt(G,i+1)+'</span></button>'; };
+  const cell=i=>{ const c=G.cls[i]; return '<button class="rvm '+(SP_MARK[c]?c:'')+'" data-p="'+(i+1)+'"><span class="san">'+G.sans[i]+(SP_MARK[c]?'<em title="'+SP_CLS[c]+'">'+SP_MARK[c]+'</em>':'')+'</span>'+(G.think&&G.think[i]!=null?'<span class="tm">'+RV.timeText(G.think[i])+'</span>':'')+'<span class="ev">'+spEvTxt(G,i+1)+'</span></button>'; };
   const note=i=>{ const c=G.cls[i]; if(!['inacc','mist','miss','blun'].includes(c)) return ''; const a=R.an[i], best=a&&a.b&&a.b!==G.ucis[i]?RV.san(F[i],a.b):null;
     let line=''; if(best){ const L=spPvSans(F[i],spPvOf(G,i)); const off=spTurn(F[i])==='w'?0:1, n0=spMoveNo(G,i);
       line='<div class="rvpv">'+L.map((m,k)=>{ const j=k+off; return (j%2===0?'<span class="rno">'+(n0+j/2)+'.</span>':(k===0?'<span class="rno">'+n0+'...</span>':''))+'<button data-l="'+i+':'+(k+1)+'">'+m.san+'</button>'; }).join(' ')+'</div>'; }
@@ -1732,7 +1789,7 @@ function spStepDraw(){
 }
 // put a position on the board, with the badge, arrow and slide that go with it
 function spShow(fen,last,x){
-  sp.view={game:new Chess(fen),marks:{},last,i:sp.ply,badge:x.badge||null,arrow:x.arrow||null}; sp.sel=null; spDraw(); if(x.slide) spSlide(x.slide[0],x.slide[1]); spStepDraw(); spScroll(); }
+  sp.view={game:new Chess(fen),marks:{},last,i:sp.ply,badge:x.badge||null,arrow:x.arrow||null}; sp.sel=null; spDraw(); if(x.slide) spSlide(x.slide[0],x.slide[1]); spStepDraw(); spScroll(); spTitle(); }
 function spSlide(from,to){ const a=boardEl.querySelector('[data-sq="'+from+'"]'), b=boardEl.querySelector('[data-sq="'+to+'"]'), p=b&&b.querySelector('.pc'); if(!a||!p||!p.animate) return;
   const A=a.getBoundingClientRect(), B=b.getBoundingClientRect(); p.style.zIndex=3; p.animate([{transform:'translate('+(A.left-B.left)+'px,'+(A.top-B.top)+'px)'},{transform:'none'}],{duration:180,easing:'ease-out'}); }
 const spRook={e1g1:['h1','f1'],e1c1:['a1','d1'],e8g8:['h8','f8'],e8c8:['a8','d8']};
@@ -1756,7 +1813,7 @@ function spLine(i,k,auto){ const G=sp.rev, F=sp.revFens, pv=spPvOf(G,i), L=spPvS
 function spRetryMove(from,to){
   const G=sp.rev, r=sp.retry, F=sp.revFens, {R}=spData(G), best=R.an[r.i].b;
   const g=new Chess(F[r.i]); const m=g.move({from,to,promotion:best.slice(0,4)===from+to&&best[4]?best[4]:'q'}); if(!m){ spDraw(); return; }
-  const u=from+to+(m.promotion||''), last={from,to};
+  const u=from+to+(m.promotion||''), last={from,to}; r.u=u;
   const say=(msg,tone,badge)=>{ if(sp.retry!==r) return; r.msg=msg; r.tone=tone; spShow(g.fen(),last,{badge}); };
   if(u===best){ r.done=true; say('<b>'+m.san+'</b> is the best move. Well found.','good',{sq:to,cls:'best'}); return; }
   r.busy=true; say('Checking <b>'+m.san+'</b>…','',null);
