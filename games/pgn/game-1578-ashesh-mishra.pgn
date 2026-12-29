@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/hsXUMqDB"]
+[Date "2026.12.28"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "Ashesh_Mishra"]
+[Result "0-1"]
+[GameId "hsXUMqDB"]
+[UTCDate "2026.12.28"]
+[UTCTime "16:48:37"]
+[WhiteElo "1015"]
+[BlackElo "1246"]
+[WhiteRatingDiff "-3"]
+[BlackRatingDiff "+2"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[Termination "Time forfeit"]
+
+1. e4 d5 2. Nf3 Qd6 3. exd5 Qxd5 4. d4 Qd8 5. Nc3 Nf6 6. Bc4 e6 7. Bd2 Bb4 8. O-O Bxc3 9. Bxc3 O-O 10. Re1 Nc6 11. Bb3 Bd7 12. Qd2 Nd5 13. Bxd5 exd5 0-1
+
+

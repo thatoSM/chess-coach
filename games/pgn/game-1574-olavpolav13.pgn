@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/Mxg69SyN"]
+[Date "2026.12.28"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "OlavPolav13"]
+[Result "1-0"]
+[GameId "Mxg69SyN"]
+[UTCDate "2026.12.28"]
+[UTCTime "15:31:41"]
+[WhiteElo "1012"]
+[BlackElo "1047"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C45"]
+[Opening "Scotch Game: Schmidt Variation"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 dxc6 6. Nc3 Qxd1+ 7. Kxd1 Bg4+ 8. Be2 Bxe2+ 9. Kxe2 O-O-O 10. Bg5 Be7 11. Rad1 Rxd1 12. Rxd1 Re8 13. Be3 Bb4 14. f3 Bxc3 15. bxc3 h6 16. Bxa7 b5 17. Bd4 Rd8 18. Bxf6 gxf6 19. Rxd8+ Kxd8 20. Kd3 Kd7 21. c4 bxc4+ 22. Kxc4 Kd6 23. g4 Ke6 24. f4 Kd6 25. h4 Ke6 26. Kd4 Kd6 27. c4 c5+ 28. Kd3 c6 29. Kc3 Ke6 30. a4 f5 31. exf5+ Kf6 32. a5 Ke7 33. a6 Kd8 34. a7 Kc8 35. a8=Q+ Kc7 36. Qf8 Kd7 37. Qxf7+ Kd6 38. Kd3 h5 39. Qxh5 Kd7 40. f6 Ke6 41. Qxc5 Kxf6 42. g5+ Kg6 43. f5+ Kh5 44. f6 Kxh4 45. f7 Kh5 46. f8=Q Kh4 47. Qxc6 Kh3 48. Qh8+ Kg3 49. Qch1 Kf2 50. Q8h2# 1-0
+
+

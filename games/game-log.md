@@ -25,6 +25,16 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1581 | LOSS | Black | grandmaster15 (1959) | *pending* |
+| 1580 | LOSS | Black | Arctic_bear (1821) | *pending* |
+| 1579 | WIN | White | markkuraitanen (1615) | *pending* |
+| 1578 | LOSS | White | Ashesh_Mishra (1246) | *pending* |
+| 1577 | LOSS | Black | Solomon_7asif (1134) | *pending* |
+| 1576 | DRAW | Black | StieveCreeper (1363) | *pending* |
+| 1575 | WIN | Black | acastro008 (1054) | *pending* |
+| 1574 | WIN | White | OlavPolav13 (1047) | *pending* |
+| 1573 | WIN | White | PedroLopez5144 (1558) | *pending* |
+| 1572 | DRAW | White | Athiethu (1596) | *pending* |
 | 1571 | LOSS | Black | SonnySixkiller (1769) | *pending* |
 | 1570 | DRAW | White | Wolfganglindel (1707) | *pending* |
 | 1569 | LOSS | Black | Vazzy0912 (1739) | *pending* |
@@ -215,16 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1384 | WIN | Black | yash_chesschess (1577) | *pending* |
 | 1383 | DRAW | White | OGBANANA1st (1548) | *pending* |
 | 1382 | WIN | Black | Renchinkhand (1379) | *pending* |
-| 1381 | WIN | White | Saro79 (1502) | *pending* |
-| 1380 | LOSS | Black | Geronimo64 (1413) | *pending* |
-| 1379 | LOSS | White | thxw15 (1465) | *pending* |
-| 1378 | WIN | Black | Olivierfrance (1481) | *pending* |
-| 1377 | LOSS | White | Timur_ekb66 (1393) | *pending* |
-| 1376 | LOSS | White | davidway1996 (1525) | *pending* |
-| 1375 | WIN | Black | DanielRD (1476) | *pending* |
-| 1374 | WIN | White | Cristo_Pyro (1473) | *pending* |
-| 1373 | WIN | White | DHANVIK2026 (1520) | *pending* |
-| 1372 | LOSS | Black | shakerybardia822a (888) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
