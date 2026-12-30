@@ -25,6 +25,14 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1589 | WIN | Black | sayor_tox (740) | *pending* |
+| 1588 | WIN | Black | DCF018 (981) | *pending* |
+| 1587 | LOSS | Black | Ki_Soumit (939) | *pending* |
+| 1586 | LOSS | White | sashamayor_mailru (1444) | *pending* |
+| 1585 | WIN | White | yan_iv (943) | *pending* |
+| 1584 | LOSS | Black | Suyash_Thorat (1024) | *pending* |
+| 1583 | LOSS | Black | cole3838 (721) | *pending* |
+| 1582 | LOSS | Black | Pa3_gBa (948) | *pending* |
 | 1581 | LOSS | Black | grandmaster15 (1959) | *pending* |
 | 1580 | LOSS | Black | Arctic_bear (1821) | *pending* |
 | 1579 | WIN | White | markkuraitanen (1615) | *pending* |
@@ -217,14 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1392 | WIN | White | Ovinov (1527) | *pending* |
 | 1391 | LOSS | Black | Omosa (1483) | *pending* |
 | 1390 | WIN | Black | ChrisRonney (1500) | *pending* |
-| 1389 | LOSS | White | qianqian0702 (1474) | *pending* |
-| 1388 | LOSS | White | El_presi_3 (1500) | *pending* |
-| 1387 | WIN | Black | MV1709 (1513) | *pending* |
-| 1386 | LOSS | White | BobbyFisher71 (1569) | *pending* |
-| 1385 | WIN | Black | Ojtam (1471) | *pending* |
-| 1384 | WIN | Black | yash_chesschess (1577) | *pending* |
-| 1383 | DRAW | White | OGBANANA1st (1548) | *pending* |
-| 1382 | WIN | Black | Renchinkhand (1379) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---

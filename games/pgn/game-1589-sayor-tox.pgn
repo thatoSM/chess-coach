@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/uaVL95wC"]
+[Date "2026.12.29"]
+[Round "-"]
+[White "sayor_tox"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "uaVL95wC"]
+[UTCDate "2026.12.29"]
+[UTCTime "16:20:10"]
+[WhiteElo "740"]
+[BlackElo "990"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+2"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "B23"]
+[Opening "Sicilian Defense: Closed"]
+[Termination "Time forfeit"]
+
+1. e4 c5 2. Nc3 e6 3. d4 cxd4 4. Nb5 a6 5. Na3 Bb4+ 6. c3 dxc3 7. bxc3 Bxc3+ 8. Bd2 Bxa1 9. Ba5 Qxa5+ 10. Qd2 Bc3 11. Qxc3 Qxc3+ 12. Kd1 Qxa3 13. Nf3 Qxa2 14. Ke1 Nc6 15. Be2 Qa1+ 16. Kd2 Qxh1 17. Ne5 Nd4 18. Kd3 Nb5 19. Ke3 Qc1+ 20. Kf3 Qc3+ 21. Kf4 Nd4 22. f3 h6 23. Kg3 g5 24. Kf2 Qd2 25. h3 Qxe2+ 26. Kg3 h5 27. Kh2 h4 28. Nxf7 Nxf3+ 0-1
+
+

@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/Z1YNNSlh"]
+[Date "2026.12.29"]
+[Round "-"]
+[White "Suyash_Thorat"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "Z1YNNSlh"]
+[UTCDate "2026.12.29"]
+[UTCTime "16:01:50"]
+[WhiteElo "1024"]
+[BlackElo "996"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-5"]
+[Variant "Standard"]
+[TimeControl "0+1"]
+[ECO "A09"]
+[Opening "Réti Opening: Réti Accepted"]
+[Termination "Time forfeit"]
+
+1. Nf3 d5 2. c4 dxc4 3. e3 b5 4. a4 e6 5. axb5 1-0
+
+

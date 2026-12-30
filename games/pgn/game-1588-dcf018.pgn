@@ -1,0 +1,23 @@
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/DwfEw6fd"]
+[Date "2026.12.29"]
+[Round "-"]
+[White "DCF018"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "DwfEw6fd"]
+[UTCDate "2026.12.29"]
+[UTCTime "16:07:57"]
+[WhiteElo "981"]
+[BlackElo "1082"]
+[WhiteRatingDiff "-4"]
+[BlackRatingDiff "+13"]
+[Variant "Standard"]
+[TimeControl "180+3"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[Termination "Normal"]
+
+1. e4 c6 2. Nf3 d6 3. Bc4 Bg4 4. Ne5 dxe5 5. Qxg4 Nf6 6. Qf3 Qd4 7. c3 Qxc4 8. Na3 Qxe4+ 9. Qxe4 Nxe4 10. O-O e6 11. d3 Nd6 12. Re1 f6 13. d4 exd4 14. Rxe6+ Kf7 15. Re1 dxc3 16. bxc3 Be7 17. Nc2 Re8 18. h3 Bf8 19. Ne3 Nc4 20. Rd1 Nxe3 21. Bxe3 c5 22. Rd5 b6 23. Rad1 Kg8 24. Rd8 Rxd8 25. Rxd8 g6 26. Bf4 Kf7 27. Bxb8 Be7 28. Rc8 f5 29. Rh8 Kg7 30. Re8 Bd6 31. f4 Rxb8 32. Rxb8 Bxb8 33. Kf1 Bxf4 34. Ke2 Kf6 35. Kf3 Ke5 36. c4 Bc1 37. a4 Kd4 38. g4 fxg4+ 39. Kxg4 Kxc4 40. Kf3 Kb4 41. Ke2 Kxa4 42. Kd1 Bg5 43. Kc2 b5 44. Kd3 c4+ 45. Ke4 b4 46. Kd5 c3 47. Kc6 c2 48. Kb7 Be3 49. Kc6 c1=Q+ 50. Kd5 Qc5+ 51. Ke4 Qd4+ 52. Kf3 Qf4+ 53. Ke2 b3 54. Kd3 b2 55. Kc2 Qf2+ 56. Kb1 Bd4 57. h4 Qf1+ 58. Ka2 Qa1# 0-1
+
+

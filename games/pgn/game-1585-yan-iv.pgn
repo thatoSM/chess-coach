@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/viab58aS"]
+[Date "2026.12.29"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "yan_iv"]
+[Result "1-0"]
+[GameId "viab58aS"]
+[UTCDate "2026.12.29"]
+[UTCTime "16:02:13"]
+[WhiteElo "991"]
+[BlackElo "943"]
+[WhiteRatingDiff "+5"]
+[BlackRatingDiff "-4"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "C44"]
+[Opening "Scotch Game: Scotch Gambit"]
+[Termination "Normal"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 d3 5. Qxd3 Nb4 6. Bxf7+ Kxf7 7. Qc4+ Ke8 8. Bg5 Be7 9. Ne5 Nc6 10. Qf7# 1-0
+
+

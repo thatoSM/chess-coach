@@ -1,0 +1,23 @@
+[Event "rated bullet game"]
+[Site "https://lichess.org/game/TWcvtSN5"]
+[Date "2026.12.29"]
+[Round "-"]
+[White "Pa3_gBa"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "TWcvtSN5"]
+[UTCDate "2026.12.29"]
+[UTCTime "15:32:09"]
+[WhiteElo "948"]
+[BlackElo "1012"]
+[WhiteRatingDiff "+7"]
+[BlackRatingDiff "-6"]
+[Variant "Standard"]
+[TimeControl "60+1"]
+[ECO "A45"]
+[Opening "Trompowsky Attack: Classical Defense"]
+[Termination "Time forfeit"]
+
+1. d4 Nf6 2. Bg5 e6 3. h3 b6 4. Nf3 Bb7 5. e4 Bxe4 6. Nc3 Be7 7. Nxe4 Nxe4 8. Bxe7 Qxe7 9. Ne5 Qb4+ 10. c3 Qxb2 11. Rb1 Qxc3+ 12. Ke2 Qc4+ 13. Kf3 Qd5 14. Rb5 Nc3+ 15. Rxd5 Nxd5 16. Qa4 1-0
+
+
