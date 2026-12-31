@@ -25,6 +25,18 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1601 | LOSS | Black | Dzenin (1929) | *pending* |
+| 1600 | LOSS | Black | jimmybob34 (1384) | *pending* |
+| 1599 | LOSS | White | amiraliheidarii (1871) | *pending* |
+| 1598 | LOSS | White | SerjoLaPs (1841) | *pending* |
+| 1597 | LOSS | Black | BuBa-Gilan (2405) | *pending* |
+| 1596 | LOSS | White | FreddieFlare (1654) | *pending* |
+| 1595 | WIN | White | Bolshevik7 (1500) | *pending* |
+| 1594 | WIN | Black | RantesChile (840) | *pending* |
+| 1593 | LOSS | Black | Chang25 (1896) | *pending* |
+| 1592 | LOSS | White | Siline1709 (2140) | *pending* |
+| 1591 | LOSS | White | dpo_pontikos (1639) | *pending* |
+| 1590 | LOSS | Black | Feruz186 (1172) | *pending* |
 | 1589 | WIN | Black | sayor_tox (740) | *pending* |
 | 1588 | WIN | Black | DCF018 (981) | *pending* |
 | 1587 | LOSS | Black | Ki_Soumit (939) | *pending* |
@@ -213,18 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1404 | WIN | White | Angen-ghatram (1235) | *pending* |
 | 1403 | WIN | Black | bilgisayar123321 (1500) | *pending* |
 | 1402 | WIN | White | BKLM (1488) | *pending* |
-| 1401 | WIN | White | Wolle_111 (1341) | *pending* |
-| 1400 | LOSS | Black | Priya2908 (1446) | *pending* |
-| 1399 | WIN | Black | Lidmren (1501) | *pending* |
-| 1398 | LOSS | White | zoren_vy (1500) | *pending* |
-| 1397 | WIN | White | imran_Khatai053 (1500) | *pending* |
-| 1396 | LOSS | White | dumboplayer (1500) | *pending* |
-| 1395 | LOSS | Black | Albin8340 (1523) | *pending* |
-| 1394 | WIN | White | makukama (1580) | *pending* |
-| 1393 | LOSS | Black | Passtime731 (1515) | *pending* |
-| 1392 | WIN | White | Ovinov (1527) | *pending* |
-| 1391 | LOSS | Black | Omosa (1483) | *pending* |
-| 1390 | WIN | Black | ChrisRonney (1500) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
