@@ -1,0 +1,23 @@
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/s19PYwSF"]
+[Date "2026.12.30"]
+[Round "-"]
+[White "Feruz186"]
+[Black "ThatoSM"]
+[Result "1-0"]
+[GameId "s19PYwSF"]
+[UTCDate "2026.12.30"]
+[UTCTime "15:40:01"]
+[WhiteElo "1172"]
+[BlackElo "1095"]
+[WhiteRatingDiff "+4"]
+[BlackRatingDiff "-12"]
+[Variant "Standard"]
+[TimeControl "300+3"]
+[ECO "B12"]
+[Opening "Caro-Kann Defense: Advance Variation, Tal Variation"]
+[Termination "Normal"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. h4 h5 5. Be2 Bg6 6. f3 e6 7. f4 Be7 8. g3 Nh6 9. Bxh5 Bxh5 10. Qxh5 Nf5 11. Qxh8+ 1-0
+
+

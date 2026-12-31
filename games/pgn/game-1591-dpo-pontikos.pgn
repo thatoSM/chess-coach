@@ -1,0 +1,23 @@
+[Event "rated classical game"]
+[Site "https://lichess.org/game/4mcbWwSF"]
+[Date "2026.12.30"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "dpo_pontikos"]
+[Result "0-1"]
+[GameId "4mcbWwSF"]
+[UTCDate "2026.12.30"]
+[UTCTime "15:42:26"]
+[WhiteElo "1637"]
+[BlackElo "1639"]
+[WhiteRatingDiff "-6"]
+[BlackRatingDiff "+8"]
+[Variant "Standard"]
+[TimeControl "1800+0"]
+[ECO "B22"]
+[Opening "Sicilian Defense: Alapin Variation"]
+[Termination "Normal"]
+
+1. e4 c5 2. c3 d6 3. d4 cxd4 4. cxd4 e6 5. Nc3 a6 6. Nf3 h6 7. Bc4 Nc6 8. d5 Ne5 9. Qa4+ Bd7 10. Qb3 Nxf3+ 11. gxf3 b5 12. Bf1 e5 13. f4 Nf6 14. fxe5 dxe5 15. Nd1 Nxe4 16. Qe3 Bb4+ 17. Nc3 Qa5 18. Bd2 Nxd2 19. Kxd2 Bxc3+ 20. bxc3 f6 21. Rg1 O-O 22. Qg3 g5 23. h4 b4 24. hxg5 fxg5 25. Rh1 bxc3+ 26. Kc2 Ba4+ 27. Kc1 Qb4 28. Rxh6 0-1
+
+

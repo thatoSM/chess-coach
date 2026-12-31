@@ -1,0 +1,23 @@
+[Event "Lichess Bullet League 60A Team Battle"]
+[Site "https://lichess.org/game/4Brur4k0"]
+[Date "2026.12.30"]
+[Round "-"]
+[White "ThatoSM"]
+[Black "amiraliheidarii"]
+[Result "0-1"]
+[GameId "4Brur4k0"]
+[UTCDate "2026.12.30"]
+[UTCTime "20:23:10"]
+[WhiteElo "1000"]
+[BlackElo "1871"]
+[WhiteRatingDiff "+0"]
+[BlackRatingDiff "+0"]
+[Variant "Standard"]
+[TimeControl "60+0"]
+[ECO "C02"]
+[Opening "French Defense: Advance Variation"]
+[Termination "Normal"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. a3 c4 7. Nbd2 Na5 8. Be2 Bd7 9. O-O h6 10. h3 f6 11. exf6 Nxf6 12. Ne5 O-O-O 13. Bg4 Rg8 14. h4 Bd6 15. Nxd7 Kxd7 16. Bh3 Bc7 17. Qe2 Rde8 18. Qf3 Rgf8 19. Qd1 g5 20. hxg5 hxg5 21. Re1 Rg8 22. Qe2 g4 23. Bxg4 Nxg4 24. Qxe6+ Rxe6 25. Rxe6 Qxe6 26. Nf3 Qe2 27. Be3 Nxe3 28. fxe3 Qxg2# 0-1
+
+
