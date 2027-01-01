@@ -25,6 +25,9 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 
 | # | Result | Colour | Opponent | Leak |
 |---|---|---|---|---|
+| 1604 | WIN | Black | chessboy676767 (986) | *pending* |
+| 1603 | LOSS | Black | nomercynever (956) | *pending* |
+| 1602 | WIN | White | mohamad13moghadam93 (817) | *pending* |
 | 1601 | LOSS | Black | Dzenin (1929) | *pending* |
 | 1600 | LOSS | Black | jimmybob34 (1384) | *pending* |
 | 1599 | LOSS | White | amiraliheidarii (1871) | *pending* |
@@ -222,9 +225,6 @@ Detail file for games 441–480: [`logs/games-441-480.md`](logs/games-441-480.md
 | 1407 | WIN | Black | Shyd_Frix (1625) | *pending* |
 | 1406 | LOSS | Black | YetusDeletusMyFetus (1395) | *pending* |
 | 1405 | WIN | Black | iplaychess877 (1627) | *pending* |
-| 1404 | WIN | White | Angen-ghatram (1235) | *pending* |
-| 1403 | WIN | Black | bilgisayar123321 (1500) | *pending* |
-| 1402 | WIN | White | BKLM (1488) | *pending* |
 | 1 | — | — | *profile snapshot* | — |
 
 ---
