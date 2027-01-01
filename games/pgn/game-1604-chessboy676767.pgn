@@ -1,0 +1,23 @@
+[Event "rated ultraBullet game"]
+[Site "https://lichess.org/game/M1lj1LQR"]
+[Date "2026.12.31"]
+[Round "-"]
+[White "chessboy676767"]
+[Black "ThatoSM"]
+[Result "0-1"]
+[GameId "M1lj1LQR"]
+[UTCDate "2026.12.31"]
+[UTCTime "10:43:10"]
+[WhiteElo "986"]
+[BlackElo "973"]
+[WhiteRatingDiff "-8"]
+[BlackRatingDiff "+136"]
+[Variant "Standard"]
+[TimeControl "15+0"]
+[ECO "B12"]
+[Opening "Caro-Kann Defense: Advance Variation"]
+[Termination "Time forfeit"]
+
+1. e4 c6 2. e5 d5 3. d4 e6 4. c4 Qh4 5. cxd5 cxd5 6. g3 Qh5 7. g4 Qg6 8. f4 h6 9. f5 Qh7 10. fxe6 Bxe6 11. g5 Nc6 12. gxh6 Qxh6 0-1
+
+
