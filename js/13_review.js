@@ -134,9 +134,21 @@ function obvious(R,i){ const u=R.ucis[i], g=new Chess(R.fens[i]), from=g.get(u.s
   if(VAL[to.type]>VAL[from.type]) return true;
   if(!i) return false; const p=R.ucis[i-1]; return u.slice(2,4)===p.slice(2,4)&&!!new Chess(R.fens[i-1]).get(p.slice(2,4)); }
 
-RV.accuracy=function(lab,fens,side){ const L=[]; lab.forEach((o,i)=>{ if(o.cls==='book'||o.loss==null||fens[i].split(' ')[1]!==side) return;
-    L.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*o.loss*100)-3.1669))); });
-  return L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length):null; };
+// ---- accuracy ----
+// Fitted to the 51 of my games that carry Chess.com's own accuracy (Aug 2026 to Jan 2027), using this app's evals.
+// One list item per move of one side: d = win chance given away (0-100), w = win chance before the move, best = engine's choice or book.
+RV.moveList=function(lab,fens,side,keep){ const L=[]; lab.forEach((o,i)=>{ if(o.loss==null||fens[i].split(' ')[1]!==side||(keep&&!keep(i))) return;
+  L.push({i,d:o.loss*100,w:o.w0==null?50:o.w0,best:o.loss===0||o.cls==='best'||o.cls==='great'||o.cls==='brill'||o.cls==='book'}); }); return L; };
+RV.features=function(L){
+  const n=L.length, acc=(d,k)=>Math.max(0,Math.min(100,103.1668*Math.exp(-k*d)-3.1669)), mean=f=>L.reduce((a,m)=>a+f(m),0)/n;
+  const und=m=>0.1+1-Math.abs(m.w-50)/50; let uw=0, us=0; L.forEach(m=>{ uw+=und(m); us+=und(m)*acc(m.d,0.04354); });
+  return [mean(m=>acc(m.d,0.015)), mean(m=>acc(m.d,0.04354)), mean(m=>acc(m.d,0.12)), us/uw, 100*mean(m=>m.best?1:0), 100*mean(m=>m.d>10?1:0), 100*mean(m=>m.d>20?1:0), n/Math.max(1,mean(m=>1/Math.max(5,acc(m.d,0.04354))))/n]; };
+RV.MODEL={"w":[1.20826,0,0.79069,0.53661,-0.11343,0,0,0],"b":-144.005}; /*MODEL*/
+RV.score=function(L){ if(!L.length) return null; const x=RV.features(L), M=RV.MODEL; if(!M) return Math.round(x[1]);
+  let y=M.b; for(let k=0;k<x.length;k++) y+=M.w[k]*x[k]; return Math.round(Math.max(0,Math.min(100,y))*10)/10; };
+RV.accuracy=function(lab,fens,side,keep){ return RV.score(RV.moveList(lab,fens,side,keep)); };
+// under 15 full moves there is too little to judge: the figure is shown as rough
+RV.rough=n=>n<29;
 
 // ---- which positions deserve a deeper look ----
 RV.sharp=function(R,lab){

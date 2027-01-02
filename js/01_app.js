@@ -402,6 +402,7 @@ function finish(){
 const BUCKET={e4:'b_e4',pirc:'b_e4',d4:'b_d4',dutch:'b_d4',benko:'b_d4',other:'b_other',wscotch:'w_e5',wvienna:'w_e5',we5:'w_e5',wother:'w_e4x',wd4:'w_d4',wruy:'w_e5',nimzo:'b_d4',kan:'b_e4',mates:'traps'};
 const BUCKET_SHARE={b_e4:.365,b_d4:.07,b_other:.065,w_e5:.175,w_e4x:.075,w_d4:.25,traps:.05};
 function pickTarget(ids){
+  if(window.dForce){ const f=window.dForce; window.dForce=null; window.suForce=f.v; return f.id; }
   { const H=window.TRIGD&&TRIGD.hot; window.suForce=null; if(H&&(window.suN||0)%2===0){ let best=null; window.suHotDone=window.suHotDone||{}; const done=Object.assign({},window.suHotDone); for(const id of ids){ const L=byId[id]; if(!L||!L.trap) continue; for(const v of VARS[id]){ if(!varSeen[v.id]) continue; for(const k of v.keys) done[L.rep+'|'+k]=1; } } for(const id of ids){ const L=byId[id]; if(!L||!L.trap) continue; for(const v of VARS[id]){ for(const k of v.keys){ const q=L.rep+'|'+k, w=H[q]; if(w&&!done[q]&&(!best||w>best[0])) best=[w,id,v,q]; } } } if(best){ window.suN=(window.suN||0)+1; window.suForce=best[2]; window.suHotDone[best[3]]=1; return best[1]; } } }
   // trap lines (brilliant moves and their shots): about 1 line in 4 goes to one he has not yet solved twice
   const trp=ids.filter(id=>byId[id]&&byId[id].trap&&VARS[id].some(v=>v.t&&(suSolved[v.id]||0)<2));
@@ -702,14 +703,17 @@ $('scDone').addEventListener('click',()=>{ if(sc.done){ if(fromDaily) $('dNext')
 $('scNext').addEventListener('click',scNew);
 
 // ---- Daily set (interleaved practice) and due-today badges ----
-const D_TARGET={trig:2,scan:4,blind:4,early:1,threat:7,mine:2,busy:2,caro:2,var:2,eg:2,egp:2};
-const D_KEYS=Object.keys(D_TARGET);
+// The Daily set is 10 exercises, threats first. Endgame course and endgame puzzle take turns by day; so do the four rotating drills.
+// Any change to this mix must keep the total at 10.
+const D_ALL=['threat','mine','scan','blind','var','eg','egp','trig','busy','caro','early'];
+function dTargets(){ const n=Math.floor(new Date().setHours(12,0,0,0)/86400000);
+  return {threat:3,mine:1,scan:1,blind:1,var:2,[n%2?'eg':'egp']:1,[['trig','busy','caro','early'][n%4]]:1}; }
 const D_CALC={trig:'trig',threat:'threat',busy:'busy',quiet:'quiet',blind:'blind',caro:'caromid',egp:'egp',early:'earlymate',mine:'mine'};
 let dSlot=null;
 let dState=store.get('ckd-daily',{date:''});
 let dStreak=store.get('ckd-streak',{last:'',n:0});
-function dToday(){ if(dState.date!==today()) dState={date:today()}; D_KEYS.forEach(k=>{ if(dState[k]===undefined) dState[k]=0; }); return dState; }
-function dComplete(){ const d=dToday(); return D_KEYS.every(k=>d[k]>=D_TARGET[k]); }
+function dToday(){ if(dState.date!==today()) dState={date:today()}; D_ALL.forEach(k=>{ if(dState[k]===undefined) dState[k]=0; }); return dState; }
+function dComplete(){ const d=dToday(), T=dTargets(); return Object.keys(T).every(k=>d[k]>=T[k]); }
 function dCalcSlot(id){ const c=CALC.find(x=>String(x.id)===String(id)); if(!c) return null;
   if(dSlot&&D_CALC[dSlot]&&calcOn(c)) return dSlot;
   if(c.trig) return 'trig';
@@ -717,30 +721,31 @@ function dCalcSlot(id){ const c=CALC.find(x=>String(x.id)===String(id)); if(!c) 
   if(c.th&&c.th.includes('caromid')) return 'caro'; if(c.th&&c.th.includes('mine')&&c.kind!=='threat') return 'mine'; if(c.kind==='threat') return 'threat'; if(c.busy) return 'busy'; if(c.kind==='quiet') return 'quiet'; return null; }
 function dLog(k){ const d=dToday(); const i=k.indexOf(':'); let p=k.slice(0,i);
   if(p==='calc') p=dCalcSlot(k.slice(i+1));
-  if(!p||!(p in D_TARGET)) return; const was=dComplete(); d[p]++; store.set('ckd-daily',d);
+  if(!p||!(p in dTargets())) return; const was=dComplete(); d[p]++; store.set('ckd-daily',d);
   if(!was&&dComplete()){ const y=new Date(Date.now()-86400000); const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
     dStreak={last:today(),n:(dStreak.last===ys?dStreak.n:0)+1}; store.set('ckd-streak',dStreak); } updBadges(); }
 function dDraw(){ const d=dToday();
   const live=dStreak.last===today()||dStreak.last===(()=>{const y=new Date(Date.now()-86400000);return y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');})();
   $('dRates')&&($('dRates').innerHTML='Calculate rating <b>'+Math.round(rate.c.r)+'</b> · Scan rating <b>'+Math.round(rate.s.r)+'</b>'); $('dStreak').innerHTML='Streak: <b>'+(live?dStreak.n:0)+'</b> day'+((live?dStreak.n:0)===1?'':'s')+(dComplete()?' — today done ✓':'');
   const names={trig:'Setup triggers',early:'Early sac mates',scan:'Scan',blind:'Blind',threat:'Their threats',busy:'Busy middlegames',caro:'Caro middlegames',mine:'What cost you games',quiet:'Quiet moves',var:'Openings',eg:'Endgame course',egp:'Endgame puzzles'};
-  $('dRows').innerHTML=D_KEYS.map(k=>{ const n=Math.min(d[k],D_TARGET[k]); return '<div class="drow'+(n>=D_TARGET[k]?' done':'')+'"><span>'+names[k]+'</span><div class="mbar"><i style="width:'+(100*n/D_TARGET[k])+'%"></i></div><span>'+n+' / '+D_TARGET[k]+'</span></div>'; }).join('');
-  $('dNext').textContent=dComplete()?'Keep going (extra practice)':'Next';
-  $('dMsg').textContent=dComplete()?'Daily set complete. Extra practice still counts toward mastery.':'';
+  const T=dTargets(); $('dRows').innerHTML=Object.keys(T).map(k=>{ const n=Math.min(d[k],T[k]); return '<div class="drow'+(n>=T[k]?' done':'')+'"><span>'+names[k]+'</span><div class="mbar"><i style="width:'+(100*n/T[k])+'%"></i></div><span>'+n+' / '+T[k]+'</span></div>'; }).join('');
+  $('dNext').textContent=dComplete()?'Play a Spar game':'Next';
+  $('dMsg').textContent=dComplete()?'Daily set complete.':'';
   const C=allCards(); const di=Math.floor(Date.now()/86400000)%C.length; $('dTipQ').textContent='Tip of the day · '+C[di].q; $('dTipA').textContent=C[di].a;
 }
-// leak drills first: the first 12 exercises are Scan / Their threats / Busy middlegames; openings and endgames come last
-let dTurn=0;
-$('dNext').addEventListener('click',()=>{ const d=dToday(); fromDaily=true;
-  const order=['threat','scan','trig','blind','threat','trig','caro','threat','scan','blind','mine','threat','busy','scan','threat','blind','caro','threat','early','mine','scan','busy','threat','blind','eg','egp','var','eg','egp','var'];
-  let pick=null;
-  if(dComplete()){ pick=order[dTurn%order.length]; dTurn++; }
-  else { for(let i=0;i<order.length;i++){ const k=order[(dTurn+i)%order.length]; if(d[k]<D_TARGET[k]){ pick=k; dTurn=(dTurn+i+1)%order.length; break; } } }
+// a line of yours that is due for review (openings slots take those before anything new)
+function dDueLine(){ const out=[]; for(const id of selected) for(const v of (VARS[id]||[])){ const m=mast['var:'+v.id]; if(m&&mRank('var:'+v.id)<=2) out.push({id,v,r:mRank('var:'+v.id)}); }
+  out.sort((a,b)=>a.r-b.r||(b.v.w||0)-(a.v.w||0)); return out[0]||null; }
+$('dNext').addEventListener('click',()=>{ const d=dToday(), T=dTargets();
+  // done for the day: one button, to Spar
+  if(dComplete()){ fromDaily=false; setMode(mode==='daily'?'spar':'daily'); return; }
+  fromDaily=true;
+  const pick=Object.keys(T).find(k=>d[k]<T[k]);
   dSlot=pick;
   if(pick==='scan'){ sc.cur=null; setMode('scan'); }
   else if(D_CALC[pick]){ calcKind=D_CALC[pick]; store.set('ckd-calckind',calcKind); PV.calc.cur=null; setMode('calc'); }
   else if(pick==='eg'){ egCat='course'; PV.eg.cur=null; setMode('eg'); }
-  else { if(!selected.size){ setMode('open'); setStatus('Tick the lines you know below, then press Start.'); return; } setMode('open'); start(); }
+  else { if(!selected.size){ setMode('open'); setStatus('Tick the lines you know below, then press Start.'); return; } window.dForce=dDueLine(); setMode('open'); start(); }
 });
 $('dCont').addEventListener('click',()=>$('dNext').click());
 function dueIn(keys){ return keys.filter(k=>mRank(k)<=2).length; }
@@ -749,7 +754,7 @@ function updBadges(){ const set=(id,n)=>{ const e=$(id); if(e) e.textContent=n>0
   set('bd_calc',dueIn(CALC.map(c=>'calc:'+c.id).filter(k=>mast[k])));
   set('bd_eg',dueIn(EG.map(e=>'eg:'+e.id).filter(k=>mast[k])));
   set('bd_open',dueIn([...selected].flatMap(id=>(VARS[id]||[]).map(v=>'var:'+v.id)).filter(k=>mast[k])));
-  const d=dToday(); set('bd_daily',dComplete()?0:D_KEYS.reduce((x,k)=>x+Math.max(0,D_TARGET[k]-d[k]),0)); }
+  const d=dToday(), T=dTargets(); set('bd_daily',dComplete()?0:Object.keys(T).reduce((x,k)=>x+Math.max(0,T[k]-d[k]),0)); }
 
 // ---- Endgame categories ----
 const EG_CATS=[['course','Course'],['all','All'],['own','Your games'],['kp','King & pawn'],['rook','Rook'],['minor','Minor pieces'],['queen','Queen'],['mate','Basic mates'],['fort','Fortresses']];
@@ -1014,7 +1019,8 @@ function calcNew(){
   if(!pool.length){ const was=calcKind; calcKind='all'; store.set('ckd-calckind',calcKind); calcKinds();
     pool=CALC.filter(c=>!P.cur||c.id!==P.cur.id);
     setTimeout(()=>pvMsg((was==='spar'?'No Spar mistakes yet — they appear here after a Spar game where you slip. ':'That filter has no positions yet. ')+'Showing All instead.','',P),0); }
-  const c=calcKind==='trig'?trigPick(pool):mPick(pool,c=>'calc:'+c.id,cEst,rate.c.r);
+  const due=fromDaily?pool.filter(c=>mast['calc:'+c.id]&&mRank('calc:'+c.id)<=2):[];
+  const c=calcKind==='trig'?(due.length?mPick(due,c=>'calc:'+c.id):trigPick(pool)):mPick(pool,c=>'calc:'+c.id,cEst,rate.c.r);
   P.onDone=clean=>{ const secs=Math.round((Date.now()-P.t0)/1000), slow=clean&&secs>cSlow(c), dr=rateUpd('c','calc:'+c.id,cEst(c),clean,slow);
     if(c.trig){ if(!clean) pRec(c.k,false,null); else if(pOwed(c.k)) pRec(c.k,true,c.steps[0].main); try{ pickerMissCount(); }catch(e){} }
     mRec('calc:'+c.id,clean,slow); calcStat[c.id]=clean?1:0; store.set('ckd-calc',calcStat); calcShowExpl(clean);
@@ -1033,7 +1039,7 @@ function calcNew(){
   calcCount();
 }
 function calcShowExpl(clean){
-  const c=PV.calc.cur; $('cExpl').textContent=c.expl; if(c.convert){ const a=document.createElement('button'); a.className='primary'; a.textContent='Play it out here against Stockfish'; a.style.display='block'; a.style.marginTop='10px'; a.addEventListener('click',()=>{ sp.col=c.orient; sp.startFen=c.fen; sp.v=null; sp.line=null; sp.lineId=null; sp.wi=null; fromDaily=false; setMode('spar'); sfInit().then(()=>{ if(mode==='spar') spNew(true); }).catch(()=>{}); }); $('cExpl').appendChild(a); } $('cWhy').classList.add('show');
+  const c=PV.calc.cur; $('cExpl').textContent=c.expl; if(c.convert){ const a=document.createElement('button'); a.className='primary'; a.textContent='Play it out here against Stockfish'; a.style.display='block'; a.style.marginTop='10px'; a.addEventListener('click',()=>{ if(sp.state==='play'){ fromDaily=false; setMode('spar'); return; } sp.col=c.orient; sp.startFen=c.fen; sp.v=null; sp.line=null; sp.lineId=null; sp.wi=null; fromDaily=false; setMode('spar'); sfInit().then(()=>{ if(mode==='spar') spNew(true); }).catch(()=>{}); }); $('cExpl').appendChild(a); } $('cWhy').classList.add('show');
   pvMsg(clean?'Solved cleanly.':'Solved, with mistakes \u2014 it comes back tomorrow.',clean?'good':'bad',PV.calc);
 }
 function calcCount(){ const L=calcKind==='blind'?blindPools().quiet.concat(blindPools().tac):CALC.filter(calcOn); if(!/Last:/.test($('cRate').innerHTML)) $('cRate').innerHTML=rateLine('c'); $('cKnown').textContent=L.filter(c=>mMastered('calc:'+c.id)).length; $('cTotal').textContent=L.length; }
@@ -1118,8 +1124,8 @@ $('ePuz').addEventListener('click',()=>{ calcKind='egp'; store.set('ckd-calckind
 function egPlayPool(k){ return WINIT.filter(w=>w.eg&&(k==='hold'?w.goal==='draw':k==='conv'?w.src==='pz'&&w.goal!=='draw':!w.src&&w.goal!=='draw')&&(!mMastered(wiKey(w))||mCheckDue(wiKey(w)))); }
 function egPlay(k){ const L=egPlayPool(k); const w=L.length?mPick(L,wiKey):null;
   if(!w){ pvMsg('This pile is empty — every position in it is beaten. New ones arrive with the next update.','good',PV.eg); return; }
-  sp.nextWi=w; spKind='line'; fromDaily=false; setMode('spar');
-  sfInit().then(()=>{ if(mode==='spar'&&sp.state!=='play'&&sp.state!=='book') spNew(false); }).catch(()=>{}); }
+  sp.nextWi=w; store.set('ckd-spfull',2); fromDaily=false; setMode('spar');
+  sfInit().then(()=>{ if(mode==='spar'&&sp.state!=='play') spNew(false); }).catch(()=>{}); }
 $('ePlay').addEventListener('click',()=>egPlay('own')); $('eConv').addEventListener('click',()=>egPlay('conv')); $('eHold').addEventListener('click',()=>egPlay('hold'));
 $('eAgain').addEventListener('click',()=>{ if(PV.eg.cur){ egStart(PV.eg.cur); egBuildList(); } });
 $('sNext').addEventListener('click',stNew);
@@ -1185,31 +1191,34 @@ const sfInit=()=>SF.init(), sfGo=(f,o)=>SF.go(f,o), sfStop=()=>SF.stop();
 const SP_ELOS=[1320,1400,1500,1600,1700,1800,2000,2200,2500,'max'];
 const SP_SRC=[['lines','My ticked lines'],['start','Move 1']];
 const SP_COL=[['alt','Alternate'],['w','White'],['b','Black']];
-const SP_CLK=[['off','Off'],['10+5','10+5'],['15+10','15+10']];
+const SP_CLK=[['30+0','30+0'],['10+5','10+5']];
 let spPref={elo:1500,adapt:true,src:'lines',clk:'10+5',pcol:'alt',line:'any'};
 if(typeof spPref.elo!=='number'&&spPref.elo!=='max') spPref.elo=1500;
 let spHist=store.get('ckd-spar',{g:[]});
-let spRate=store.get('ckd-sparrate',{r:1355,n:0}); if(!spRate.n) spRate.r=1355;
+// my Lichess ratings: read from Lichess on the GitHub page (kept for the copy inside Claude); the figures here are those of 2 Jan 2027
+let spLi=store.get('ckd-lirating',{rapid:1436,classical:1631});
+let spRate=store.get('ckd-sparrate',{r:spLi.rapid,n:0}); if(!spRate.n) spRate.r=spLi.rapid;
+function spLiFetch(){ if(window.CKD_STANDALONE===false) return; fetch('https://lichess.org/api/user/ThatoSM').then(r=>r.ok?r.json():null).then(j=>{ const p=j&&j.perfs; if(!p||!p.rapid) return;
+  spLi={rapid:p.rapid.rating,classical:(p.classical||{}).rating||spLi.classical}; store.set('ckd-lirating',spLi); if(!spRate.n) spRate.r=spLi.rapid; if(mode==='spar') spChips(); }).catch(()=>{}); }
 const sp={game:null,col:'w',orient:'w',line:null,lineId:null,v:null,book:0,startFen:null,fens:[],sans:[],ucis:[],sel:null,last:null,marks:{},
-  state:'idle',token:0,res:null,why:'',ev:{},review:null,view:null,clk:null,lv:null,lastCol:'b',started:0,think:[],tStart:0,rev:null,revFens:[],ply:0};
+  state:'idle',paused:false,unrated:false,pre:null,left:null,botT:null,token:0,res:null,why:'',ev:{},review:null,view:null,clk:null,lv:null,lastCol:'b',started:0,think:[],tStart:0,rev:null,revFens:[],ply:0};
 const spEloName=e=>e==='max'||e>=3190?'Stockfish full strength':'Stockfish '+e;
-// Adaptive: the opponent sits just above your Spar rating, so every game is a fair fight that pushes you
-function spLv(){ const e=spPref.adapt?Math.max(1320,Math.min(3190,Math.round((spRate.r+50)/10)*10)):spPref.elo;
-  return {id:'e'+e,elo:e==='max'?null:e,rating:e==='max'?3190:e,name:spEloName(e)}; }
+// The opponent is Maia 1500: a network trained to move like a person of that strength
+function spLv(){ return {id:'maia1500',elo:null,rating:1500,name:'Maia 1500'}; }
 const SP_OLD={'1200':'≈1200 (old levels)','1500':'≈1500 (old levels)','1800':'≈1800 (old levels)','2100':'≈2100 (old levels)','max':'Full strength'};
 const spLvName=x=>x.lvName||SP_OLD[x.lv]||x.lv;
 
 // ===== Mentor: sets up every game and reviews it =====
 // No settings: opponent = Spar rating + 50, line = picked from your weakest ticked lines, clock = 10+5, plus one focus taken from your recent Spar games.
-const SP_LICHESS_RAPID=1355;
 // ===== Win it: positions from your own games where you were clearly winning and did not win (or nearly lost) =====
 const WINIT=[{"id": "w_kXElwROn", "fen": "rr4k1/2q2ppp/p1N1p1n1/3pPb2/8/PPQ3B1/2P2PPP/R3R1K1 b - - 0 17", "col": "b", "cp": 450, "res": "L", "opp": "Reyansh_2016", "oppelo": "1341", "date": "2026-10-17", "move": 17, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Rb6", "best": "Rc8"}, {"id": "w_68w3dc9r", "fen": "r3kb1r/ppp2ppp/2b1qn2/3pP3/3N1B2/8/PPP2PPP/RN1QK2R w KQkq - 1 10", "col": "w", "cp": 633, "res": "L", "opp": "liumiaolin1", "oppelo": "1245", "date": "2026-10-17", "move": 10, "opening": "Scotch Game: Scotch Gambit, Advance Variation", "played": "O-O", "best": "Nxe6"}, {"id": "w_q5DWrh8I", "fen": "r2qkb1r/pp3ppp/4pn2/5b2/2Bn4/P2P3P/1P3PP1/RNBQK1NR b KQkq - 1 10", "col": "b", "cp": 391, "res": "L", "opp": "yurish1964", "oppelo": "1298", "date": "2026-10-17", "move": 10, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "b5", "best": "Rc8"}, {"id": "w_QtzPSWHy", "fen": "4k2r/1p1qnpp1/r3p2p/3pPn2/1B1P4/P4N2/5PPP/2RQ1RK1 w k - 4 20", "col": "w", "cp": 371, "res": "W", "opp": "BVKnights11", "oppelo": "1367", "date": "2026-10-16", "move": 20, "opening": "French Defense: Advance Variation", "played": "Qd2", "best": "g4"}, {"id": "w_ttmyClvR", "fen": "2kr1b1r/ppq1pppp/2n3b1/1B1pN1n1/3P2PB/2P4P/PP1N1P2/R2QK2R w KQ - 5 13", "col": "w", "cp": 423, "res": "W", "opp": "AlTorS", "oppelo": "1243", "date": "2026-10-15", "move": 13, "opening": "Caro-Kann Defense", "played": "Bxg5", "best": "Nxg6"}, {"id": "w_vhtQukzC", "fen": "2r3k1/4ppbp/p2n2p1/P1B5/2P5/4NPPP/5P2/1R4K1 b - - 4 22", "col": "b", "cp": 418, "res": "L", "opp": "Kampmarsvin", "oppelo": "1316", "date": "2026-10-15", "move": 22, "opening": "King's Indian Defense: Fianchetto Variation", "played": "h6", "best": "Rxc5"}, {"id": "w_t1ILQkfE", "fen": "r3k2r/pp3ppp/2p1pb2/q4b2/1P3B2/P2R1N2/2P1QPPP/3R2K1 b kq - 0 15", "col": "b", "cp": 250, "res": "W", "opp": "karlospecht", "oppelo": "1428", "date": "2026-10-15", "move": 15, "opening": "Caro-Kann Defense: Classical Variation", "played": "Qb5", "best": "Bxd3"}, {"id": "w_tpRwYr5m", "fen": "r2qkb1r/ppp3pp/5n2/3pp3/1Q2P3/8/PPP2PPP/RNB1R1K1 w kq - 0 11", "col": "w", "cp": 261, "res": "L", "opp": "kubag285", "oppelo": "1332", "date": "2026-10-15", "move": 11, "opening": "Italian Game: Scotch Gambit, Janowski Defense", "played": "exd5", "best": "Qxb7"}, {"id": "w_ILNjJwMU", "fen": "2rr2k1/p4p2/1p2p2p/1P1p2pB/5q2/1RP2Q1P/5PP1/2R3K1 b - - 3 33", "col": "b", "cp": 553, "res": "W", "opp": "batangmawmaw", "oppelo": "1407", "date": "2026-10-13", "move": 33, "opening": "Caro-Kann Defense: Exchange Variation", "played": "Qxc1+", "best": "Qxc1+"}, {"id": "w_eKyb8Xdc", "fen": "3r3N/pp1k1PpN/2p4n/2b2b2/2n2B2/8/PPP2PPP/R2K3R b - - 0 16", "col": "b", "cp": 405, "res": "D", "opp": "Ghost5337", "oppelo": "1285", "date": "2026-10-13", "move": 16, "opening": "Caro-Kann Defense: Classical Variation", "played": "Rxh8", "best": "Bxh7"}, {"id": "w_oHhbVP18", "fen": "r3k1nr/p4p1p/2p1pq2/3p4/8/1P4Q1/P1P2PPP/RN2K2R b KQkq - 2 14", "col": "b", "cp": 498, "res": "W", "opp": "Pietrix07", "oppelo": "1379", "date": "2026-10-13", "move": 14, "opening": "Caro-Kann Defense: Advance Variation", "played": "Rd8", "best": "Qxa1"}, {"id": "w_CC8SVNtB", "fen": "r2q1rk1/6p1/2np1p1p/8/3B2b1/P2Q1N2/5PPP/R3R1K1 w - - 0 21", "col": "w", "cp": 435, "res": "D", "opp": "Daniel_Borel", "oppelo": "1320", "date": "2026-10-13", "move": 21, "opening": "Sicilian Defense: Smith-Morra Gambit Declined, Center Formation", "played": "Bb2", "best": "Qc4+"}, {"id": "w_rcbMb4Pz", "fen": "r3kb1r/5pp1/pqn1p2p/1p1pP3/1PnPb1P1/P1N2N1P/4BP2/R1BQ1RK1 b kq - 2 18", "col": "b", "cp": 338, "res": "L", "opp": "m0s6afa", "oppelo": "1371", "date": "2026-10-13", "move": 18, "opening": "Caro-Kann Defense: Advance Variation", "played": "Bxf3", "best": "Bxf3"}, {"id": "w_oO6qnax2", "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR w KQkq - 0 5", "col": "w", "cp": 331, "res": "W", "opp": "Geistmann24", "oppelo": "1268", "date": "2026-10-13", "move": 5, "opening": "Caro-Kann Defense: Advance Variation, Tal Variation", "played": "g4", "best": "g4"}, {"id": "w_levb7y0i", "fen": "5rk1/4n1pp/1Rn1bp2/4p3/R2P4/P1p2N2/2P2PPP/6K1 b - - 0 24", "col": "b", "cp": 348, "res": "W", "opp": "leon_nog", "oppelo": "1298", "date": "2026-10-12", "move": 24, "opening": "Caro-Kann Defense", "played": "Bg4", "best": "exd4"}, {"id": "w_WrhxzQf5", "fen": "r2qk2r/p2nbppp/1p6/2p1B3/3Q4/2N5/PPP2PPP/R3K2R w KQkq - 0 13", "col": "w", "cp": 291, "res": "L", "opp": "iamblind02", "oppelo": "1327", "date": "2026-10-12", "move": 13, "opening": "Scotch Game: Lolli Variation", "played": "Qe4", "best": "Qa4"}, {"id": "w_Fbw1eSgO", "fen": "r4bnr/1bq1p1pp/p1k1B3/1p6/1n6/5Q2/PPPP1PPP/R1B1K1NR b KQ - 4 12", "col": "b", "cp": 353, "res": "L", "opp": "sershev", "oppelo": "1348", "date": "2026-10-11", "move": 12, "opening": "Caro-Kann Defense", "played": "Kb6", "best": "Kb6"}, {"id": "w_KshntqFj", "fen": "r2qkbnr/pbpp2pp/5p2/2p5/4P3/3B4/PPP2PPP/RNBQ1RK1 w kq - 0 8", "col": "w", "cp": 260, "res": "W", "opp": "sereeyni", "oppelo": "1242", "date": "2026-10-11", "move": 8, "opening": "King's Pawn Game: Damiano Defense", "played": "c4", "best": "Na3"}, {"id": "w_BDKoYiOv", "fen": "1rb2rk1/p1pp1ppp/2p2n2/8/2PqP3/2NB3P/PP3PP1/1R1QR1K1 w - - 3 15", "col": "w", "cp": 489, "res": "W", "opp": "rsantoschess", "oppelo": "1351", "date": "2026-10-10", "move": 15, "opening": "Scotch Game: Schmidt Variation", "played": "e5", "best": "e5"}, {"id": "w_8o2eJ0b6", "fen": "rn3b2/pp3Qp1/2pkp3/4N1B1/3P3r/2q5/P4PKP/7R b - - 1 21", "col": "b", "cp": 382, "res": "W", "opp": "Snurre3", "oppelo": "1284", "date": "2026-10-07", "move": 21, "opening": "Caro-Kann Defense: Classical Variation", "played": "Qxd4", "best": "Qh3+"}, {"id": "w_UXXkG9jP", "fen": "2r3k1/p1q2pp1/1p2p2p/3nN3/3PbB2/P6P/1P3PP1/4QRK1 b - - 5 21", "col": "b", "cp": 392, "res": "L", "opp": "Anna_Korotina", "oppelo": "1317", "date": "2026-10-06", "move": 21, "opening": "Caro-Kann Defense: Exchange Variation", "played": "Nxf4", "best": "Bxg2"}, {"id": "w_NJTCkLQv", "fen": "r2qkb1r/pp2npp1/2n1p2p/1B1pP3/3P1Pb1/5NN1/PP4PP/R1BQK2R b KQkq - 4 11", "col": "b", "cp": 453, "res": "L", "opp": "LEON_13", "oppelo": "1400", "date": "2026-10-06", "move": 11, "opening": "Caro-Kann Defense", "played": "a6", "best": "Qa5+"}, {"id": "w_8JTXerMY", "fen": "r2q1b1r/pp2k1p1/2P1pp1p/1B1pPb2/1B2n3/7P/PP3PP1/RN1QK2R b KQ - 0 13", "col": "b", "cp": 261, "res": "W", "opp": "Knutero", "oppelo": "1294", "date": "2026-10-05", "move": 13, "opening": "Caro-Kann Defense", "played": "Kf7", "best": "Kf7"}, {"id": "w_nmA3QU7h", "fen": "r1bqkbnr/pp2pppp/8/1B1p4/3n1B2/8/PPP2PPP/RN1QK1NR b KQkq - 1 6", "col": "b", "cp": 429, "res": "W", "opp": "Me_te15", "oppelo": "1300", "date": "2026-10-04", "move": 6, "opening": "Caro-Kann Defense: Exchange Variation", "played": "Nxb5", "best": "Nxb5"}, {"id": "w_WfdXu3tf", "fen": "r3k2r/1p3pp1/p1nbpq1p/3p3b/B2P4/3Q1N1P/PPPN1PP1/2KR3R b kq - 2 13", "col": "b", "cp": 378, "res": "W", "opp": "Tushar_1311", "oppelo": "1313", "date": "2026-10-03", "move": 13, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "Qg6", "best": "b5"}, {"id": "w_8bQzP5ZE", "fen": "1k6/ppp1r1p1/3b1n1p/4p3/2P5/1B3N1P/PP2KPP1/3R4 w - - 1 22", "col": "w", "cp": 460, "res": "W", "opp": "michaelmaue", "oppelo": "1294", "date": "2026-10-02", "move": 22, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "a3", "best": "c5"}, {"id": "w_WlWMBoml", "fen": "r4rk1/1p1qbpp1/pQ1Np2p/2P1n3/2Pp4/1P5P/P4PP1/R1BR2K1 b - - 4 18", "col": "b", "cp": 250, "res": "W", "opp": "Mokarina", "oppelo": "1273", "date": "2026-10-02", "move": 18, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Bxd6", "best": "Rab8"}, {"id": "w_Hzr2bRr5", "fen": "rn1qkbnr/pp3p2/2p1p2p/6p1/3P4/2NB1Q1P/PPP2PP1/R1B1R1K1 w kq - 0 11", "col": "w", "cp": 297, "res": "W", "opp": "hannaasemsem", "oppelo": "1160", "date": "2026-10-02", "move": 11, "opening": "Scandinavian Defense: Valencian Variation", "played": "Bc4", "best": "d5"}, {"id": "w_yZ32USAp", "fen": "r1bqk2r/ppp2ppp/2np1n2/8/2BbP3/5N2/PP3PPP/RNBQK2R w KQkq - 0 8", "col": "w", "cp": 382, "res": "L", "opp": "Danil301084", "oppelo": "1222", "date": "2026-10-02", "move": 8, "opening": "Italian Game: Giuoco Pianissimo, Normal", "played": "Nxd4", "best": "Nxd4"}, {"id": "w_llTOwwYY", "fen": "r1bqkb1r/pp2pppp/2n2n2/3p4/P7/2NB1Q2/1PPP1PPP/R1B1K1NR b KQkq - 2 6", "col": "b", "cp": 272, "res": "W", "opp": "rudy8929", "oppelo": "1500", "date": "2026-09-30", "move": 6, "opening": "Caro-Kann Defense", "played": "Bg4", "best": "e5"}, {"id": "w_Vwwr52xi", "fen": "2kr1bnr/pppbq1pp/3p1pn1/3Pp3/2B1P3/1PN2N2/P1P2PPP/R1BQR1K1 w - - 1 10", "col": "w", "cp": 305, "res": "D", "opp": "CoArnavchess5967", "oppelo": "1240", "date": "2026-09-30", "move": 10, "opening": "Italian Game: Paris Defense", "played": "Be3", "best": "Be3"}, {"id": "w_FT4mHtXe", "fen": "r2qkbnr/5ppp/p1p1p1b1/3pP3/3B2P1/2N5/PPPQ1P1P/R3K1NR b KQkq - 1 11", "col": "b", "cp": 347, "res": "W", "opp": "DavidTeneT", "oppelo": "1183", "date": "2026-09-30", "move": 11, "opening": "Caro-Kann Defense: Advance Variation, Bayonet Attack", "played": "Be7", "best": "c5"}, {"id": "w_3KjxDRbp", "fen": "r1bqkbnr/pppn2p1/5p1p/4p3/2B1P3/5N2/PPP2PPP/RNBQ1RK1 w kq - 0 7", "col": "w", "cp": 563, "res": "L", "opp": "xuzhikai", "oppelo": "1245", "date": "2026-09-30", "move": 7, "opening": "Philidor Defense", "played": "Re1", "best": "Nh4"}, {"id": "w_JCsm6Rg8", "fen": "2rq1r2/pb2ppbk/1p1p2pp/8/4P3/1N1B1P2/PP2Q1PP/R1R3K1 b - - 0 18", "col": "b", "cp": 295, "res": "D", "opp": "RookAndRoll_182", "oppelo": "1135", "date": "2026-09-30", "move": 18, "opening": "Indian Defense: Accelerated London System", "played": "Rxc1+", "best": "Qd7"}, {"id": "w_RYXSKveK", "fen": "r2qkbnr/pp2pppp/8/3pPb2/3n4/3B4/PP3PPP/RNBQK1NR w KQkq - 0 7", "col": "w", "cp": 373, "res": "L", "opp": "cuixinghe", "oppelo": "1182", "date": "2026-09-30", "move": 7, "opening": "Sicilian Defense: Alapin Variation", "played": "Bxf5", "best": "Qa4+"}, {"id": "w_iMXOJV2o", "fen": "r2qk2r/pp3ppp/2p5/1Q1p4/1n1Pb3/5N2/PP3PPP/RN2K2R w KQkq - 0 13", "col": "w", "cp": 282, "res": "L", "opp": "faizanahmad_00", "oppelo": "1219", "date": "2026-09-29", "move": 13, "opening": "Italian Game: Classical Variation", "played": "Qxb4", "best": "Qxb4"}, {"id": "w_GyMIq2fp", "fen": "1r1qr1k1/1p3pbp/p2p1np1/2p1p3/2PPP3/1P3QPP/PB2NP2/R4RK1 b - - 0 16", "col": "b", "cp": 326, "res": "W", "opp": "ICDream", "oppelo": "1134", "date": "2026-09-29", "move": 16, "opening": "English Opening: King's English Variation", "played": "cxd4", "best": "exd4"}, {"id": "w_BpIugYxs", "fen": "r1bqkb1r/ppp3pp/2np4/4PpB1/2B1n3/P4N2/1PP2PPP/RN1QK2R w KQkq - 0 8", "col": "w", "cp": 609, "res": "W", "opp": "Yulia_Kalenkovich", "oppelo": "1213", "date": "2026-09-29", "move": 8, "opening": "Italian Game", "played": "Bxd8", "best": "Bxd8"}, {"id": "w_SBdinjVU", "fen": "2r2rk1/2p5/p5pp/1p1p1p2/3q2nQ/P1N5/1P2RPPP/4R1K1 w - - 0 24", "col": "w", "cp": 357, "res": "L", "opp": "reych9", "oppelo": "1234", "date": "2026-09-29", "move": 24, "opening": "Italian Game: Classical Variation", "played": "Qe7", "best": "h3"}, {"id": "w_UkoXoCbb", "fen": "rnb2r1k/p4ppp/1p2p3/2p1P3/6N1/5N2/PPPK3P/5RR1 b - - 3 16", "col": "b", "cp": 298, "res": "L", "opp": "TemChang", "oppelo": "1155", "date": "2026-09-29", "move": 16, "opening": "Caro-Kann Defense: Endgame Offer", "played": "Bb7", "best": "Ba6"}, {"id": "w_TQ4kBqP6", "fen": "4r1k1/ppp1rpp1/3p1n1p/2q1nP2/B7/2N3QP/PPP2PP1/4RRK1 w - - 5 20", "col": "w", "cp": 327, "res": "D", "opp": "adambc", "oppelo": "1207", "date": "2026-09-29", "move": 20, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "Bxe8", "best": "Bxe8"}, {"id": "w_jnnCy9cG", "fen": "r5nr/p2kbp2/4p2p/2ppPb2/3P2p1/7P/PP1N1PPB/RN3RK1 b - - 1 16", "col": "b", "cp": 270, "res": "W", "opp": "teoluma", "oppelo": "1231", "date": "2026-09-28", "move": 16, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "gxh3", "best": "gxh3"}, {"id": "w_vd6cCPll", "fen": "r1b1k2r/pppp1pp1/5q1p/2bQ4/2B1P1n1/2N5/PPP2PPP/R1B2RK1 w kq - 7 10", "col": "w", "cp": 543, "res": "D", "opp": "WermterWx", "oppelo": "1300", "date": "2026-09-28", "move": 10, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "Qf5", "best": "Qxc5"}, {"id": "w_jEOHjXNf", "fen": "r2qk2r/pp1b1pbp/2n2np1/3p2Q1/3Pp3/PBP2P1P/1P4P1/RNB1K1NR b KQkq - 2 12", "col": "b", "cp": 269, "res": "W", "opp": "Tatiana_EROFF", "oppelo": "1208", "date": "2026-09-28", "move": 12, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "Be6", "best": "O-O"}, {"id": "w_z9KYCfc0", "fen": "rn1q1rk1/pb1p1ppp/1p6/2bpP3/8/2NQ1N2/PPP2PPP/R1B2RK1 w - - 3 11", "col": "w", "cp": 308, "res": "L", "opp": "danilaagl", "oppelo": "1206", "date": "2026-09-28", "move": 11, "opening": "French Defense: Mediterranean Defense", "played": "Nxd5", "best": "Ng5"}, {"id": "w_ATt71oNE", "fen": "r1bqk2r/1p2nppp/p1nb4/3Np3/1P6/P2B1N2/2QP1PPP/R1B1R1K1 b kq - 7 13", "col": "b", "cp": 327, "res": "L", "opp": "yaoyaolingyang", "oppelo": "1236", "date": "2026-09-28", "move": 13, "opening": "Caro-Kann Defense: Accelerated Panov Attack", "played": "Nxd5", "best": "Nxd5"}, {"id": "w_VlwR3szg", "fen": "r1bqk2r/1pppn1pp/2nb1p2/p7/P1BPP3/5N2/1P1B1PPP/RN1QR1K1 w kq - 3 13", "col": "w", "cp": 457, "res": "W", "opp": "elpegatori", "oppelo": "1224", "date": "2026-09-27", "move": 13, "opening": "King's Knight Opening", "played": "Bc3", "best": "e5"}, {"id": "w_a0hMFxdQ", "fen": "r1bqkb1r/pppp2pp/1nn1pp2/4P3/P1PP4/5N2/1P3PPP/RNBQKB1R w KQkq - 1 7", "col": "w", "cp": 392, "res": "L", "opp": "Marc57700", "oppelo": "1150", "date": "2026-09-27", "move": 7, "opening": "French Defense: Mediterranean Defense", "played": "Bd2", "best": "a5"}, {"id": "w_yC4dlEhj", "fen": "r2qkr2/ppp1bpQp/4b3/3n4/2B5/8/PPP2PPP/RNB2RK1 w q - 1 11", "col": "w", "cp": 303, "res": "D", "opp": "Yabott", "oppelo": "1317", "date": "2026-09-27", "move": 11, "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening", "played": "Qxh7", "best": "Rd1"}, {"id": "w_xVxF2sOr", "fen": "r1b1r1k1/p3nppp/2pB1b2/1p1P4/2B1P3/2N2P2/PPP2P1P/R3R1K1 w - - 0 16", "col": "w", "cp": 329, "res": "W", "opp": "Warnal_the_Narwhal", "oppelo": "1303", "date": "2026-09-27", "move": 16, "opening": "Italian Game: Hungarian Defense", "played": "Bd3", "best": "Bd3"}, {"id": "w_YcZdYyuc", "fen": "r2q1rk1/4bpp1/4pn1p/p2p4/Pp1n1N1B/1B2Q2P/1PP2PP1/R4RK1 b - - 1 17", "col": "b", "cp": 451, "res": "L", "opp": "TomLinS", "oppelo": "1198", "date": "2026-09-26", "move": 17, "opening": "Caro-Kann Defense", "played": "Nxb3", "best": "Nf5"}, {"id": "w_4sRN1Ega", "fen": "r2qk2r/ppp2ppp/8/3n3b/2Bn4/5N1P/PP1N1PP1/R2Q1RK1 w kq - 0 13", "col": "w", "cp": 317, "res": "W", "opp": "Saish_Raut", "oppelo": "1229", "date": "2026-09-26", "move": 13, "opening": "Italian Game: Classical Variation, with d5", "played": "Re1+", "best": "g4"}, {"id": "w_GItVuEhR", "fen": "r4rk1/4bppp/1q2p1n1/1p1pP3/1n1P4/2N2N2/1B1Q1PPP/1R3RK1 b - - 3 21", "col": "b", "cp": 253, "res": "W", "opp": "lhommearaignee", "oppelo": "1184", "date": "2026-09-26", "move": 21, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Rfc8", "best": "Nc6"}, {"id": "w_Oh35niwA", "fen": "1r3k2/pp2Rp1p/5p2/P2R4/1P6/7P/5PPK/r7 w - - 1 27", "col": "w", "cp": 472, "res": "D", "opp": "josep_llado", "oppelo": "1307", "date": "2026-09-25", "move": 27, "opening": "Elephant Gambit", "played": "Rdd7", "best": "Rdd7"}, {"id": "w_x7nXnXwG", "fen": "r3k2r/pp3ppp/4p1n1/3pP3/PP1n4/2N1B3/5PPP/R4RK1 b kq - 1 17", "col": "b", "cp": 252, "res": "L", "opp": "eanaasss", "oppelo": "1186", "date": "2026-09-25", "move": 17, "opening": "Caro-Kann Defense", "played": "Nf5", "best": "Nc2"}, {"id": "w_8vVGYgVd", "fen": "2kr1bnr/pb2pp2/1p1p3p/n1pP4/4P1q1/2N1BNP1/PPP2PB1/R2QR1K1 w - - 2 13", "col": "w", "cp": 334, "res": "W", "opp": "Lestr2000", "oppelo": "1199", "date": "2026-09-25", "move": 13, "opening": "Owen Defense", "played": "Nh2", "best": "Nb5"}, {"id": "w_duGfToHx", "fen": "r3kb1r/1p3pp1/p2qpn1p/3p1b2/3P4/2N2B2/PPP1Q1PP/R1B1R1K1 b kq - 1 14", "col": "b", "cp": 276, "res": "L", "opp": "dipblu23", "oppelo": "1210", "date": "2026-09-25", "move": 14, "opening": "Caro-Kann Defense: Apocalypse Attack", "played": "Be7", "best": "Rc8"}, {"id": "w_Z7o0zQDD", "fen": "rn1qkbnr/pp2pppp/2p5/4N3/4b3/3P4/PPP2PPP/R1BQKB1R b KQkq - 1 6", "col": "b", "cp": 443, "res": "W", "opp": "MaryamRebai", "oppelo": "1196", "date": "2026-09-25", "move": 6, "opening": "Caro-Kann Defense: Two Knights Attack", "played": "Bg6", "best": "Qa5+"}, {"id": "w_qttMoid5", "fen": "rn1qk1nr/1bp1ppbp/pp4p1/8/2BP4/2N2N2/PPP2PPP/R1BQR1K1 w kq - 0 9", "col": "w", "cp": 466, "res": "L", "opp": "Nasser_Augusto", "oppelo": "1250", "date": "2026-10-17", "move": 9, "opening": "Scandinavian Defense: Valencian Variation", "played": "Bg5", "best": "Ng5"}, {"id": "w_VNo4ewZO", "fen": "r3k1nr/5ppp/p3p3/3pPb2/1q3B2/2N5/1PP2PPP/1R1QK2R b Kkq - 1 15", "col": "b", "cp": 465, "res": "L", "opp": "Observant50", "oppelo": "1440", "date": "2026-10-17", "move": 15, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Ne7", "best": "Qxf4"}, {"id": "w_P4kr5bZt", "fen": "r5k1/1p1b2pp/2pPp3/2Pr4/1p2B3/4p3/P3K1PP/3R3R b - - 1 23", "col": "b", "cp": 327, "res": "L", "opp": "tallliiingg", "oppelo": "1395", "date": "2026-10-17", "move": 23, "opening": "Caro-Kann Defense: Endgame Variation", "played": "Rxc5", "best": "Rxa2+"}, {"id": "w_Tc8Z4SZG", "fen": "rn1qkbnr/pp2pppp/2p5/6N1/4b3/3B4/PPP2PPP/R1BQ1RK1 b kq - 1 8", "col": "b", "cp": 443, "res": "L", "opp": "ZoroHD", "oppelo": "1336", "date": "2026-10-16", "move": 8, "opening": "Caro-Kann Defense: Classical Variation", "played": "Bxd3", "best": "Bxd3"}, {"id": "w_Lv9RnMYk", "fen": "r1bqr1k1/ppp1bppp/2np1n2/4p1N1/2B1P3/P2P3P/1PP2PP1/RNBQK2R w KQ - 1 8", "col": "w", "cp": 547, "res": "L", "opp": "Piet2017", "oppelo": "1284", "date": "2026-10-05", "move": 8, "opening": "Italian Game: Hungarian Defense", "played": "Bxf7+", "best": "Nxf7"}, {"id": "w_xtdRvO3w", "fen": "r3k2r/p4pp1/2n2nbp/1p2N3/Bq1p2P1/1N1P3P/1PP2P2/R2Q1K1R b kq - 0 20", "col": "b", "cp": 324, "res": "L", "opp": "arturrusakk", "oppelo": "1280", "date": "2026-10-04", "move": 20, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "Nxe5", "best": "Nxe5"}, {"id": "w_xQACkZ8s", "fen": "r1b1k2r/1pppqpp1/p6p/n1bP4/4n1N1/3B4/PPP2PPP/RNBQ1RK1 w kq - 0 10", "col": "w", "cp": 492, "res": "L", "opp": "atalib22", "oppelo": "1286", "date": "2026-10-03", "move": 10, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "Re1", "best": "Bxe4"}, {"id": "w_V5bUf31p", "fen": "rnbqk1nr/pppp1ppp/8/4p3/2B1P3/5N2/PPPP1bPP/RNBQK2R w KQkq - 0 4", "col": "w", "cp": 397, "res": "L", "opp": "Chimpancy", "oppelo": "1254", "date": "2026-10-02", "move": 4, "opening": "King's Pawn Game: Busch-Gass Gambit", "played": "Kxf2", "best": "Kxf2"}, {"id": "w_V6Ka6TNs", "fen": "r1b1k1nr/2qp3p/p5p1/1p2bp2/1P6/2PB1Q2/P2B1PP1/R2N1R1K w kq - 0 18", "col": "w", "cp": 345, "res": "L", "opp": "naveenchalimeti", "oppelo": "1275", "date": "2026-10-02", "move": 18, "opening": "French Defense: Knight Variation", "played": "Qxa8", "best": "Qxa8"}, {"id": "w_cqVcHhAY", "fen": "r3k2r/p4ppp/1p2p1n1/2bp4/N7/4B3/PPP2PPP/R4RK1 b kq - 3 16", "col": "b", "cp": 324, "res": "L", "opp": "anwer1983", "oppelo": "1188", "date": "2026-09-29", "move": 16, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Bxe3", "best": "Bxe3"}, {"id": "w_KkOZT2Su", "fen": "2r1k1nr/5pp1/p3p1b1/1q1pP1Pp/1QpP1P1P/5N2/PP1N4/R1B2RK1 w k - 1 19", "col": "w", "cp": 316, "res": "L", "opp": "Luth_1987", "oppelo": "1287", "date": "2026-09-27", "move": 19, "opening": "Caro-Kann Defense: Advance Variation, Bayonet Attack", "played": "Qxb5+", "best": "Qc3"}, {"id": "w_BTOs5bRc", "fen": "2r2rk1/3b1p1p/2n3p1/ppp4N/8/2PP2Q1/qP1B2PP/2K1R2R b - - 1 21", "col": "b", "cp": 514, "res": "L", "opp": "getdrpankaj", "oppelo": "1165", "date": "2026-09-27", "move": 21, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "Be6", "best": "Qa1+"}, {"id": "w_cQ3pCrhg", "fen": "rnbqkb1r/2p1n3/p2p1p2/1p1Pp1pp/4P3/P1N2N1P/1PP1BPP1/R1BQ1RK1 w kq - 0 11", "col": "w", "cp": 464, "res": "L", "opp": "IvanV2025", "oppelo": "1256", "date": "2026-09-27", "move": 11, "opening": "Italian Game", "played": "b4", "best": "Nxg5"}, {"id": "w_EhkF9zdb", "fen": "rn1qkb1r/pp3ppp/4pn2/3pP3/2Pp2b1/2NB1N2/PP3PPP/R1BQK2R b KQkq - 0 8", "col": "b", "cp": 304, "res": "L", "opp": "komet44", "oppelo": "1193", "date": "2026-09-25", "move": 8, "opening": "Slav Defense: Quiet Variation, Pin Defense", "played": "dxc3", "best": "Nfd7"}, {"id": "we_5VXj1dJt", "fen": "4R3/1k2bpr1/4p3/3pP3/2pP4/1nP2PP1/3B2K1/8 b - - 6 35", "col": "b", "cp": 502, "res": "W", "opp": "shourypadaval", "oppelo": "1306", "date": "2026-10-19", "move": 35, "opening": "Caro-Kann Defense: Advance Variation", "played": "Ba3", "best": "Nxd2", "eg": 1}, {"id": "we_GjcI0L6r", "fen": "r2r2k1/5ppp/p7/Rp6/6P1/2nN3R/2PK1PP1/8 b - - 1 22", "col": "b", "cp": 213, "res": "W", "opp": "JackMakita", "oppelo": "1307", "date": "2026-10-18", "move": 22, "opening": "Caro-Kann Defense", "played": "Ne4+", "best": "Nd5", "eg": 1}, {"id": "we_X4kvtbQl", "fen": "2r2rk1/6p1/p1n1p2p/1p1pp3/1P1P4/P5PP/4N1P1/2R1R1K1 b - - 0 23", "col": "b", "cp": 457, "res": "W", "opp": "tomchzz", "oppelo": "1357", "date": "2026-10-18", "move": 23, "opening": "Caro-Kann Defense: Advance Variation", "played": "exd4", "best": "Nxd4", "eg": 1}, {"id": "we_wsl6mJGC", "fen": "8/8/5k1p/ppp5/5K2/2Pr2P1/P1P4P/2R5 w - - 1 31", "col": "w", "cp": 709, "res": "L", "opp": "sebaspro14", "oppelo": "1298", "date": "2026-10-18", "move": 31, "opening": "Philidor Defense: Morphy Gambit", "played": "Ke4", "best": "cxd3", "eg": 1}, {"id": "we_kXElwROn", "fen": "r1r3k1/5p2/p3p2p/Pb1p2p1/8/4BP1P/5P2/R3R1K1 b - - 0 37", "col": "b", "cp": 446, "res": "L", "opp": "Reyansh_2016", "oppelo": "1341", "date": "2026-10-17", "move": 37, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Kg7", "best": "e5", "eg": 1}, {"id": "we_VNo4ewZO", "fen": "6k1/5ppp/p3p1n1/3pP3/bP6/5PB1/N1R3PP/6K1 b - - 0 33", "col": "b", "cp": 236, "res": "L", "opp": "Observant50", "oppelo": "1440", "date": "2026-10-17", "move": 33, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Bxc2", "best": "Bxc2", "eg": 1}, {"id": "we_68w3dc9r", "fen": "8/ppp4p/8/4kp2/6PP/4KP2/P1P5/8 w - - 0 32", "col": "w", "cp": 403, "res": "L", "opp": "liumiaolin1", "oppelo": "1245", "date": "2026-10-17", "move": 32, "opening": "Scotch Game: Scotch Gambit, Dubois Réti Defense", "played": "a4", "best": "f4+", "eg": 1}, {"id": "we_P4kr5bZt", "fen": "r5k1/1p1b2pp/2pPp3/p1Pr4/1P6/3Bp3/P3K1PP/3R3R b - - 3 22", "col": "b", "cp": 301, "res": "L", "opp": "tallliiingg", "oppelo": "1395", "date": "2026-10-17", "move": 22, "opening": "Caro-Kann Defense: Endgame Offer", "played": "axb4", "best": "axb4", "eg": 1}, {"id": "we_q5DWrh8I", "fen": "2r3k1/4b1pb/p3pp1p/1p6/7N/P3P2P/BP4P1/3R2K1 b - - 0 26", "col": "b", "cp": 201, "res": "L", "opp": "yurish1964", "oppelo": "1298", "date": "2026-10-17", "move": 26, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "Kf7", "best": "Kf7", "eg": 1}, {"id": "we_QtzPSWHy", "fen": "2r5/8/2q1pkpp/3pN3/P2P3P/8/2R2PPK/8 w - - 0 36", "col": "w", "cp": 627, "res": "W", "opp": "BVKnights11", "oppelo": "1367", "date": "2026-10-16", "move": 36, "opening": "French Defense: Advance Variation", "played": "Rxc6", "best": "Rxc6", "eg": 1}, {"id": "we_vhtQukzC", "fen": "2r3k1/4ppbp/p2n2p1/P1B5/2P5/4NPPP/5P2/1R4K1 b - - 4 22", "col": "b", "cp": 442, "res": "L", "opp": "Kampmarsvin", "oppelo": "1316", "date": "2026-10-15", "move": 22, "opening": "King's Indian Defense: Fianchetto Variation", "played": "h6", "best": "Rxc5", "eg": 1}, {"id": "we_t1ILQkfE", "fen": "2r3k1/pp1r2pp/4p3/1p3p1b/1P1P1P2/P3B2P/3R1RP1/6K1 b - - 0 26", "col": "b", "cp": 518, "res": "W", "opp": "karlospecht", "oppelo": "1428", "date": "2026-10-15", "move": 26, "opening": "Caro-Kann Defense: Classical Variation", "played": "h6", "best": "Rc3", "eg": 1}, {"id": "we_eKyb8Xdc", "fen": "4n3/pp1k4/2pn4/6p1/5r2/7K/PP1R2PP/3R4 b - - 1 28", "col": "b", "cp": 296, "res": "D", "opp": "Ghost5337", "oppelo": "1285", "date": "2026-10-13", "move": 28, "opening": "Caro-Kann Defense: Classical Variation", "played": "Kc7", "best": "Rh4+", "eg": 1}, {"id": "we_oHhbVP18", "fen": "3r4/p3k3/2p2ppn/2N1p3/3p4/1PP3P1/PK2RP1r/3R4 b - - 0 24", "col": "b", "cp": 494, "res": "W", "opp": "Pietrix07", "oppelo": "1379", "date": "2026-10-13", "move": 24, "opening": "Caro-Kann Defense: Advance Variation", "played": "dxc3+", "best": "dxc3+", "eg": 1}, {"id": "we_levb7y0i", "fen": "2r5/6Rp/2nPkp2/4p3/3n4/P1R2P2/2P2P1P/6K1 b - - 0 31", "col": "b", "cp": 551, "res": "W", "opp": "leon_nog", "oppelo": "1298", "date": "2026-10-12", "move": 31, "opening": "Caro-Kann Defense", "played": "Rh8", "best": "Ne2+", "eg": 1}, {"id": "we_Fbw1eSgO", "fen": "8/1b6/p2k4/1p1n4/3BR1n1/1KP3P1/1P4r1/8 b - - 1 40", "col": "b", "cp": 540, "res": "L", "opp": "sershev", "oppelo": "1348", "date": "2026-10-11", "move": 40, "opening": "Caro-Kann Defense", "played": "Rxg3", "best": "Ngf6", "eg": 1}, {"id": "we_Xco2vVyR", "fen": "6k1/1p3pp1/4p2p/3pP3/1r3P2/1P4P1/P2K3P/2R5 w - - 0 29", "col": "w", "cp": 234, "res": "W", "opp": "ego_189", "oppelo": "1361", "date": "2026-10-04", "move": 29, "opening": "French Defense: Advance Variation, Nimzowitsch System", "played": "Kd3", "best": "Rc8+", "eg": 1}, {"id": "we_zWQGTMry", "fen": "4r1k1/2p2pp1/p6p/n1P5/P3p1PN/R6P/B4P2/3b2K1 b - - 0 26", "col": "b", "cp": 250, "res": "W", "opp": "FrankChess86", "oppelo": "1274", "date": "2026-10-03", "move": 26, "opening": "Ruy Lopez: Morphy Defense, Caro Variation", "played": "Nb7", "best": "Rd8", "eg": 1}, {"id": "we_8bQzP5ZE", "fen": "1k6/ppp1r1p1/3b1n1p/4p3/2P5/1B3N1P/PP2KPP1/3R4 w - - 1 22", "col": "w", "cp": 467, "res": "W", "opp": "michaelmaue", "oppelo": "1294", "date": "2026-10-02", "move": 22, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "a3", "best": "c5", "eg": 1}, {"id": "we_qMNke5Ie", "fen": "6k1/p4pp1/7p/8/2p5/7P/P3K1P1/R1B4r w - - 2 31", "col": "w", "cp": 437, "res": "W", "opp": "mildchess04", "oppelo": "1127", "date": "2026-10-02", "move": 31, "opening": "Italian Game: Giuoco Pianissimo, Normal", "played": "Kd2", "best": "Bb2", "eg": 1}, {"id": "we_Nm2eWY8h", "fen": "rn4k1/p2r1p2/2p1pp1p/1p2N3/3P4/1P5P/P4PP1/3R1RK1 b - - 0 20", "col": "b", "cp": 473, "res": "W", "opp": "DrLee07", "oppelo": "1307", "date": "2026-10-02", "move": 20, "opening": "Caro-Kann Defense: Classical Variation", "played": "fxe5", "best": "fxe5", "eg": 1}, {"id": "we_knPolOuD", "fen": "3r2k1/p2B1pp1/1p5p/2p5/8/1N3P1P/PP3P2/3Rr1K1 w - - 0 23", "col": "w", "cp": 336, "res": "W", "opp": "Feliziano", "oppelo": "1268", "date": "2026-10-01", "move": 23, "opening": "Italian Game: Giuoco Pianissimo, Normal", "played": "Rxe1", "best": "Rxe1", "eg": 1}, {"id": "we_VBz089yv", "fen": "2r5/1k1r4/1pnp1p2/4p3/2P1P2R/1PN2P2/P4P2/1K1R4 w - - 1 29", "col": "w", "cp": 449, "res": "W", "opp": "Samir_ALJENF4WI", "oppelo": "1302", "date": "2026-09-30", "move": 29, "opening": "Italian Game: Paris Defense", "played": "Nd5", "best": "Nb5", "eg": 1}, {"id": "we_JCsm6Rg8", "fen": "8/4pp1k/1p3bpp/p7/3q4/1P1N3P/P3Q1P1/5K2 b - - 0 31", "col": "b", "cp": 514, "res": "D", "opp": "RookAndRoll_182", "oppelo": "1135", "date": "2026-09-30", "move": 31, "opening": "Indian Defense: Accelerated London System", "played": "Qa1+", "best": "Qa1+", "eg": 1}, {"id": "we_k3wt75O0", "fen": "4r1k1/pp3ppp/8/2p5/3b4/B4P1P/PP3P2/RN3K2 w - - 0 21", "col": "w", "cp": 392, "res": "W", "opp": "Dekindtchess", "oppelo": "1201", "date": "2026-09-29", "move": 21, "opening": "Italian Game: Giuoco Pianissimo, Normal", "played": "Nc3", "best": "Nc3", "eg": 1}, {"id": "we_Lr8Myxlj", "fen": "5R2/ppk4p/4pp2/8/P2q4/5P1P/6P1/7K b - - 2 47", "col": "b", "cp": 615, "res": "W", "opp": "Aparajita67", "oppelo": "1170", "date": "2026-09-29", "move": 47, "opening": "Caro-Kann Defense", "played": "Qxa4", "best": "Qxa4", "eg": 1}, {"id": "we_TQ4kBqP6", "fen": "6k1/ppp2pp1/3p3p/5P1n/7Q/1Pq2P1P/P1P2P2/4R1K1 w - - 0 25", "col": "w", "cp": 553, "res": "D", "opp": "adambc", "oppelo": "1207", "date": "2026-09-29", "move": 25, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "Kf1", "best": "Re8+", "eg": 1}, {"id": "we_cqVcHhAY", "fen": "r3k2r/p4ppp/1p2p1n1/3p4/N7/4P3/PPP3PP/R4RK1 b kq - 0 17", "col": "b", "cp": 326, "res": "L", "opp": "anwer1983", "oppelo": "1188", "date": "2026-09-29", "move": 17, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "O-O-O", "best": "Ne5", "eg": 1}, {"id": "we_jnnCy9cG", "fen": "8/p7/4p2p/4k3/4p3/8/PPr2P2/1R3K2 b - - 7 34", "col": "b", "cp": 269, "res": "W", "opp": "teoluma", "oppelo": "1231", "date": "2026-09-28", "move": 34, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "a5", "best": "h5", "eg": 1}, {"id": "we_vd6cCPll", "fen": "r7/pb1pk3/2p3K1/7p/4P3/1pNB2P1/2P5/R7 w - - 0 31", "col": "w", "cp": 332, "res": "D", "opp": "WermterWx", "oppelo": "1300", "date": "2026-09-28", "move": 31, "opening": "Italian Game: Anti-Fried Liver Defense", "played": "cxb3", "best": "Kxh5", "eg": 1}, {"id": "we_LpKBY8Ue", "fen": "r1b2rk1/p4ppp/2p1p3/3p4/8/3P1P2/PPP2P2/RN3R1K b - - 0 18", "col": "b", "cp": 248, "res": "D", "opp": "Leleuprimitivo", "oppelo": "1267", "date": "2026-09-28", "move": 18, "opening": "Caro-Kann Defense: Hillbilly Attack", "played": "Re8", "best": "Rb8", "eg": 1}, {"id": "we_z9KYCfc0", "fen": "3R4/5pk1/2b2r1p/6p1/1B6/P4PP1/5RKP/r7 w - - 2 32", "col": "w", "cp": 380, "res": "L", "opp": "danilaagl", "oppelo": "1206", "date": "2026-09-28", "move": 32, "opening": "French Defense: Mediterranean Defense", "played": "Rc8", "best": "Bc3", "eg": 1}, {"id": "we_2aqQjg8e", "fen": "8/p5p1/8/2kp2Nr/P1P5/3K4/8/2R3R1 w - - 2 38", "col": "w", "cp": 672, "res": "W", "opp": "anlesh", "oppelo": "1101", "date": "2026-09-28", "move": 38, "opening": "Caro-Kann Defense: Advance Variation, Tal Variation", "played": "cxd5+", "best": "cxd5+", "eg": 1}, {"id": "we_zFHNlR8Q", "fen": "r5k1/pp3ppp/8/nP2rp2/8/P1N4P/5PP1/R4RK1 b - - 0 20", "col": "b", "cp": 270, "res": "W", "opp": "Tjoyfm", "oppelo": "1153", "date": "2026-09-27", "move": 20, "opening": "Caro-Kann Defense: Advance Variation", "played": "h5", "best": "Rc5", "eg": 1}, {"id": "we_cQ3pCrhg", "fen": "8/3r4/3p1b2/1k4nN/pPp1P1PK/P7/2R5/8 w - - 0 55", "col": "w", "cp": 330, "res": "L", "opp": "IvanV2025", "oppelo": "1256", "date": "2026-09-27", "move": 55, "opening": "Italian Game", "played": "Nxf6", "best": "Nxf6", "eg": 1}, {"id": "we_a0hMFxdQ", "fen": "2kr4/pp5p/4p3/P1bp4/b7/5PB1/3N3P/R3K3 w - - 0 26", "col": "w", "cp": 286, "res": "L", "opp": "Marc57700", "oppelo": "1150", "date": "2026-09-27", "move": 26, "opening": "French Defense: Mediterranean Defense", "played": "Rxa4", "best": "Rxa4", "eg": 1}, {"id": "we_yC4dlEhj", "fen": "5k2/ppp2p2/3r4/8/8/2N1P3/PPP4r/R2KR3 w - - 5 28", "col": "w", "cp": 248, "res": "D", "opp": "Yabott", "oppelo": "1317", "date": "2026-09-27", "move": 28, "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening", "played": "Kc1", "best": "Kc1", "eg": 1}, {"id": "we_4iVqzrrV", "fen": "r3r3/pp1kbppp/5p2/8/2P5/8/P2B1PPP/R3R1K1 b - - 2 17", "col": "b", "cp": 230, "res": "L", "opp": "InvictusNavarchus", "oppelo": "1243", "date": "2026-09-27", "move": 17, "opening": "Caro-Kann Defense: Exchange Variation", "played": "Kc6", "best": "Kc6", "eg": 1}, {"id": "wh_Z8r2K5VL", "fen": "2kr1r2/ppp5/4p2p/3nP1p1/5P2/2Pp1KP1/PP1N3P/R3R3 w - - 0 21", "col": "w", "cp": -55, "res": "L", "goal": "draw", "eg": 1, "opp": "amin5253", "oppelo": "1448", "date": "2026-10-19", "move": 21, "opening": "Scotch Game: Scotch Gambit", "played": "Ke4", "best": "Rf1"}, {"id": "wh_kXElwROn", "fen": "k1r3r1/7R/p7/Pb1RB3/5P2/8/5P1K/8 b - - 0 56", "col": "b", "cp": -140, "res": "L", "goal": "draw", "eg": 1, "opp": "Reyansh_2016", "oppelo": "1341", "date": "2026-10-17", "move": 56, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Rh8", "best": "Bc6"}, {"id": "wh_68w3dc9r", "fen": "8/ppp4p/5p2/8/6PP/2k2P2/P1Pr4/2R1K3 w - - 0 28", "col": "w", "cp": -38, "res": "L", "goal": "draw", "eg": 1, "opp": "liumiaolin1", "oppelo": "1245", "date": "2026-10-17", "move": 28, "opening": "Scotch Game: Scotch Gambit, Dubois Réti Defense", "played": "Rd1", "best": "Rd1"}, {"id": "wh_E1mTqzlY", "fen": "3r4/4k1bp/p2Np1p1/1pp2p2/5B2/2P1PP2/PP4KP/3R4 b - - 0 24", "col": "b", "cp": -50, "res": "L", "goal": "draw", "eg": 1, "opp": "vanshking01", "oppelo": "1388", "date": "2026-10-16", "move": 24, "opening": "Indian Defense: Accelerated London System", "played": "g5", "best": "h6"}, {"id": "wh_UXXkG9jP", "fen": "2r3k1/p4pp1/1p2p2p/3n4/3PQ3/P6P/1P3PP1/2N3K1 b - - 0 25", "col": "b", "cp": -75, "res": "L", "goal": "draw", "eg": 1, "opp": "Anna_Korotina", "oppelo": "1317", "date": "2026-10-06", "move": 25, "opening": "Caro-Kann Defense: Exchange Variation", "played": "Rxc1+", "best": "Rxc1+"}, {"id": "wh_yZ32USAp", "fen": "r3r1k1/2p2p1p/2p2p2/p2b4/4p3/1PN5/P4PPP/R3R2K w - - 0 22", "col": "w", "cp": -116, "res": "L", "goal": "draw", "eg": 1, "opp": "Danil301084", "oppelo": "1222", "date": "2026-10-02", "move": 22, "opening": "Italian Game: Giuoco Pianissimo, Normal", "played": "Rad1", "best": "Rad1"}, {"id": "wh_3KjxDRbp", "fen": "1n6/2k1b3/1p2r3/pPp5/P1P1pp1p/3R1P1P/2N2BP1/6K1 w - - 0 36", "col": "w", "cp": -77, "res": "L", "goal": "draw", "eg": 1, "opp": "xuzhikai", "oppelo": "1245", "date": "2026-09-30", "move": 36, "opening": "Philidor Defense", "played": "fxe4", "best": "Rd5"}, {"id": "wh_U2OUmioe", "fen": "7r/3k4/R6p/6p1/2r2p2/5K1P/2P1RPP1/8 b - - 2 40", "col": "b", "cp": -104, "res": "L", "goal": "draw", "eg": 1, "opp": "Spartano91075", "oppelo": "1203", "date": "2026-09-27", "move": 40, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Rhc8", "best": "h5"}, {"id": "wh_4iVqzrrV", "fen": "1r2r3/4bp1p/p1k2p2/1P4p1/2P3P1/7P/3B1PK1/R3R3 b - - 0 22", "col": "b", "cp": -117, "res": "L", "goal": "draw", "eg": 1, "opp": "InvictusNavarchus", "oppelo": "1243", "date": "2026-09-27", "move": 22, "opening": "Caro-Kann Defense: Exchange Variation", "played": "axb5", "best": "axb5"}, {"id": "wh_8JEv0Id0", "fen": "8/r4rk1/4p2P/3p4/p1pP1BP1/3b2K1/PP3R2/2R5 b - - 0 40", "col": "b", "cp": -56, "res": "L", "goal": "draw", "eg": 1, "opp": "txusti", "oppelo": "1272", "date": "2026-09-26", "move": 40, "opening": "Caro-Kann Defense: Advance Variation, Short Variation", "played": "Kh7", "best": "Kg6"}, {"id": "pc_T1EnO", "fen": "8/p1qn1p1k/2p2n2/1p1p2QP/3P4/P4P2/1PP2P2/1K2R3 b - - 0 25", "col": "w", "cp": 202, "res": "W", "opp": "Lichess", "oppelo": "1912", "date": "", "move": 25, "opening": "", "played": "", "best": "Qd6", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle T1EnO): you are <b>+2.0</b>. Convert it"}, {"id": "pc_yqREo", "fen": "3R1R2/pp2q1pk/7p/2p5/2b2P2/7P/P5PK/8 w - - 0 30", "col": "b", "cp": 435, "res": "W", "opp": "Lichess", "oppelo": "1627", "date": "", "move": 30, "opening": "", "played": "", "best": "Rde8", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle yqREo): you are <b>+4.3</b>. Convert it"}, {"id": "pc_dDMbs", "fen": "8/1R3ppk/7p/1p1pP3/2p5/Q1P1P2P/1pq2PP1/6K1 w - - 0 35", "col": "b", "cp": 428, "res": "W", "opp": "Lichess", "oppelo": "2051", "date": "", "move": 35, "opening": "", "played": "", "best": "Rxf7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle dDMbs): you are <b>+4.3</b>. Convert it"}, {"id": "pc_VNsQX", "fen": "8/5r2/8/1Pp1p1R1/2PbP3/1P5k/8/4K3 w - - 0 56", "col": "b", "cp": 267, "res": "W", "opp": "Lichess", "oppelo": "1715", "date": "", "move": 56, "opening": "", "played": "", "best": "Rg8", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle VNsQX): you are <b>+2.7</b>. Convert it"}, {"id": "pc_Aqbhf", "fen": "5k2/P3rp2/K3p1p1/3nP2p/P4P2/2p5/3B1RPP/8 b - - 4 41", "col": "w", "cp": 388, "res": "W", "opp": "Lichess", "oppelo": "1936", "date": "", "move": 41, "opening": "", "played": "", "best": "cxd2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle Aqbhf): you are <b>+3.9</b>. Convert it"}, {"id": "pc_b9WBG", "fen": "8/1q6/3p4/4pk1p/1P2n1p1/3QP1P1/PK2P2P/8 w - - 2 36", "col": "b", "cp": 292, "res": "W", "opp": "Lichess", "oppelo": "1529", "date": "", "move": 36, "opening": "", "played": "", "best": "b5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle b9WBG): you are <b>+2.9</b>. Convert it"}, {"id": "pc_4baCF", "fen": "6k1/5p1p/p4Qp1/8/8/6P1/3r1PKP/8 b - - 0 34", "col": "w", "cp": 400, "res": "W", "opp": "Lichess", "oppelo": "2373", "date": "", "move": 34, "opening": "", "played": "", "best": "a5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 4baCF): you are <b>+4.0</b>. Convert it"}, {"id": "pc_tcet8", "fen": "3r2k1/5ppp/2Q5/8/8/P2n3P/1P2q1PK/3R4 w - - 0 29", "col": "b", "cp": 313, "res": "W", "opp": "Lichess", "oppelo": "1557", "date": "", "move": 29, "opening": "", "played": "", "best": "Qf3", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle tcet8): you are <b>+3.1</b>. Convert it"}, {"id": "pc_p4gP2", "fen": "4R3/5n2/p4kb1/1p1B1pp1/8/2P5/PP1K2P1/8 b - - 0 35", "col": "w", "cp": 422, "res": "W", "opp": "Lichess", "oppelo": "1602", "date": "", "move": 35, "opening": "", "played": "", "best": "f4", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle p4gP2): you are <b>+4.2</b>. Convert it"}, {"id": "pc_W3alX", "fen": "r6k/p1p2p1p/1p2p3/4P3/1PP4R/P4r2/2Q5/7K b - - 0 30", "col": "w", "cp": 410, "res": "W", "opp": "Lichess", "oppelo": "2037", "date": "", "move": 30, "opening": "", "played": "", "best": "Rf1+", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle W3alX): you are <b>+4.1</b>. Convert it"}, {"id": "pc_S7D5g", "fen": "6k1/3B1p2/1P4pp/2p5/3pr3/7P/6P1/5R1K b - - 0 31", "col": "w", "cp": 262, "res": "W", "opp": "Lichess", "oppelo": "2211", "date": "", "move": 31, "opening": "", "played": "", "best": "d3", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle S7D5g): you are <b>+2.6</b>. Convert it"}, {"id": "pc_pTBjJ", "fen": "8/1k6/1pp5/p1pP4/4Q3/6RK/3q3P/8 b - - 0 39", "col": "w", "cp": 252, "res": "W", "opp": "Lichess", "oppelo": "1518", "date": "", "move": 39, "opening": "", "played": "", "best": "cxd5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle pTBjJ): you are <b>+2.5</b>. Convert it"}, {"id": "pc_Bt4j9", "fen": "Q7/8/p3bp1p/1p2k3/3qp3/7P/PP3PP1/4R1K1 b - - 0 34", "col": "w", "cp": 467, "res": "W", "opp": "Lichess", "oppelo": "1711", "date": "", "move": 34, "opening": "", "played": "", "best": "Bxa2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle Bt4j9): you are <b>+4.7</b>. Convert it"}, {"id": "pc_zZxlA", "fen": "8/6pk/3Nrp2/3p3p/7P/5PP1/1P1K4/8 w - - 0 42", "col": "b", "cp": 328, "res": "W", "opp": "Lichess", "oppelo": "1513", "date": "", "move": 42, "opening": "", "played": "", "best": "Nf5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle zZxlA): you are <b>+3.3</b>. Convert it"}, {"id": "pc_hx1sZ", "fen": "4r3/ppp2k1Q/1q4p1/6P1/r7/2P5/P1P4P/K5R1 b - - 1 33", "col": "w", "cp": 498, "res": "W", "opp": "Lichess", "oppelo": "2564", "date": "", "move": 33, "opening": "", "played": "", "best": "Ke6", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle hx1sZ): you are <b>+5.0</b>. Convert it"}, {"id": "pc_AYUjt", "fen": "8/5pkp/p2b4/Pb3p2/8/6P1/5P1P/2R3K1 w - - 0 33", "col": "b", "cp": 305, "res": "W", "opp": "Lichess", "oppelo": "2218", "date": "", "move": 33, "opening": "", "played": "", "best": "Rb1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle AYUjt): you are <b>+3.0</b>. Convert it"}, {"id": "pc_kxkDS", "fen": "5Q2/ppp4k/6pp/5b2/2P4P/8/PP4PK/3r4 b - - 0 27", "col": "w", "cp": 374, "res": "W", "opp": "Lichess", "oppelo": "1951", "date": "", "move": 27, "opening": "", "played": "", "best": "Rd7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle kxkDS): you are <b>+3.7</b>. Convert it"}, {"id": "pc_VDyva", "fen": "8/p1p1qpk1/1p4p1/7p/1PP1p3/PQ5P/5KP1/4R3 b - - 0 31", "col": "w", "cp": 452, "res": "W", "opp": "Lichess", "oppelo": "2092", "date": "", "move": 31, "opening": "", "played": "", "best": "f5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle VDyva): you are <b>+4.5</b>. Convert it"}, {"id": "pc_PARLs", "fen": "1r6/1PR2pp1/7p/3k4/1P2p1PP/8/3K4/8 b - - 0 35", "col": "w", "cp": 482, "res": "W", "opp": "Lichess", "oppelo": "1640", "date": "", "move": 35, "opening": "", "played": "", "best": "f6", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle PARLs): you are <b>+4.8</b>. Convert it"}, {"id": "pc_jyicY", "fen": "8/1R4pp/p3kp2/P3p3/8/2b3P1/5P1P/6K1 b - - 0 33", "col": "w", "cp": 352, "res": "W", "opp": "Lichess", "oppelo": "1614", "date": "", "move": 33, "opening": "", "played": "", "best": "Kf5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle jyicY): you are <b>+3.5</b>. Convert it"}, {"id": "pc_LdDfu", "fen": "5B2/p4Qpk/1p2p2p/3bq3/8/P6P/6PK/8 w - - 0 40", "col": "b", "cp": 248, "res": "W", "opp": "Lichess", "oppelo": "1561", "date": "", "move": 40, "opening": "", "played": "", "best": "Kg1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle LdDfu): you are <b>+2.5</b>. Convert it"}, {"id": "pc_eIjOM", "fen": "8/5ppk/p6p/8/8/1Nn1P3/PP1Q1PPP/1q4K1 w - - 3 35", "col": "b", "cp": 321, "res": "W", "opp": "Lichess", "oppelo": "1934", "date": "", "move": 35, "opening": "", "played": "", "best": "Nc1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle eIjOM): you are <b>+3.2</b>. Convert it"}, {"id": "pc_6uzAK", "fen": "R7/2k3p1/2p2p1p/4pP2/1b1pP1PP/8/3N1K2/8 b - - 0 39", "col": "w", "cp": 358, "res": "W", "opp": "Lichess", "oppelo": "1871", "date": "", "move": 39, "opening": "", "played": "", "best": "Bxd2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 6uzAK): you are <b>+3.6</b>. Convert it"}, {"id": "pc_yTxCi", "fen": "1r5k/6p1/6Pp/2ppPn2/p7/P7/K2R2P1/8 w - - 0 42", "col": "b", "cp": 464, "res": "W", "opp": "Lichess", "oppelo": "2218", "date": "", "move": 42, "opening": "", "played": "", "best": "Rxd5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle yTxCi): you are <b>+4.6</b>. Convert it"}, {"id": "pc_LEoSM", "fen": "r7/5pkp/6p1/1R4B1/2PP3P/4PP2/p5P1/6K1 w - - 0 41", "col": "b", "cp": 405, "res": "W", "opp": "Lichess", "oppelo": "1630", "date": "", "move": 41, "opening": "", "played": "", "best": "Rb6", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle LEoSM): you are <b>+4.0</b>. Convert it"}, {"id": "pc_RjhKL", "fen": "5k2/5pp1/p7/4P1Q1/8/6P1/PqB2P1P/4r1K1 w - - 0 29", "col": "b", "cp": 288, "res": "W", "opp": "Lichess", "oppelo": "2394", "date": "", "move": 29, "opening": "", "played": "", "best": "Kg2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle RjhKL): you are <b>+2.9</b>. Convert it"}, {"id": "pc_UbhUl", "fen": "5B2/5p1p/1R4P1/p7/3pR3/3q1k2/7P/1K6 w - - 0 39", "col": "b", "cp": 289, "res": "W", "opp": "Lichess", "oppelo": "1573", "date": "", "move": 39, "opening": "", "played": "", "best": "Ka1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle UbhUl): you are <b>+2.9</b>. Convert it"}, {"id": "pc_4keXv", "fen": "8/1R6/6p1/6k1/1P1b4/5P2/4r2R/7K b - - 2 33", "col": "w", "cp": 388, "res": "W", "opp": "Lichess", "oppelo": "1604", "date": "", "move": 33, "opening": "", "played": "", "best": "Re1+", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 4keXv): you are <b>+3.9</b>. Convert it"}, {"id": "pc_aez9Q", "fen": "2Q5/pr4k1/6p1/1p3p1p/7P/2PBr3/1P4P1/1K6 b - - 0 36", "col": "w", "cp": 426, "res": "W", "opp": "Lichess", "oppelo": "1627", "date": "", "move": 36, "opening": "", "played": "", "best": "Ree7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle aez9Q): you are <b>+4.3</b>. Convert it"}, {"id": "pc_hngLc", "fen": "5b2/8/6pp/Q3kp2/1p3n2/7P/5PP1/7K b - - 0 44", "col": "w", "cp": 261, "res": "W", "opp": "Lichess", "oppelo": "1905", "date": "", "move": 44, "opening": "", "played": "", "best": "Nd5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle hngLc): you are <b>+2.6</b>. Convert it"}, {"id": "pc_Zk68M", "fen": "8/8/5k2/R4p1p/1p5P/1P2P1P1/P1r1bPK1/8 w - - 0 37", "col": "b", "cp": 279, "res": "W", "opp": "Lichess", "oppelo": "1683", "date": "", "move": 37, "opening": "", "played": "", "best": "a3", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle Zk68M): you are <b>+2.8</b>. Convert it"}, {"id": "pc_AMVJw", "fen": "r5k1/p4p2/1p6/n3Q3/8/P4p2/1P3PPP/6K1 b - - 0 28", "col": "w", "cp": 492, "res": "W", "opp": "Lichess", "oppelo": "1655", "date": "", "move": 28, "opening": "", "played": "", "best": "Rc8", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle AMVJw): you are <b>+4.9</b>. Convert it"}, {"id": "pc_vY9zd", "fen": "8/3pr1kp/p4r2/2P2R2/8/5KP1/PB6/8 b - - 1 52", "col": "w", "cp": 493, "res": "W", "opp": "Lichess", "oppelo": "1680", "date": "", "move": 52, "opening": "", "played": "", "best": "Rf7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle vY9zd): you are <b>+4.9</b>. Convert it"}, {"id": "pc_PsX6Y", "fen": "8/2p2p1k/p2q2pp/8/P7/7P/5PP1/1n2Q2K w - - 0 32", "col": "b", "cp": 257, "res": "W", "opp": "Lichess", "oppelo": "1613", "date": "", "move": 32, "opening": "", "played": "", "best": "Qxb1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle PsX6Y): you are <b>+2.6</b>. Convert it"}, {"id": "pc_XBY8j", "fen": "3k4/8/8/1pp1R3/7P/3n1rP1/pK6/R7 w - - 4 45", "col": "b", "cp": 469, "res": "W", "opp": "Lichess", "oppelo": "1549", "date": "", "move": 45, "opening": "", "played": "", "best": "Kxa2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle XBY8j): you are <b>+4.7</b>. Convert it"}, {"id": "pc_9EFS6", "fen": "1r4k1/5ppp/8/1p6/1N2p3/7P/5PP1/3R2K1 b - - 0 30", "col": "w", "cp": 280, "res": "W", "opp": "Lichess", "oppelo": "1631", "date": "", "move": 30, "opening": "", "played": "", "best": "f5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 9EFS6): you are <b>+2.8</b>. Convert it"}, {"id": "pc_m8pRQ", "fen": "5k2/5p2/p3p1p1/1p1nP1P1/5P2/2PQ1R2/PPK3pP/4q3 w - - 0 35", "col": "b", "cp": 471, "res": "W", "opp": "Lichess", "oppelo": "2068", "date": "", "move": 35, "opening": "", "played": "", "best": "Rg3", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle m8pRQ): you are <b>+4.7</b>. Convert it"}, {"id": "pc_xqhZ4", "fen": "3R4/5p1k/5npp/8/1P3P2/5qP1/2Q4P/6K1 b - - 0 36", "col": "w", "cp": 268, "res": "W", "opp": "Lichess", "oppelo": "1617", "date": "", "move": 36, "opening": "", "played": "", "best": "Qe3+", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle xqhZ4): you are <b>+2.7</b>. Convert it"}, {"id": "pc_zBSp8", "fen": "8/1p2R3/2b4k/1p6/5P2/P1P1p1P1/1P6/4rBK1 w - - 4 45", "col": "b", "cp": 215, "res": "W", "opp": "Lichess", "oppelo": "2083", "date": "", "move": 45, "opening": "", "played": "", "best": "g4", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle zBSp8): you are <b>+2.1</b>. Convert it"}, {"id": "pc_pevdM", "fen": "7r/P3k1p1/3p1p2/2pPr3/2P2R2/P7/8/1R4K1 b - - 2 37", "col": "w", "cp": 469, "res": "W", "opp": "Lichess", "oppelo": "1891", "date": "", "move": 37, "opening": "", "played": "", "best": "Kf7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle pevdM): you are <b>+4.7</b>. Convert it"}, {"id": "pc_oL5Mb", "fen": "4Q3/5ppk/3b4/2p5/4p3/6PP/P4P1K/q7 w - - 0 30", "col": "b", "cp": 421, "res": "W", "opp": "Lichess", "oppelo": "1670", "date": "", "move": 30, "opening": "", "played": "", "best": "Qxe4+", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle oL5Mb): you are <b>+4.2</b>. Convert it"}, {"id": "pc_68Zf4", "fen": "4r2k/p5pp/5p2/3Q4/N7/1P5P/P1P1q3/6RK b - - 0 28", "col": "w", "cp": 236, "res": "W", "opp": "Lichess", "oppelo": "1694", "date": "", "move": 28, "opening": "", "played": "", "best": "Qxc2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 68Zf4): you are <b>+2.4</b>. Convert it"}, {"id": "pc_CjfbK", "fen": "2R5/BPp2kp1/4np1p/8/8/2r4P/6PK/8 b - - 0 43", "col": "w", "cp": 463, "res": "W", "opp": "Lichess", "oppelo": "1594", "date": "", "move": 43, "opening": "", "played": "", "best": "Rb3", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle CjfbK): you are <b>+4.6</b>. Convert it"}, {"id": "pc_IiB2q", "fen": "8/2PK4/6p1/5k1p/p2n3P/8/8/8 b - - 0 54", "col": "w", "cp": 495, "res": "W", "opp": "Lichess", "oppelo": "1599", "date": "", "move": 54, "opening": "", "played": "", "best": "Kg4", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle IiB2q): you are <b>+5.0</b>. Convert it"}, {"id": "pc_9KB0f", "fen": "8/1p3ppk/p1p4p/8/3B4/1P5P/P4PP1/6K1 b - - 0 27", "col": "w", "cp": 481, "res": "W", "opp": "Lichess", "oppelo": "1569", "date": "", "move": 27, "opening": "", "played": "", "best": "g5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 9KB0f): you are <b>+4.8</b>. Convert it"}, {"id": "pc_XuVVC", "fen": "r5k1/p7/2p1B2p/5ppP/8/8/5PP1/5K1R b - - 0 30", "col": "w", "cp": 405, "res": "W", "opp": "Lichess", "oppelo": "1778", "date": "", "move": 30, "opening": "", "played": "", "best": "Kg7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle XuVVC): you are <b>+4.0</b>. Convert it"}, {"id": "pc_ORPy0", "fen": "8/p2k1p2/1p4p1/7p/3q4/1P4PP/P4P2/2N2K1R w - - 0 29", "col": "b", "cp": 429, "res": "W", "opp": "Lichess", "oppelo": "1712", "date": "", "move": 29, "opening": "", "played": "", "best": "Kg2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle ORPy0): you are <b>+4.3</b>. Convert it"}, {"id": "pc_yAMgn", "fen": "8/2p1kpp1/b6p/R3p3/2B1P3/5P1P/6P1/6K1 b - - 0 29", "col": "w", "cp": 429, "res": "W", "opp": "Lichess", "oppelo": "1530", "date": "", "move": 29, "opening": "", "played": "", "best": "Bxc4", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle yAMgn): you are <b>+4.3</b>. Convert it"}, {"id": "pc_om4WP", "fen": "8/8/5k1p/1p3p2/1P2bK2/4P3/7P/5B2 b - - 1 36", "col": "w", "cp": 467, "res": "W", "opp": "Lichess", "oppelo": "1568", "date": "", "move": 36, "opening": "", "played": "", "best": "Bc6", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle om4WP): you are <b>+4.7</b>. Convert it"}, {"id": "pc_eivwF", "fen": "4r2k/1Q4pp/8/4p3/1p6/P5P1/5P1P/6K1 b - - 0 34", "col": "w", "cp": 439, "res": "W", "opp": "Lichess", "oppelo": "2043", "date": "", "move": 34, "opening": "", "played": "", "best": "bxa3", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle eivwF): you are <b>+4.4</b>. Convert it"}, {"id": "pc_RiN1F", "fen": "8/5p1k/3pN1pp/3Pp3/4P3/6KP/5rP1/8 w - - 0 49", "col": "b", "cp": 371, "res": "W", "opp": "Lichess", "oppelo": "2202", "date": "", "move": 49, "opening": "", "played": "", "best": "Ng5+", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle RiN1F): you are <b>+3.7</b>. Convert it"}, {"id": "pc_djBkc", "fen": "8/1k6/p7/5R2/2P5/4B1P1/1p4K1/3r4 w - - 0 46", "col": "b", "cp": 498, "res": "W", "opp": "Lichess", "oppelo": "1974", "date": "", "move": 46, "opening": "", "played": "", "best": "Rf7+", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle djBkc): you are <b>+5.0</b>. Convert it"}, {"id": "pc_XC27j", "fen": "7k/1p4p1/7p/1PP1Pp2/5P2/6P1/3q3P/2R2K2 w - - 0 43", "col": "b", "cp": 405, "res": "W", "opp": "Lichess", "oppelo": "1686", "date": "", "move": 43, "opening": "", "played": "", "best": "Re1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle XC27j): you are <b>+4.0</b>. Convert it"}, {"id": "pc_I5UE2", "fen": "r5k1/P2n1ppp/4p3/1R1p4/3B4/4PP2/6PP/6K1 b - - 0 31", "col": "w", "cp": 351, "res": "W", "opp": "Lichess", "oppelo": "1632", "date": "", "move": 31, "opening": "", "played": "", "best": "Kf8", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle I5UE2): you are <b>+3.5</b>. Convert it"}, {"id": "pc_6ONUm", "fen": "8/5ppk/5r1p/2P4P/4q3/6NP/5P2/6K1 w - - 0 43", "col": "b", "cp": 289, "res": "W", "opp": "Lichess", "oppelo": "1858", "date": "", "move": 43, "opening": "", "played": "", "best": "Nxe4", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 6ONUm): you are <b>+2.9</b>. Convert it"}, {"id": "pc_jmpT8", "fen": "2r5/8/2p2k1p/2P2p2/3P1P2/6P1/3B1KP1/8 w - - 0 37", "col": "b", "cp": 354, "res": "W", "opp": "Lichess", "oppelo": "1709", "date": "", "move": 37, "opening": "", "played": "", "best": "Kg1", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle jmpT8): you are <b>+3.5</b>. Convert it"}, {"id": "pc_2SUzJ", "fen": "8/1p4pp/p1pb3k/P2p4/1P1P2P1/2P2R2/6P1/7K b - - 0 37", "col": "w", "cp": 392, "res": "W", "opp": "Lichess", "oppelo": "1566", "date": "", "move": 37, "opening": "", "played": "", "best": "Kg6", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle 2SUzJ): you are <b>+3.9</b>. Convert it"}, {"id": "pc_ghCpT", "fen": "2Q5/4pp1p/5kp1/2p1n3/3b2P1/3P3P/8/5B1K b - - 0 41", "col": "w", "cp": 403, "res": "W", "opp": "Lichess", "oppelo": "1829", "date": "", "move": 41, "opening": "", "played": "", "best": "Kg7", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle ghCpT): you are <b>+4.0</b>. Convert it"}, {"id": "pc_FGci2", "fen": "8/p4pkp/3p1pp1/3P4/2P2P2/1Pq3P1/P3R1KP/8 w - - 0 36", "col": "b", "cp": 465, "res": "W", "opp": "Lichess", "oppelo": "1643", "date": "", "move": 36, "opening": "", "played": "", "best": "Rf2", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle FGci2): you are <b>+4.7</b>. Convert it"}, {"id": "pc_DbrGk", "fen": "3N2k1/7p/p4pp1/8/8/4P1PP/5P1K/8 b - - 0 41", "col": "w", "cp": 362, "res": "W", "opp": "Lichess", "oppelo": "1783", "date": "", "move": 41, "opening": "", "played": "", "best": "a5", "eg": 1, "src": "pz", "goal": "win", "desc": "a won endgame from a real game (Lichess puzzle DbrGk): you are <b>+3.6</b>. Convert it"}, {"id": "ph_6ggFW", "fen": "4rrk1/6pp/pp4q1/8/4p3/PPQ2P2/1P3R1P/4R1K1 w - - 3 33", "col": "w", "cp": -120, "res": "D", "opp": "Lichess", "oppelo": "2037", "date": "", "move": 33, "opening": "", "played": "", "best": "Kh1", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle 6ggFW) at the moment a player went wrong: you are <b>-1.2</b>. Don’t lose it"}, {"id": "ph_Auq24", "fen": "2k5/ppp1n3/6q1/2Pp1rp1/3Pp1Qp/P3B2P/1P4P1/5RK1 w - - 9 37", "col": "w", "cp": -26, "res": "D", "opp": "Lichess", "oppelo": "1709", "date": "", "move": 37, "opening": "", "played": "", "best": "b4", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle Auq24) at the moment a player went wrong: you are <b>-0.3</b>. Don’t lose it"}, {"id": "ph_LFAJ2", "fen": "2r3k1/3n3p/p5p1/2P1Pp2/Np1p4/1P1P1K1P/P7/4R3 b - - 0 33", "col": "b", "cp": -67, "res": "D", "opp": "Lichess", "oppelo": "1997", "date": "", "move": 33, "opening": "", "played": "", "best": "Kf8", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle LFAJ2) at the moment a player went wrong: you are <b>-0.7</b>. Don’t lose it"}, {"id": "ph_Po8Vr", "fen": "1Q6/5ppk/1b2q2p/4p3/P1p1P3/7P/5PP1/5BK1 w - - 0 37", "col": "w", "cp": -65, "res": "D", "opp": "Lichess", "oppelo": "2149", "date": "", "move": 37, "opening": "", "played": "", "best": "a5", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle Po8Vr) at the moment a player went wrong: you are <b>-0.7</b>. Don’t lose it"}, {"id": "ph_WB6Qw", "fen": "8/8/pp2kPp1/2p3P1/P1K5/bP6/3B4/8 b - - 3 37", "col": "b", "cp": -57, "res": "D", "opp": "Lichess", "oppelo": "2219", "date": "", "move": 37, "opening": "", "played": "", "best": "Kd6", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle WB6Qw) at the moment a player went wrong: you are <b>-0.6</b>. Don’t lose it"}, {"id": "ph_W7qge", "fen": "8/p7/5B1P/8/3bp1k1/5R2/6r1/1K6 w - - 0 48", "col": "w", "cp": -42, "res": "D", "opp": "Lichess", "oppelo": "1776", "date": "", "move": 48, "opening": "", "played": "", "best": "h7", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle W7qge) at the moment a player went wrong: you are <b>-0.4</b>. Don’t lose it"}, {"id": "ph_thvWg", "fen": "8/8/6pp/3p1p2/2k2PP1/2r4P/PKR5/8 b - - 1 37", "col": "b", "cp": -30, "res": "D", "opp": "Lichess", "oppelo": "2559", "date": "", "move": 37, "opening": "", "played": "", "best": "Rxc2+", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle thvWg) at the moment a player went wrong: you are <b>-0.3</b>. Don’t lose it"}, {"id": "ph_Tei9G", "fen": "4r1k1/1p4p1/p4b1p/3p4/3n4/P1N2PB1/1P3P1P/2R3K1 w - - 0 24", "col": "w", "cp": -117, "res": "D", "opp": "Lichess", "oppelo": "1568", "date": "", "move": 24, "opening": "", "played": "", "best": "Rd1", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle Tei9G) at the moment a player went wrong: you are <b>-1.2</b>. Don’t lose it"}, {"id": "ph_BFsLc", "fen": "3Q2k1/1p3p2/p2p2p1/P1nPq1P1/2P5/R7/4rPB1/6K1 b - - 1 35", "col": "b", "cp": -99, "res": "D", "opp": "Lichess", "oppelo": "1783", "date": "", "move": 35, "opening": "", "played": "", "best": "Qe8", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle BFsLc) at the moment a player went wrong: you are <b>-1.0</b>. Don’t lose it"}, {"id": "ph_nyFhx", "fen": "8/pp3r2/3n4/2p1k2R/2P5/5p2/P4K2/3R4 b - - 1 42", "col": "b", "cp": -26, "res": "D", "opp": "Lichess", "oppelo": "2458", "date": "", "move": 42, "opening": "", "played": "", "best": "Nf5", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle nyFhx) at the moment a player went wrong: you are <b>-0.3</b>. Don’t lose it"}, {"id": "ph_mXhxg", "fen": "6k1/p4ppp/2B2n2/1P2Q3/q7/8/P3RP1P/3r2K1 w - - 5 29", "col": "w", "cp": -70, "res": "D", "opp": "Lichess", "oppelo": "1615", "date": "", "move": 29, "opening": "", "played": "", "best": "Re1", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle mXhxg) at the moment a player went wrong: you are <b>-0.7</b>. Don’t lose it"}, {"id": "ph_tq6T2", "fen": "8/2n3p1/5p2/pp3k2/P2K1P1p/1P2P2P/8/2B5 b - - 0 38", "col": "b", "cp": -53, "res": "D", "opp": "Lichess", "oppelo": "2198", "date": "", "move": 38, "opening": "", "played": "", "best": "Ne6+", "eg": 1, "src": "pz", "goal": "draw", "desc": "a real game (Lichess puzzle tq6T2) at the moment a player went wrong: you are <b>-0.5</b>. Don’t lose it"}];
-let spKind=store.get('ckd-spkind','line');
+// middlegames from my games since 19 October 2026 (Lichess rapid and classical, and Chess.com), added by file
+try{ const x=new XMLHttpRequest(); x.open('GET','winit2.json',false); x.send(); if(x.status===200){ const have=new Set(WINIT.map(w=>w.id)); JSON.parse(x.responseText).forEach(w=>{ if(!have.has(w.id)) WINIT.push(w); }); } }catch(e){ console.warn('winit2.json not loaded'); }
 function wiKey(w){ return 'wi:'+w.id; }
 function wiPool(){ return WINIT.filter(w=>!mMastered(wiKey(w))||mCheckDue(wiKey(w))); }
 function wiNext(){ const p=wiPool(); return p.length?mPick(p,wiKey):null; }
-// The mentor alternates: a game from your opening lines, then a Win it game, while unwon Win it positions remain
-function spNextKind(){ return spKind!=='win'&&wiPool().length?'win':'line'; }
+// Two full games from your setup lines, then one Win it position, while unbeaten ones remain
+function spNextKind(){ return store.get('ckd-spfull',0)>=2&&wiPool().length?'win':'line'; }
 function spPlanWin(){ if(!sp.nextWi||mMastered(wiKey(sp.nextWi))) sp.nextWi=wiNext(); return sp.nextWi; }
 const wiResTxt={L:'lost',D:'only drew',W:'nearly threw it (it went back to level or worse)'};
 const wiPawns=cp=>'+'+(cp/100).toFixed(1);
@@ -1219,29 +1228,36 @@ const WI_FOCUS=['Win it','You are already winning. Before every move: what are t
 const WI_EG_FOCUS=['Convert the endgame','Queens are off, so the king is a fighting piece: bring it to the centre first. Push your passed pawn with the king beside it, and trade pieces, not pawns. Before every move: what are their checks and captures after it?','Chosen because this endgame is won, and converting won endgames is where points are lost.'];
 const WI_HOLD_FOCUS=['Hold the draw','Worse endgames are held by activity: active rook, active king, trade pawns (not pieces) when you are down material, and look for a fortress or a perpetual check. Before every move: what are their checks and captures after it?','Chosen because saving half-points from worse endgames wins rating too.'];
 function spRepIds(){ const t=[...selected].filter(id=>byId[id]); return t.length?t:LINES.map(l=>l.id); }
-function spPlanNext(){ if(sp.next&&spRepIds().includes(sp.next.lineId)) return sp.next;
-  const ids=spRepIds(), lineId=pickTarget(ids); return sp.next={lineId,v:pickVariation(lineId)}; }
+function spPlanNext(){ if(sp.next&&byId[sp.next.lineId]) return sp.next;
+  const lineId=spPickLine(); return sp.next={lineId,v:pickVariation(lineId)}; }
+const SP_CATS={
+  leak:['Leak #1','When you are clearly better, before every move: is there mate? Then every check. Then every capture. Only then a quiet move.'],
+  loose:['The moved piece can be taken','Before you let go, look at the square you are moving to: can they take the piece there, and what do you get back?'],
+  threat:['The threat was already on the board','Before you choose a move, ask what their last move threatens and what they would do if you passed. Answer that first.'],
+  reply:['Check their reply','Before you let go of a piece, ask: after this move, what are their checks and captures?'],
+  fast:['Slow down','Your mistakes come when you move in a few seconds. After any check or capture by them, take at least 10 seconds before you move.'],
+  end:['Convert the endgame','In the endgame, activate your king first and push passed pawns; no pawn grabs that let their king in.']};
+// each kind of mistake is scored by the win chance it lost, counting at most its two biggest in a game, over the last 10 games
+function spFocusScores(games){ const c={}, cnt={};
+  games.forEach(G=>{ const by={}; (G.moms||[]).forEach(m=>{ if(!m.cat) return; const put=k=>(by[k]=by[k]||[]).push(m.drop||0); put(m.cat); if(m.fast) put('fast'); if(m.end) put('end'); });
+    for(const k in by){ const top=by[k].sort((a,b)=>b-a).slice(0,2), v=top.reduce((a,b)=>a+b,0); c[k]=(c[k]||0)+v; cnt[k]=(cnt[k]||0)+top.length; } });
+  return {c,cnt}; }
 function spFocus(){
-  const L=spGames.slice(-10); const c={leak:0,fast:0,reply:0,end:0};
-  L.forEach(G=>{ (G.moms||[]).forEach(m=>{ if(m.kind==='leak') c.leak++; else if(m.kind==='wrong'){ if(/first idea fooled/.test(m.txt)) c.fast++; else if(/they have/.test(m.txt)) c.reply++; } });
-    if(G.end!=null&&G.end<60) c.end++; });
-  const F={
-    leak:['Leak #1','When you are clearly better, before every move: is there mate? Then every check. Then every capture. Only then a quiet move.'],
-    fast:['Slow down after their forcing moves','Your mistakes come when you move in a few seconds. After any check or capture by them, take at least 10 seconds and look at their next check or capture before you move.'],
-    reply:['Check their reply','Before you let go of a piece, ask: after this move, what are their checks and captures? Most of your blunders lost to exactly that reply.'],
-    end:['Convert the endgame','Your endgame accuracy is your weakest phase. In the endgame, activate your king first and push passed pawns; no pawn grabs that let their king in.']};
-  if(!L.length) return F.leak.concat(['Default for every game until your Spar data shows something else.']);
-  const best=Object.keys(c).sort((a,b)=>c[b]-c[a]||(a==='leak'?-1:1))[0];
-  if(!c[best]) return F.leak.concat(['Your last '+L.length+' Spar game'+(L.length===1?'':'s')+' had no repeat mistake pattern, so the default stays.']);
-  return F[best].concat(['Chosen because it happened '+c[best]+' time'+(c[best]===1?'':'s')+' in your last '+L.length+' Spar game'+(L.length===1?'':'s')+'.']); }
+  const L=spGames.slice(-10), {c,cnt}=spFocusScores(L);
+  if(!L.length) return SP_CATS.leak.concat(['Default for every game until your Spar data shows something else.']);
+  const order=['leak','loose','threat','reply','fast','end'], best=order.filter(k=>c[k]>0).sort((a,b)=>c[b]-c[a])[0];
+  if(!best) return SP_CATS.leak.concat(['Your last '+L.length+' Spar game'+(L.length===1?'':'s')+' had no repeat mistake pattern, so the default stays.']);
+  return SP_CATS[best].concat(['Chosen because it cost you the most: '+Math.round(c[best])+'% of winning chances over '+cnt[best]+' move'+(cnt[best]===1?'':'s')+' in your last '+L.length+' game'+(L.length===1?'':'s')+'.']); }
 function spChips(){
-  const lv=spLv(), nx=spPlanNext(), Lx=byId[nx.lineId], locked=sp.state==='play'||sp.state==='book', wiNow=locked?sp.wi:(spNextKind()==='win'?spPlanWin():null), f=wiNow?(wiNow.goal==='draw'?WI_HOLD_FOCUS:wiNow.eg?WI_EG_FOCUS:WI_FOCUS):spFocus();
-  const lineWhy=nx.v&&mast['var:'+nx.v.id]&&mast['var:'+nx.v.id].lastRes===0?'you got this variation wrong last time':(nx.v&&!mast['var:'+nx.v.id]?'a variation you have not played yet':'next in your rotation');
-  $('spPlan').innerHTML='<span>Opponent</span><span><b>'+lv.name+'</b> · 50 above your Spar rating ('+Math.round(spRate.r)+(spRate.n<10?', settling: '+spRate.n+'/10 games':'')+')</span>'+
-    '<span>'+(locked?'This game':'Next game')+'</span><span>'+(locked&&sp.wi?'<b>'+wiName(sp.wi)+'</b> as '+(sp.col==='w'?'White':'Black')+' · '+wiDesc(sp.wi):(locked&&sp.line?'<b>'+sp.line.name+'</b> as '+(sp.col==='w'?'White':'Black'):(!locked&&spNextKind()==='win'&&spPlanWin()?'<b>'+wiName(spPlanWin())+'</b> as '+(spPlanWin().col==='w'?'White':'Black')+' · '+wiDesc(spPlanWin()):'<b>'+Lx.name+'</b> as '+(colOf(nx.lineId)==='w'?'White':'Black')+' · '+lineWhy)))+'</span>'+
-    '<span>Win it</span><span>'+WINIT.filter(w=>mMastered(wiKey(w))).length+' of '+WINIT.length+' positions beaten (Win it, Convert, Hold it)</span>'+
-    '<span>Clock</span><span>10+5, like your rated games</span>'+
+  const nx=spPlanNext(), Lx=byId[nx.lineId], locked=sp.state==='play', wiNow=locked?sp.wi:(spNextKind()==='win'?spPlanWin():null), f=wiNow?(wiNow.goal==='draw'?WI_HOLD_FOCUS:wiNow.eg?WI_EG_FOCUS:WI_FOCUS):spFocus();
+  const lineWhy=selected.has(nx.lineId)?'next in your rotation (ticked lines come twice as often)':'next in your rotation';
+  const lv=locked&&sp.lv?sp.lv:spLv();
+  $('spPlan').innerHTML='<span>Opponent</span><span><b>'+lv.name+'</b> · moves like a person of about 1500. Your Spar rating: <b>'+Math.round(spRate.r)+'</b>'+(spRate.n<10?' (settling, '+spRate.n+'/10 games)':'')+'</span>'+
+    '<span>'+(locked?'This game':'Next game')+'</span><span>'+(locked?(sp.wi?'<b>'+wiName(sp.wi)+'</b> as '+(sp.col==='w'?'White':'Black')+' · '+wiDesc(sp.wi):'<b>'+(sp.line?sp.line.name:'Replay from a position')+'</b> as '+(sp.col==='w'?'White':'Black')+(sp.unrated?' · unrated':'')):(spNextKind()==='win'&&spPlanWin()?'<b>'+wiName(spPlanWin())+'</b> as '+(spPlanWin().col==='w'?'White':'Black')+' · '+wiDesc(spPlanWin()):'<b>'+Lx.name+'</b> as '+(colOf(nx.lineId)==='w'?'White':'Black')+' · '+lineWhy))+'</span>'+
+    '<span>Win it</span><span>'+WINIT.filter(w=>mMastered(wiKey(w))).length+' of '+WINIT.length+' positions beaten (one after every two full games)</span>'+
+    '<span>Clock</span><span>'+SP_CLK.map(([v,l])=>'<button type="button" class="sptc'+((locked&&sp.clk?sp.clk.tc:spClock)===v?' on':'')+'" data-tc="'+v+'"'+(locked?' disabled':'')+'>'+l+'</button>').join(' ')+'</span>'+
     '<span>Focus</span><span><span class="focus">'+f[0]+':</span> '+f[1]+' <span class="small">'+f[2]+'</span></span>';
+  $('spPlan').querySelectorAll('.sptc').forEach(b=>b.addEventListener('click',()=>{ spClock=b.dataset.tc; store.set('ckd-spclock',spClock); spChips(); }));
 }
 // Mentor review: Claude reads the checked game and writes a short, blunt review with ONE thing to fix
 async function spMentor(G,fromClick){
@@ -1251,7 +1267,7 @@ async function spMentor(G,fromClick){
   if(!S){ show('<b>Mentor</b>The written review needs your Claude sign-in. Every number below is still exact.'); return; }
   const F=spFens(G), me=G.sans.map((m,i)=>i).filter(i=>i>=G.book&&spIsMine(G,i,F));
   const rows=me.map(i=>spLabel(G,i,F)+' | '+(SP_CLS[G.cls[i]]||'?')+' | '+spCpTxt(spDec(G.ev[i]))+' -> '+spCpTxt(spDec(G.ev[i+1]))+' | best '+(G.best[i]||'?')+' | '+(G.think&&G.think[i]!=null?Math.round(G.think[i]/1000)+'s':'?')).join('\n');
-  const prompt='You are the chess mentor of Thato (Lichess ThatoSM, rapid '+SP_LICHESS_RAPID+'). Review ONE practice game he just played against '+spLvName(G)+'.\n'+
+  const prompt='You are the chess mentor of Thato (Lichess ThatoSM, rapid '+spLi.rapid+', classical '+spLi.classical+'). Review ONE practice game he just played against '+spLvName(G)+'.\n'+
     'Rules: be blunt and direct, no encouragement filler. Do not praise a win that contained the same blunders as a loss, and do not invent a struggle that did not happen. '+
     'His main leak, Leak #1: missing forcing moves (mate, then checks, then captures) in winning positions, or playing them in the wrong scan order. Say "Leak #1" only when the data shows it. '+
     'Use ONLY the data below; never invent moves or evaluations. All evaluations are from HIS side (+ is good for him).\n'+
@@ -1268,26 +1284,18 @@ async function spMentor(G,fromClick){
     else show('<b>Mentor</b>'+(code==='rate_limited'?'The mentor is busy right now. Open this game again later for the written review.':'The written review isn’t available right now. Every number below is still exact.')); } }
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 
-// Book moves for one variation: your move from the drill at every position, their moves from the variation path
-function spBook(lineId,v){
-  const GG=GR[repOf(lineId)], c=new Chess(), out=[];
-  const mine=()=>{ const n=GG[key(c.fen())]; if(n&&n.user){ const r=c.move(n.user); if(r){ out.push(r.san); return true; } } return false; };
-  if(colOf(lineId)==='w') mine();
-  for(const s of (v?v.path:[])){ const r=c.move(s); if(!r) break; out.push(r.san); if(!mine()) break; }
-  return out;
-}
-
 function spDraw(){
   if(mode!=='spar') return;
   const V=sp.view, g=V?V.game:sp.game;
   if(!g){ drawGrid(sp.orient,()=>{},true); return; }
   const marks=V?V.marks:sp.marks, last=V?V.last:sp.last, targets=new Set();
-  if(sp.sel&&(sp.retry||(!V&&sp.state==='play'))) for(const m of g.moves({square:sp.sel,verbose:true})) targets.add(m.to);
+  if(sp.sel&&(sp.retry||(!V&&sp.state==='play'&&g.turn()===sp.col))) for(const m of g.moves({square:sp.sel,verbose:true})) targets.add(m.to);
   drawGrid(sp.orient,(sq,d)=>{
     const p=g.get(sq);
     if(p){ d.insertAdjacentHTML('beforeend',pieceHTML(p.color,p.type)); if(dragging&&sq===sp.sel) d.lastChild.style.opacity='.3'; }
     if(last&&(last.from===sq||last.to===sq)) d.classList.add('last');
     if((!V||sp.retry)&&sp.sel===sq) d.classList.add('sel');
+    if(!V&&sp.pre&&(sp.pre.from===sq||sp.pre.to===sq)) d.classList.add('pre');
     if(targets.has(sq)) d.classList.add(g.get(sq)?'tcap':'tdot');
     if(marks[sq]) d.classList.add(marks[sq]);
   },true);
@@ -1334,138 +1342,282 @@ function spTitle(){
 setInterval(spTitle,250); // covers leaving Spar, which draws nothing
 function spButtons(){
   spTitle();
-  const playing=sp.state==='play'||sp.state==='book';
+  const playing=sp.state==='play';
   $('mSpar').classList.toggle('live',playing);
-  $('spNew').textContent=playing?'Abandon and start the next game':'Start the game';
-  $('spResign').disabled=sp.state!=='play';
+  $('spNew').textContent=playing?'Abandon game':'Start the game';
+  $('spResign').disabled=!playing;
   $('spAgain').disabled=playing||!(sp.v||sp.startFen);
   $('spAgain').textContent=sp.startFen&&!sp.v?'Replay this position':'Rematch this line';
+  $('spPause').hidden=!playing; $('spPause').textContent=sp.paused?'Resume':'Pause';
+  $('spDraw').hidden=!playing; $('spDraw').disabled=!!sp.paused;
+  $('spTake').hidden=!(playing&&spCanTake()); $('spSnd').textContent=spMute?'🔇 Sounds off':'🔊 Sounds on';
   spChips();
 }
 
-// ---- Clock ----
-let spTimer=null;
+// ---- Clock: 30+0, with one remembered switch to 10+5. It runs on other tabs and through reloads; only Pause stops it. ----
+let spTimer=null, spClock=store.get('ckd-spclock','30+0')==='10+5'?'10+5':'30+0';
 function spClkStart(){
-  const [m,inc]=spPref.clk==='off'?[0,0]:spPref.clk.split('+').map(Number);
-  sp.clk=m?{w:m*60000,b:m*60000,inc:inc*1000,t:Date.now(),on:false}:null;
-  $('spClocks').hidden=!sp.clk; spClkDraw();
-  clearInterval(spTimer); if(sp.clk) spTimer=setInterval(spClkTick,200);
+  const [m,inc]=spClock.split('+').map(Number);
+  sp.clk={w:m*60000,b:m*60000,inc:inc*1000,t:Date.now(),on:false,tc:spClock};
+  $('spClocks').hidden=false; spClkDraw(); spClkRun();
 }
+function spClkRun(){ clearInterval(spTimer); spTimer=setInterval(spClkTick,200); }
 function spClkTick(){ const C=sp.clk; if(!C) return; const now=Date.now(), dt=now-C.t; C.t=now;
-  if(!C.on||sp.state!=='play'||mode!=='spar'||document.hidden) { spClkDraw(); return; }
+  if(!C.on||sp.paused||sp.state!=='play') { spClkDraw(); return; }
   const side=sp.game.turn(); C[side]-=dt;
-  if(C[side]<=0){ C[side]=0; spClkDraw(); spEnd(side===sp.col?'loss':'win',side===sp.col?'You ran out of time.':'Stockfish ran out of time.'); return; }
+  if(C[side]<=0){ C[side]=0; spClkDraw(); spFlag(side); return; }
   spClkDraw(); }
+function spFlag(side){ if(spMyMoves()<5) return spVoid('The clock ran out before move 5: no result.');
+  spEnd(side===sp.col?'loss':'win',side===sp.col?'You ran out of time.':spBot()+' ran out of time.'); }
 function spClkMove(side){ const C=sp.clk; if(!C) return; spClkTick(); C[side]+=C.inc; C.on=true; spClkDraw(); }
-function spClkDraw(){ const C=sp.clk; if(!C) return; const f=ms=>{ const s=Math.ceil(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
-  const me=sp.col, them=me==='w'?'b':'w', turn=sp.game?sp.game.turn():'w';
+function spClkDraw(){ const C=sp.clk; if(!C) return; const f=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+  const me=sp.col, them=me==='w'?'b':'w', turn=sp.game?sp.game.turn():'w', run=C.on&&sp.state==='play'&&!sp.paused;
   $('spClkMe').querySelector('b').textContent=f(C[me]); $('spClkThem').querySelector('b').textContent=f(C[them]);
-  $('spClkMe').classList.toggle('run',C.on&&sp.state==='play'&&turn===me); $('spClkThem').classList.toggle('run',C.on&&sp.state==='play'&&turn===them);
+  $('spClkThem').querySelector('span').textContent=spBot();
+  $('spClkMe').classList.toggle('run',run&&turn===me); $('spClkThem').classList.toggle('run',run&&turn===them);
   $('spClkMe').classList.toggle('low',C[me]<30000); }
+const spBot=()=>sp.lv&&sp.lv.name?sp.lv.name:'Maia 1500';
+const spMyMoves=()=>{ let n=0; for(let i=0;i<sp.sans.length;i++) if(sp.fens[i].split(' ')[1]===sp.col) n++; return n; };
+
+// ---- The opponent's book: my setup lines, replies picked by the share real players play them ----
+const SP_SHARE={a:{},b:{},ready:null};
+function spLoadShares(){ if(!SP_SHARE.ready) SP_SHARE.ready=Promise.all([['a','setup.json'],['b','setup3.json']].map(([k,f])=>fetch(f).then(r=>{ if(!r.ok) throw new Error(f+' '+r.status); return r.json(); }).then(d=>{ d.openings.forEach(o=>{ SP_SHARE[k][o.id]=o.opp||{}; }); }))).catch(e=>{ console.warn('opening shares not loaded',e.message); SP_SHARE.ready=null; });
+  return SP_SHARE.ready; }
+const spSetupLines=()=>LINES.filter(l=>l.sid&&!l.trap&&l.sid!=='old');
+// where a position's shares come from: this line's own table first, then any table that has it
+function spShares(line,fen){ const k=fen.split(' ').slice(0,3).join(' '), sid=line?line.sid:'', own={e6d:'e6',e6c:'e6',scandi_q:'scandi_w',scandi_n:'scandi_w'}[sid]||sid;
+  const raw=t=>t&&t[k]&&t[k].length?t[k]:null;
+  let L=raw(SP_SHARE.a[own]); if(L) return L;
+  // the deeper tables list only the replies my lines cover (they add up to 1), so keep 85% for those: the median coverage of the full tables
+  let M=raw(SP_SHARE.b[sid]); if(M) return M.map(([u,p])=>[u,p*.85]);
+  for(const id in SP_SHARE.a){ L=raw(SP_SHARE.a[id]); if(L) return L; }
+  for(const id in SP_SHARE.b){ M=raw(SP_SHARE.b[id]); if(M) return M.map(([u,p])=>[u,p*.85]); }
+  return null; }
+// my drill move in this position: the line being played first, then my other lines of the same colour (transpositions)
+function spBookNode(fen){ const k=key(fen), L=sp.line; if(L){ const n=(GR[repOf(L.id)]||{})[k]; if(n&&n.user) return n; }
+  for(const l of spSetupLines()){ if(colOf(l.id)!==sp.col) continue; const n=(GR[repOf(l.id)]||{})[k]; if(n&&n.user) return n; }
+  return null; }
+const SP_PREFIX={};
+// the opponent moves that define the opening (1...c6, 2.d4, ...): the same in every variation of the line, at most three
+function spPrefix(id){ if(SP_PREFIX[id]) return SP_PREFIX[id]; const P=(ALLV[id]&&ALLV[id].length?ALLV[id]:VARS[id]||[]).map(v=>v.path);
+  const out=[]; for(let i=0;i<3&&P.length;i++){ const c={}; P.forEach(p=>{ if(p[i]) c[p[i]]=(c[p[i]]||0)+1; }); const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; if(!top||c[top]<P.length*.97) break; out.push(top); }
+  return SP_PREFIX[id]=out; }
+// {san} for a book reply, {leave:[sans to avoid]} when the opponent goes its own way
+function spBookReply(){
+  const L=sp.line, fen=sp.game.fen(), mine=sp.col==='w';
+  if(!L||sp.sans.length>=40) return {leave:[]};
+  const oppNo=sp.sans.filter((m,i)=>sp.fens[i].split(' ')[1]!==sp.col).length, node=(GR[repOf(L.id)]||{})[key(fen)];
+  const pre=spPrefix(L.id);
+  if(oppNo<pre.length&&sp.devi==null&&sp.left==null){ if(sp.game.moves().includes(pre[oppNo])) return {san:pre[oppNo]}; }
+  const shares=spShares(L,fen);
+  const sanOf=u=>{ const m=sp.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}); if(!m) return null; sp.game.undo(); return m.san; };
+  if(shares){ let r=Math.random(); const listed=[];
+    // first move of a line with several starts (1.c4 or 1.Nf3): choose among the line's own starts
+    const starts=oppNo===0&&node?node.opp.filter(e=>e.lines.has(L.id)).map(e=>e.san):[];
+    if(starts.length){ const w=starts.map(s=>{ const x=shares.find(a=>sanOf(a[0])===s); return x?x[1]:.05; }); let y=Math.random()*w.reduce((a,b)=>a+b,0); for(let i=0;i<w.length;i++){ y-=w[i]; if(y<=0) return {san:starts[i]}; } return {san:starts[0]}; }
+    for(const [u,p] of shares){ const san=sanOf(u); if(!san) continue; listed.push(san); r-=p; if(r<=0) return {san}; }
+    return {leave:listed}; }
+  // lines added after the share tables were built: 80% one of the drill's replies
+  if(node&&node.opp.length&&Math.random()<.8){ const e=node.opp[Math.floor(Math.random()*node.opp.length)]; if(sp.game.moves().includes(e.san)) return {san:e.san}; }
+  return {leave:node?node.opp.map(e=>e.san):[]}; }
+
+// ---- The opponent after the book: Maia (a network trained to play like a person of about 1500) ----
+let spNet=null;
+function spLoadMaia(){ if(!spNet) spNet=fetch('maia/maia-1500.bin').then(r=>{ if(!r.ok) throw new Error('maia '+r.status); return r.arrayBuffer(); }).then(b=>MAIA.load(pako.ungzip(new Uint8Array(b)))).catch(e=>{ spNet=null; throw e; });
+  return spNet; }
+// one of its likely moves, at the rate it expects people to play them
+async function spHuman(avoid){
+  const g=sp.game, legal=g.moves({verbose:true}), uci=m=>m.from+m.to+(m.promotion||''), skip=new Set(avoid||[]);
+  let pool=legal.filter(m=>!skip.has(m.san)); if(!pool.length) pool=legal;
+  try{ const N=await spLoadMaia();
+    let P=MAIA.policy(N,sp.fens,legal.map(uci)).filter(a=>pool.some(m=>uci(m)===a.u));
+    const keep=P.filter(a=>a.p>=.02); if(keep.length) P=keep;
+    const top=P[0].p/P.reduce((a,x)=>a+x.p,0); let r=Math.random()*P.reduce((a,x)=>a+x.p,0), u=P[0].u; for(const a of P){ r-=a.p; if(r<=0){ u=a.u; break; } }
+    return {u,top}; }
+  catch(e){ console.warn('Maia not loaded, using Stockfish',e.message); const r=await sfGo(g.fen(),{elo:1500,ms:600}); return {u:r.best,top:.5}; } }
+// how long the opponent "thinks": quick in the book and on recaptures, longer when several moves are reasonable
+function spThinkMs(move,top,book){
+  const side=sp.game.turn(), left=sp.clk?sp.clk[side]:600000, n=sp.sans.length, last=sp.last;
+  const z=Math.sqrt(-2*Math.log(Math.random()||.5))*Math.cos(2*Math.PI*Math.random()), noise=Math.exp(.7*z);
+  let ms;
+  if(book) ms=(n<6?1200:2500)*noise;
+  else { ms=left/75*noise*(1.5-(top==null?.5:top)); if(last&&move&&move.to===last.to) ms*=.25; else if(top>.85) ms*=.4; if(n>30&&n<70) ms*=1.3; }
+  ms=Math.max(700,Math.min(ms,left/10,60000)); if(left<60000) ms=Math.min(ms,400+Math.random()*1800);
+  return Math.round(ms*(window.SP_SPEED==null?1:window.SP_SPEED)); }
+
+// ---- Sounds, made on the spot ----
+function spBeep(kind){ if(spMute) return; try{ spAC=spAC||new (window.AudioContext||window.webkitAudioContext)(); if(spAC.state==='suspended') spAC.resume();
+  const F={move:[[320,.05]],cap:[[220,.07],[150,.07]],check:[[660,.06],[880,.08]],end:[[520,.1],[390,.14]],illegal:[[120,.1]]}[kind]||[[320,.05]]; let t=spAC.currentTime;
+  F.forEach(([f,d])=>{ const o=spAC.createOscillator(), g=spAC.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.18,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(spAC.destination); o.start(t); o.stop(t+d+.02); t+=d*.7; }); }catch(e){} }
+
+// ---- Saving the game in progress: written after every move, so a reload picks it up with the clocks ----
+const SP_LIVE='ckd-spgame';
+function spSaveLive(){ if(sp.state!=='play'||!sp.clk) return; spClkTick(); if(sp.state!=='play') return;
+  const wi=sp.wi||null;
+  try{ localStorage.setItem(SP_LIVE,JSON.stringify({v:1,at:Date.now(),col:sp.col,orient:sp.orient,lineId:sp.lineId,vid:sp.v?sp.v.id:null,wi,startFen:sp.startFen,sans:sp.sans,think:sp.think,book:sp.book,left:sp.left,devi:sp.devi,lv:sp.lv,started:sp.started,prevFull:sp.prevFull,
+    clk:{w:sp.clk.w,b:sp.clk.b,inc:sp.clk.inc,on:sp.clk.on,tc:sp.clk.tc},paused:!!sp.paused,unrated:!!sp.unrated,spent:sp.paused?sp.pauseSpent:Date.now()-(sp.tStart||Date.now()),offerAt:sp.offerAt||0})); }catch(e){} }
+const spDropLive=()=>{ try{ localStorage.removeItem(SP_LIVE); }catch(e){} };
+function spResume(){ let S=null; try{ S=JSON.parse(localStorage.getItem(SP_LIVE)); }catch(e){} if(!S||!S.sans||!S.clk) return false;
+  const g=S.startFen?new Chess(S.startFen):new Chess(), fens=[g.fen()], ucis=[]; let last=null;
+  for(const san of S.sans){ const r=g.move(san); if(!r){ spDropLive(); return false; } fens.push(g.fen()); ucis.push(r.from+r.to+(r.promotion||'')); last={from:r.from,to:r.to}; }
+  const line=S.lineId?byId[S.lineId]||null:null;
+  Object.assign(sp,{token:sp.token+1,col:S.col,orient:S.orient||S.col,lineId:line?S.lineId:null,line,v:line&&S.vid?(ALLV[S.lineId]||[]).find(v=>v.id===S.vid)||null:null,wi:S.wi,startFen:S.startFen,game:g,fens,ucis,sans:S.sans.slice(),think:S.think||[],book:S.book||0,left:S.left==null?null:S.left,devi:S.devi,lv:S.lv,started:S.started,
+    last,state:'play',paused:S.paused,unrated:S.unrated,offerAt:S.offerAt,prevFull:S.prevFull,pre:null,promo:null,sel:null,marks:{},view:null,rev:null});
+  sp.clk=Object.assign({},S.clk,{t:Date.now()}); sp.tStart=Date.now()-(S.spent||0); sp.pauseSpent=S.spent||0;
+  $('spClocks').hidden=false;
+  // my clock kept running while the page was closed; the opponent would have moved at once
+  if(sp.clk.on&&!sp.paused&&g.turn()===sp.col){ sp.clk[sp.col]-=Date.now()-S.at; sp.tStart=Date.now()-(S.spent||0)-(Date.now()-S.at); }
+  spClkRun(); spButtons(); spMovesDraw();
+  if(sp.clk[sp.col]<=0){ sp.clk[sp.col]=0; spClkDraw(); spFlag(sp.col); return true; }
+  spMsg(sp.paused?'Game restored. It is paused: press <b>Resume</b>.':'Game restored with the clocks.'+(g.turn()===sp.col?' Your move.':''));
+  spDraw(); spClkDraw(); if(!sp.paused) spNext(); return true; }
+window.addEventListener('pagehide',spSaveLive);
 
 // ---- Starting a game ----
+const spCount=()=>store.get('ckd-sprot',{});
+// every setup line in turn; ticked lines come round twice as often
+function spPickLine(){ const L=spSetupLines(); if(!L.length) return pickTarget(spRepIds()); const c=spCount(), score=l=>(c[l.id]||0)/(selected.has(l.id)?2:1);
+  const low=Math.min(...L.map(score)), pool=L.filter(l=>score(l)===low); return pool[Math.floor(Math.random()*pool.length)].id; }
 function spNew(again){
-  sfStop(); sp.token++; const tk=sp.token;
+  if(sp.state==='play') return spMsg('A game is still running. Finish it, resign or abandon it first.','bad');
+  sfStop(); sp.token++; clearTimeout(sp.botT);
   sp.view=null; sp.review=null; sp.rev=null; sp.pending=null; sp.ev={}; sp.res=null; sp.marks={}; sp.sel=null; sp.last=null; sp.think=[]; try{ spHistDraw(); }catch(e){}
   spRvClose(); spPasteMsg('');
-  let book=[];
   if(!(again&&sp.startFen&&!sp.v)) sp.wi=null;
+  sp.prevFull=store.get('ckd-spfull',0);   // a game voided before move 5 does not use up a turn of the 2-full-1-Win-it cycle
   if(again&&sp.startFen&&!sp.v){ /* replay from a chosen position: keep colour and start */ }
-  else if(!again&&spPref.src==='lines'&&spNextKind()==='win'&&spPlanWin()){ const w=spPlanWin(); sp.nextWi=null; sp.wi=w; sp.col=w.col; sp.line=null; sp.lineId=null; sp.v=null; sp.startFen=w.fen; }
-  else if(spPref.src==='lines'){
-    if(!(again&&sp.lineId)){ const nx=spPlanNext(); sp.lineId=nx.lineId; sp.v=nx.v; } sp.next=null;
-    sp.col=colOf(sp.lineId); sp.line=byId[sp.lineId]; sp.startFen=null; book=spBook(sp.lineId,sp.v);
+  else if(!again&&spNextKind()==='win'&&spPlanWin()){ const w=spPlanWin(); sp.nextWi=null; sp.wi=w; sp.col=w.col; sp.line=null; sp.lineId=null; sp.v=null; sp.startFen=w.fen; store.set('ckd-spfull',0); }
+  else {
+    if(!(again&&sp.lineId)){ const nx=spPlanNext(); sp.lineId=nx.lineId; sp.v=nx.v; const c=spCount(); c[sp.lineId]=(c[sp.lineId]||0)+1; store.set('ckd-sprot',c); } sp.next=null;
+    sp.col=colOf(sp.lineId); sp.line=byId[sp.lineId]; sp.startFen=null; store.set('ckd-spfull',store.get('ckd-spfull',0)+1);
     if(sp.v) varSeen[sp.v.id]=Date.now();
-  } else {
-    if(!again){ sp.col=spPref.pcol==='alt'?(sp.lastCol==='w'?'b':'w'):spPref.pcol; sp.lastCol=sp.col; }
-    sp.line=null; sp.lineId=null; sp.v=null; sp.startFen=null;
   }
   sp.orient=sp.col; sp.lv=spLv();
   sp.game=sp.startFen?new Chess(sp.startFen):new Chess();
-  sp.fens=[sp.game.fen()]; sp.sans=[]; sp.ucis=[]; sp.book=0; sp.started=Date.now();
-  spClkStart(); spMovesDraw(); spDraw();
-  sp.bookLine=book; sp.inBook=book.length>0; sp.devi=null; sp.state='play'; spButtons();
-  sfInit().catch(()=>{});
-  const name=sp.line?sp.line.name:(sp.startFen?'your chosen position':'the starting position');
-  if(sp.wi){ spMsg('<b>'+wiName(sp.wi)+'</b> as '+(sp.col==='w'?'White':'Black')+': '+wiDesc(sp.wi)+'. '+(sp.wi.goal==='draw'?'Now hold it against '+sp.lv.name+'. A draw or a win counts.':'Now win it against '+sp.lv.name+'. It only counts as a win.')+(sp.game.turn()===sp.col?' Your move.':'')); spNext(); return; }
-  if(!book.length){ spMsg('You are <b>'+(sp.col==='w'?'White':'Black')+'</b> from '+name+' against '+sp.lv.name+'.'); spNext(); return; }
-  spMsg('<b>'+name+'</b> as '+(sp.col==='w'?'White':'Black')+'. You play your own opening moves; the opponent plays the replies real players choose. The engine takes over when your book ends.'+(sp.game.turn()===sp.col?' Your move.':''));
-  spNext();
+  sp.fens=[sp.game.fen()]; sp.sans=[]; sp.ucis=[]; sp.book=0; sp.left=null; sp.devi=null; sp.started=Date.now();
+  sp.paused=false; sp.unrated=!!sp.startFen; sp.pre=null; sp.promo=null; sp.offerAt=0; sp.state='play';
+  spPromoClose(); spClkStart(); spMovesDraw(); spDraw(); spButtons();
+  spLoadShares(); spLoadMaia().catch(()=>{}); sfInit().catch(()=>{});
+  sp.tStart=Date.now();
+  if(sp.wi) spMsg('<b>'+wiName(sp.wi)+'</b> as '+(sp.col==='w'?'White':'Black')+': '+wiDesc(sp.wi)+'. '+(sp.wi.goal==='draw'?'Now hold it against '+sp.lv.name+'. A draw or a win counts.':'Now win it against '+sp.lv.name+'. It only counts as a win.')+(sp.game.turn()===sp.col?' Your move.':''));
+  else if(!sp.line) spMsg('You are <b>'+(sp.col==='w'?'White':'Black')+'</b> from your chosen position against '+sp.lv.name+'. This one is unrated, so takebacks are allowed.');
+  else spMsg('<b>'+sp.line.name+'</b> as '+(sp.col==='w'?'White':'Black')+'. The opponent answers with what real players play, so it may leave your line early.'+(sp.game.turn()===sp.col?' Your move.':''));
+  spSaveLive(); spNext();
 }
-// Book ends: the review grades every move from here
-function spEndBook(){ if(!sp.inBook) return; sp.inBook=false; sp.book=sp.sans.length; spMovesDraw();
-  spMsg('Your book ends here'+(sp.sans.length?' after <b>'+sp.sans[sp.sans.length-1]+'</b>':'')+'. From now on it is you against '+sp.lv.name+'.'+(sp.game.turn()===sp.col?' Your move.':'')); }
-function spPlay(san){ const before=sp.game.fen(); const r=typeof san==='string'?sp.game.move(san):sp.game.move(san); if(!r) return null;
+// the first time the game leaves the drill: the review grades every move from here
+function spEndBook(why){ if(sp.left!=null||!sp.line) return; sp.left=sp.sans.length; sp.book=why==='me'?sp.sans.length-1:sp.sans.length; spMovesDraw(); }
+function spPlay(m){ const r=sp.game.move(m); if(!r) return null;
   sp.fens.push(sp.game.fen()); sp.sans.push(r.san); sp.ucis.push(r.from+r.to+(r.promotion||'')); sp.last={from:r.from,to:r.to};
-  spMovesDraw(); spDraw(); spTitle(); return r; }
+  spBeep(sp.game.in_check()?'check':r.captured?'cap':'move'); spMovesDraw(); spDraw(); spTitle(); return r; }
 function spOver(){ const g=sp.game;
-  if(g.in_checkmate()) return g.turn()===sp.col?['loss','Checkmate. Stockfish wins.']:['win','Checkmate. You win.'];
+  if(g.in_checkmate()) return g.turn()===sp.col?['loss','Checkmate. '+spBot()+' wins.']:['win','Checkmate. You win.'];
   if(g.in_stalemate()) return ['draw','Stalemate.'];
   if(g.insufficient_material()) return ['draw','Draw: neither side can mate.'];
   if(g.in_threefold_repetition()) return ['draw','Draw by repetition.'];
   if(g.in_draw()) return ['draw','Draw by the 50-move rule.'];
   return null; }
-function spNext(){ if(sp.state!=='play') return; const o=spOver(); if(o){ spEnd(o[0],o[1]); return; }
-  if(sp.inBook&&sp.sans.length>=sp.bookLine.length) spEndBook();
-  if(sp.game.turn()===sp.col){ sp.tStart=Date.now(); spDraw(); return; }
-  if(sp.inBook){ const tk=sp.token, nb=sp.bookLine[sp.sans.length];
-    setTimeout(()=>{ if(tk!==sp.token||sp.state!=='play') return; const mv=spPlay(nb); if(!mv){ spEndBook(); spNext(); return; }
-      sp.think[sp.sans.length-1]=500; spMovesDraw();
-      spClkMove(sp.col==='w'?'b':'w'); if(sp.sans.length<sp.bookLine.length) spMsg('They played <b>'+mv.san+'</b>. Your move.'); spNext(); },500);
-    return; }
-  const tk=sp.token, L=sp.lv, t0=Date.now(); spDraw();
-  sfGo(sp.game.fen(),{elo:L.elo,ms:sp.clk?Math.round(Math.max(150,Math.min(2500,sp.clk[sp.game.turn()]/40+sp.clk.inc/2))):900}).then(r=>{
-    if(tk!==sp.token||sp.state!=='play') return;
-    const wait=Math.max(0,450-(Date.now()-t0));
-    setTimeout(()=>{ if(tk!==sp.token||sp.state!=='play') return;
-      if(!r.best){ spNext(); return; }
-      const mv=spPlay({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]||undefined});
-      if(!mv) return; sp.think[sp.sans.length-1]=Date.now()-t0; spMovesDraw(); spClkMove(sp.col==='w'?'b':'w'); if(!(sp.view&&sp.view.live!=null)) sp.marks={};
-      const chk=/[+#]/.test(mv.san), cap=mv.san.includes('x');
-      if(!spOver()) spMsg('Stockfish played <b>'+mv.san+'</b>.'+(chk||cap?' What does it attack? Then scan: mate, checks, captures.':' Your move.'));
+function spNext(){ if(sp.state!=='play'||sp.paused) return; const o=spOver(); if(o){ spEnd(o[0],o[1]); return; }
+  if(sp.game.turn()===sp.col){ sp.tStart=Date.now(); const p=sp.pre; sp.pre=null;
+    if(p&&spLegal(p.from,p.to)){ spUser(p.from,p.to,p.promo); return; }
+    spButtons(); spDraw(); return; }
+  spBotMove(); }
+async function spBotMove(){ const tk=sp.token, ply=sp.sans.length, t0=Date.now(); clearTimeout(sp.botT); spButtons(); spDraw();
+  const live=()=>tk===sp.token&&sp.state==='play'&&!sp.paused&&sp.sans.length===ply;
+  try{
+    await Promise.race([spLoadShares()||Promise.resolve(),new Promise(r=>setTimeout(r,4000))]); if(!live()) return;
+    const R=spBookReply(); let san=R.san, top=null, mv=null, uci=null;
+    if(san){ mv=sp.game.move(san); if(mv) sp.game.undo(); }
+    if(!mv){ const h=await spHuman(R.leave); if(!live()) return; uci=h.u; top=h.top; mv=sp.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]}); sp.game.undo(); }
+    const wait=Math.max(0,spThinkMs(mv,top,!uci)-(Date.now()-t0));
+    sp.botT=setTimeout(()=>{ if(!live()) return;
+      const r=spPlay(uci?{from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]}:san); if(!r) return;
+      sp.think[ply]=Date.now()-t0; spClkMove(sp.col==='w'?'b':'w'); if(!(sp.view&&sp.view.live!=null)) sp.marks={};
+      const node=sp.line&&spBookNode(sp.game.fen()); let note='';
+      if(sp.line&&!node&&sp.left==null){ spEndBook('them'); note=' Your book ends here.'; }
+      else if(node&&sp.left!=null) note=' Back in your book.';
+      spMovesDraw(); spSaveLive();
+      if(!spOver()) spMsg('They played <b>'+r.san+'</b>.'+note+(/[+#x]/.test(r.san)&&!node?' What does it attack? Then scan: mate, checks, captures.':' Your move.'));
       spNext(); },wait);
-  }).catch(()=>{ if(tk!==sp.token) return; spMsg('Stockfish couldn’t load. Check your connection, then press New game.','bad'); sp.state='idle'; spButtons(); });
+  }catch(e){ console.error(e); if(tk===sp.token) spMsg('The opponent could not move. Reload the page: your game is saved.','bad'); }
 }
 function spLegal(from,to){ return !!sp.game.moves({square:from,verbose:true}).find(m=>m.to===to); }
-function spUser(from,to){ sp.sel=null;
-  if(sp.state!=='play'||sp.game.turn()!==sp.col||!spLegal(from,to)){ spDraw(); return; }
-  const ply=sp.sans.length, dt=Date.now()-(sp.tStart||Date.now());
-  const exp=sp.inBook?sp.bookLine[ply]:null; const spFenBefore=sp.game.fen();
-  const r=spPlay({from,to,promotion:'q'}); if(!r){ spDraw(); return; } sp.think[ply]=dt; spMovesDraw();
+const spIsPromo=(from,to)=>{ const p=sp.game.get(from); return !!p&&p.type==='p'&&(to[1]==='8'||to[1]==='1'); };
+function spPromoClose(){ const el=$('spPromo'); if(el) el.hidden=true; }
+function spPromoAsk(from,to,done){ const el=$('spPromo'); el.hidden=false;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ el.hidden=true; done(b.dataset.p); }); }
+function spUser(from,to,promo){ sp.sel=null;
+  if(sp.state!=='play'||sp.paused||sp.game.turn()!==sp.col||!spLegal(from,to)){ spDraw(); return; }
+  if(spIsPromo(from,to)&&!promo){ spDraw(); spPromoAsk(from,to,p=>spUser(from,to,p)); return; }
+  const ply=sp.sans.length, dt=Math.max(0,Date.now()-(sp.tStart||Date.now()));
+  const fenBefore=sp.game.fen(), node=sp.line?spBookNode(fenBefore):null, exp=node?node.user:null;
+  spClkTick(); if(sp.state!=='play') return;
+  const r=spPlay({from,to,promotion:promo||'q'}); if(!r){ spDraw(); return; } sp.think[ply]=dt; spMovesDraw();
   spClkMove(sp.col); sp.marks={};
-  const spA=exp&&r.san!==exp?(ACC[key(spFenBefore)]||{})[r.san]:null;
-  if(spA){ sp.inBook=false; sp.book=ply; spMovesDraw(); spMsg('<b>'+r.san+'</b> is good too ('+(spA.cp>=0?'+':'\u2212')+(Math.abs(spA.cp)/100).toFixed(2)+'). Your book ends here; from now on it is you against '+sp.lv.name+'.'); }
-  else if(exp&&r.san!==exp){ sp.inBook=false; sp.book=ply; sp.devi={i:ply,played:r.san,exp}; spMovesDraw();
-    if(sp.v){ mRec('var:'+sp.v.id,false); varRes[sp.v.id]=0; store.set('ckd-varres',varRes); }
-    spMsg('Your book ends here. From now on it is you against '+sp.lv.name+'.'+(sp.game.turn()===sp.col?' Your move.':'')); }
-  spNext(); }
+  if(exp&&r.san!==exp){ const ok=(ACC[key(fenBefore)]||{})[r.san];
+    if(ok) spMsg('<b>'+r.san+'</b> is good too ('+(ok.cp>=0?'+':'\u2212')+(Math.abs(ok.cp)/100).toFixed(2)+'). Your book goes on.');
+    else { if(!sp.devi){ sp.devi={i:ply,played:r.san,exp}; if(sp.v){ mRec('var:'+sp.v.id,false); varRes[sp.v.id]=0; store.set('ckd-varres',varRes); } }
+      spEndBook('me'); spMsg('Your book ends here.'); } }
+  spSaveLive(); spNext(); }
 function spDown(e,sq){
   if(sp.retry){ const r=sp.retry; if(r.busy||r.done) return; const g=new Chess(sp.revFens[r.i]), p=g.get(sq);
     if(sp.sel&&sp.sel!==sq&&g.moves({square:sp.sel,verbose:true}).some(m=>m.to===sq)){ spRetryMove(sp.sel,sq); return; }
     if(p&&p.color===g.turn()){ sp.view={game:g,marks:{},last:null,i:sp.ply}; sp.sel=sq; dragging=true; startGhost(e,p.color,p.type); } else sp.sel=null; spDraw(); return; }
-  if(sp.view||sp.state!=='play'||!sp.game||sp.game.turn()!==sp.col) return;
-  const p=sp.game.get(sq);
-  if(sp.sel&&sp.sel!==sq&&spLegal(sp.sel,sq)){ spUser(sp.sel,sq); return; }
-  if(p&&p.color===sp.col){ sp.sel=sq; dragging=true; startGhost(e,p.color,p.type); spDraw(); }
-  else { sp.sel=null; spDraw(); }
+  if(sp.view||sp.state!=='play'||!sp.game||sp.paused) return;
+  const p=sp.game.get(sq), mine=sp.game.turn()===sp.col;
+  if(sp.sel&&sp.sel!==sq){ if(mine&&spLegal(sp.sel,sq)){ spUser(sp.sel,sq); return; }
+    if(!mine&&!(p&&p.color===sp.col)){ spPremove(sp.sel,sq); return; } }
+  if(p&&p.color===sp.col){ sp.pre=null; sp.sel=sq; dragging=true; startGhost(e,p.color,p.type); spDraw(); }
+  else { sp.sel=null; sp.pre=null; spDraw(); }
 }
+function spPremove(from,to){ sp.sel=null; const done=promo=>{ sp.pre={from,to,promo}; spDraw(); };
+  if(spIsPromo(from,to)) spPromoAsk(from,to,done); else done(); }
 function spUp(sq){ if(sp.retry){ const from=sp.sel; if(sq&&from&&sq!==from&&new Chess(sp.revFens[sp.retry.i]).moves({square:from,verbose:true}).some(m=>m.to===sq)) spRetryMove(from,sq); else spDraw(); return; }
-  if(sq&&sp.sel&&sq!==sp.sel&&sp.state==='play'&&spLegal(sp.sel,sq)) spUser(sp.sel,sq); else spDraw(); }
+  if(sq&&sp.sel&&sq!==sp.sel&&sp.state==='play'&&!sp.paused){ if(sp.game.turn()===sp.col){ if(spLegal(sp.sel,sq)) spUser(sp.sel,sq); else spDraw(); } else spPremove(sp.sel,sq); }
+  else spDraw(); }
+
+// ---- Pause, draw offer, takeback, abandon ----
+function spPause(){ if(sp.state!=='play') return;
+  if(!sp.paused){ spClkTick(); if(sp.state!=='play') return; sp.paused=true; sp.unrated=true; sp.pauseSpent=Date.now()-(sp.tStart||Date.now()); clearTimeout(sp.botT); sp.pre=null; sp.sel=null; spMsg('<b>Paused.</b> Both clocks are stopped. This game is now unrated.'); }
+  else { sp.paused=false; sp.clk.t=Date.now(); sp.tStart=Date.now()-(sp.pauseSpent||0); spMsg('Resumed.'+(sp.game.turn()===sp.col?' Your move.':'')); }
+  spButtons(); spDraw(); spClkDraw(); spSaveLive();
+  if(!sp.paused&&sp.game.turn()!==sp.col) spBotMove(); }
+async function spOffer(){ if(sp.state!=='play'||sp.paused) return;
+  const n=sp.sans.length; if(sp.offerAt&&n-sp.offerAt<10) return spMsg('You offered a draw a few moves ago. Play on a bit first.');
+  sp.offerAt=n; const tk=sp.token, fen=sp.game.fen(); spSaveLive(); spMsg('Draw offered…');
+  let cp=null; try{ const r=await sfGo(fen,{depth:12,ms:1500}); cp=r.mate!=null?(r.mate>0?1000:-1000):r.cp; if(fen.split(' ')[1]===sp.col) cp=-cp; }catch(e){}
+  if(tk!==sp.token||sp.state!=='play') return;
+  // it takes the draw when it is no better and the game has had time to develop
+  const few=sp.game.fen().split(' ')[0].replace(/[^a-z]/gi,'').length<=7;
+  if(cp!=null&&cp<=20&&(n>=40||(n>=20&&cp<=-150)||(few&&Math.abs(cp)<=20))) spEnd('draw','Draw agreed.'); else spMsg(spBot()+' declines the draw.'+(sp.game.turn()===sp.col?' Your move.':'')); }
+const spCanTake=()=>sp.state==='play'&&!!sp.startFen&&!sp.wi;
+function spTakeback(){ if(!spCanTake()||!spMyMoves()) return; sp.token++; clearTimeout(sp.botT); sfStop(); sp.pre=null; sp.sel=null;
+  do{ sp.game.undo(); sp.fens.pop(); sp.sans.pop(); sp.ucis.pop(); }while(sp.sans.length&&sp.game.turn()!==sp.col);
+  sp.think.length=sp.sans.length; const u=sp.ucis[sp.ucis.length-1]; sp.last=u?{from:u.slice(0,2),to:u.slice(2,4)}:null; sp.tStart=Date.now();
+  spMovesDraw(); spDraw(); spTitle(); spMsg('Taken back. Your move.'); spSaveLive(); spNext(); }
+// no result: nothing is recorded
+function spVoid(why){ sp.token++; clearTimeout(sp.botT); clearInterval(spTimer); sfStop(); spDropLive(); sp.state='idle'; sp.paused=false; sp.pre=null; spPromoClose(); if(sp.prevFull!=null) store.set('ckd-spfull',sp.prevFull);
+  if(sp.clk) sp.clk.on=false; spButtons(); spClkDraw(); spMovesDraw(); spDraw(); spMsg(why); }
+let spArm=0;
+function spAbandonClick(){
+  if(sp.state!=='play') return spNew(false);
+  const counts=spMyMoves()>=5;
+  if(Date.now()-spArm>6000){ spArm=Date.now(); $('spNew').textContent=counts?'Press again: abandon and lose':'Press again: abandon'; setTimeout(()=>{ if(Date.now()-spArm>=6000) spButtons(); },6100); return; }
+  spArm=0;
+  if(counts) spEnd('loss','You abandoned the game.'); else spVoid('Game abandoned before move 5: no result.'); }
 
 // ---- End of game and the full game check ----
 // Every game is saved as a full record: moves, your think time per move, Stockfish's score at every position after the book,
 // the best move at each of your moves, and a class for each of your moves. Records live in this browser and in your
 // Claude account (data/users/<you>/spar/games), so Claude can read and analyse them when you ask.
 function spEnd(res,why){
-  if(sp.state==='over') return; sp.token++; sfStop(); clearInterval(spTimer); if(sp.clk) sp.clk.on=false;
+  if(sp.state!=='play') return; sp.token++; clearTimeout(sp.botT); sfStop(); clearInterval(spTimer); if(sp.clk) sp.clk.on=false; sp.paused=false; sp.pre=null; spPromoClose(); spDropLive(); spBeep('end');
   if(sp.wi){ const wiOk=sp.wi.goal==='draw'?res!=='loss':res==='win'; mRec(wiKey(sp.wi),wiOk,false); why+=(sp.wi.src==='pz'?' Stockfish\u2019s best move at the start was <b>'+sp.wi.best+'</b>.':(sp.wi.played===sp.wi.best?' In your real game you found the best move here (<b>'+sp.wi.best+'</b>); it slipped away later.':' In your real game you played <b>'+sp.wi.played+'</b> here; Stockfish\u2019s best was <b>'+sp.wi.best+'</b>.'))+(wiOk?' Done: this one leaves the pile.':' It comes back tomorrow.'); }
-  spKind=sp.wi?'win':'line'; store.set('ckd-spkind',spKind);
   sp.state='over'; sp.res=res; sp.why=why; spButtons(); spClkDraw();
   // Spar rating: Elo update against the engine's calibrated level (replays from a chosen position don't count)
-  if(!sp.startFen&&sp.sans.length>sp.book+1){ const E=1/(1+Math.pow(10,(sp.lv.rating-spRate.r)/400)), S=res==='win'?1:(res==='draw'?.5:0), K=spRate.n<10?40:20;
+  if(!sp.startFen&&!sp.unrated&&spMyMoves()>=1){ const E=1/(1+Math.pow(10,(sp.lv.rating-spRate.r)/400)), S=res==='win'?1:(res==='draw'?.5:0), K=spRate.n<10?40:20;
     sp.rdelta=Math.round(K*(S-E)); spRate.r+=K*(S-E); spRate.n++; store.set('ckd-sparrate',spRate); } else sp.rdelta=null;
   const snap={id:'g'+Date.now(),fens:sp.fens.slice(),sans:sp.sans.slice(),ucis:sp.ucis.slice(),think:sp.think.slice(),col:sp.col,book:sp.book,res,why,
-    line:sp.line,lineId:sp.lineId,v:sp.v,lv:sp.lv,startFen:sp.startFen,clock:spPref.clk,rdelta:sp.rdelta,rating:Math.round(spRate.r),devi:sp.devi||null};
+    line:sp.line,lineId:sp.lineId,v:sp.v,lv:sp.lv,startFen:sp.startFen,clock:sp.clk?sp.clk.tc:spClock,unrated:!!sp.unrated,rdelta:sp.rdelta,rating:Math.round(spRate.r),devi:sp.devi||null};
   sp.pending=snap.id; spChips();
   spMsg(why+(sp.rdelta!=null?' Spar rating '+(sp.rdelta>=0?'+':'')+sp.rdelta+'.':'')+' Checking every move at full depth…',res==='win'?'good':(res==='loss'?'bad':''));
   spReview(snap);
@@ -1501,12 +1653,11 @@ const spData=G=>spLabC.get(G)||spLabels(G);
 // The moments below drive Leak #1, the Calculate "Spar mistakes" positions and the mentor. Your moves only, after the drill book.
 // A mate counts as found only if you played the fastest one: with mate in 1-3 on the board, a slower move is Leak #1 even if it still mates later.
 function spClassify(G){
-  const F=spFens(G), acc={mid:[],end:[]}; spLabels(G); G.moms=[];
+  const F=spFens(G); const {lab}=spLabels(G); G.moms=[];
   const oldReply={}; (G._oldMoms||[]).forEach(m=>{ const r=/they have <b>([^<]+)<\/b>/.exec(m.txt||''); if(r) oldReply[m.i]=r[1]; });
   for(let i=G.book;i<G.sans.length;i++){ if(!spIsMine(G,i,F)) continue;
     const b=spDec(G.ev[i]), a=spDec(G.ev[i+1]); if(!b||!a) continue;
-    const drop=spWp(b)-spWp(a), A=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,drop))-3.1669));
-    acc[spPhase(F[i])].push(A);
+    const drop=spWp(b)-spWp(a);
     const best=G.best[i], played=G.sans[i], forcingP=/[+#x]/.test(played), forcingB=best&&/[+#x]/.test(best);
     const reply=(G.reply&&G.reply[i])||oldReply[i]||null, secs=G.think&&G.think[i]!=null?Math.round(G.think[i]/1000):null;
     const fast=secs!=null&&secs<=5?' You moved in '+secs+'s: the first idea fooled you.':'';
@@ -1514,27 +1665,37 @@ function spClassify(G){
     if(b.mate!=null&&b.mate>0){
       const quickest=played.includes('#')||played===best||(a.mate!=null&&a.mate>0&&a.mate<b.mate);
       if(quickest){ if(forcingP){ kind='right'; txt=(b.mate===1?'Mate in 1, and you played it.':'Mate in '+b.mate+' on the board, and you played the fastest way.')+(secs!=null?' ('+secs+'s)':''); } }
+      else if(b.mate>5||(b.mate>3&&(a.mate>0||(a.mate==null&&a.cp>=500)))){ if(drop>=10&&best!==played){ kind='wrong'; txt='Best was <b>'+best+'</b>.'+fast; } }
       else if(a.mate!=null&&a.mate>0){ if(b.mate<=3){ kind='leak'; txt='Missed mate in '+b.mate+': <b>'+best+'</b>'+(b.mate===1?' mates at once':' mates fastest')+'. You played '+played+', still mating but slower (mate in '+(a.mate+1)+'). In a real game a slower mate gives them time to escape and costs you clock. Mate first in the scan.'+fast; } }
       else { kind='leak'; txt='Missed mate in '+b.mate+'. <b>'+best+'</b> mates. You played '+played+' ('+spCpTxt(a)+' after it). Mate comes first in the scan.'+fast; }
     } else {
       const winning=b.mate==null&&b.cp>=200;
       // Same rule as scripts/leak-scan.py: at least +1.00 before, a fall of 1.50 or more, and the best move was a check, capture or mate
       const cpA=a.mate!=null?(a.mate>0?1000:-1000):a.cp;
-      if(b.cp>=100&&b.cp-cpA>=150&&forcingB&&best!==played){ kind='leak'; txt='You were winning ('+spCpTxt(b)+'). The forcing move <b>'+best+'</b> '+(/[+#]/.test(best)?'(a check)':'(a capture)')+' kept it; '+played+' dropped to '+spCpTxt(a)+'.'+(played.includes('x')&&/[+#]/.test(best)?' You captured before checking: checks come before captures.':'')+fast; }
+      if(b.cp>=100&&b.cp-cpA>=150&&cpA<500&&forcingB&&best!==played){ kind='leak'; txt='You were winning ('+spCpTxt(b)+'). The forcing move <b>'+best+'</b> '+(/[+#]/.test(best)?'(a check)':'(a capture)')+' kept it; '+played+' dropped to '+spCpTxt(a)+'.'+(played.includes('x')&&/[+#]/.test(best)?' You captured before checking: checks come before captures.':'')+fast; }
       else if(drop>=10&&best!==played){ kind='wrong'; txt='Best was <b>'+best+'</b>.'+(reply&&/[+#x]/.test(reply)?' After your move they have <b>'+reply+'</b>. That is the reply to check before you move.':'')+fast; }
       else if(played===best&&winning&&forcingP){ kind='right'; txt='Winning ('+spCpTxt(b)+') and you found the best forcing move. That is the scan working.'+(secs!=null?' ('+secs+'s)':''); }
     }
-    if(kind) G.moms.push({i,kind,tag:kind==='leak'?'Leak #1':(kind==='right'?'Found it':SP_CLS[G.cls[i]]||'Mistake'),txt,sc:spCpTxt(b)+' → '+(played.includes('#')?'checkmate':spCpTxt(a))});
+    const extra=kind==='leak'||kind==='wrong'?{cat:kind==='leak'?'leak':spCat(G,F,i),drop:Math.max(0,Math.round(drop*10)/10),fast:secs!=null&&secs<=5,end:spPhase(F[i])==='end'}:null;
+    if(kind) G.moms.push({...extra,i,kind,tag:kind==='leak'?'Leak #1':(kind==='right'?'Found it':SP_CLS[G.cls[i]]||'Mistake'),txt,sc:spCpTxt(b)+' → '+(played.includes('#')?'checkmate':spCpTxt(a))});
   }
   if(G.devi){ const d=G.devi, b=spDec(G.ev[d.i]), a=spDec(G.ev[d.i+1]); G.moms.push({i:d.i,kind:'book',tag:'Opening note',txt:'You played '+d.played+'; your drill line has <b>'+d.exp+'</b>. Not a mistake to worry about here — the drill will show you the line again quietly.',sc:b&&a?spCpTxt(b)+' → '+spCpTxt(a):''}); }
-  const avg=x=>x.length?Math.round(x.reduce((p,q)=>p+q,0)/x.length):null;
+  const phase=ph=>RV.accuracy(lab,F,G.col,i=>i>=G.book&&spPhase(F[i])===ph);
   const myCls=G.cls.filter((c,i)=>spIsMine(G,i,F));
-  Object.assign(G,{v:5,acc:G.col==='w'?G.accW:G.accB,mid:avg(acc.mid),end:avg(acc.end),leak:G.moms.filter(m=>m.kind==='leak').length,
+  Object.assign(G,{v:6,acc:G.col==='w'?G.accW:G.accB,mid:phase('mid'),end:phase('end'),leak:G.moms.filter(m=>m.kind==='leak').length,
     blun:myCls.filter(c=>c==='blun'||c==='mist').length,great:myCls.filter(c=>c==='great'||c==='brill').length});
   delete G._oldMoms; return G;
 }
+// why a move that lost ground went wrong, from their best reply
+function spCat(G,F,i){ const an=G.an&&G.an[i+1]; let u=an&&an.b; if(!u&&G.reply&&G.reply[i]){ const m=new Chess(F[i+1]).move(G.reply[i]); if(m) u=m.from+m.to; } if(!u) return 'reply';
+  const g=new Chess(F[i+1]), r=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}); if(!r) return 'reply';
+  const mine=G.ucis[i]; if(r.captured&&r.to===mine.slice(2,4)) return 'loose';
+  // could they already do it before I moved? Give them the move in the position before mine
+  const f=F[i].split(' '); f[1]=f[1]==='w'?'b':'w'; f[3]='-'; const t=new Chess();
+  if((r.captured||/[+#]/.test(r.san))&&t.load(f.join(' '))){ const was=t.moves({verbose:true}).find(m=>m.from===r.from&&m.to===r.to); if(was&&(was.captured?was.captured===r.captured:/[+#]/.test(was.san))) return 'threat'; }
+  return 'reply'; }
 // Re-grade games saved before the current rules (their stored scores are kept; only the grading changes)
-function spUpgrade(){ let ch=false; spGames.forEach(G=>{ if((G.v||1)<4&&G.ev&&G.best){ G._oldMoms=G.moms; spClassify(G); G.mentor=null; G.saved=false; ch=true;
+function spUpgrade(){ let ch=false; spGames.forEach(G=>{ if((G.v||1)<6&&G.ev&&G.best){ G._oldMoms=G.moms; const pre4=(G.v||1)<4; spClassify(G); delete G._oldMoms; if(pre4) G.mentor=null; G.saved=false; ch=true;
     const h=spHist.g.find(x=>x.id===G.id); if(h) Object.assign(h,{acc:G.acc,leak:G.leak,blun:G.blun}); } });
   if(ch){ store.set('ckd-spargames',spGames); store.set('ckd-spar',spHist); CALC.splice(0,CALC.length,...CALC.filter(c=>!c.spar)); spSync(); } return ch; }
 
@@ -1562,9 +1723,9 @@ function spAnalyse(G,o){
 const spRefresh=G=>{ if(sp.rev===G&&mode==='spar') spRvUpdate(); };
 
 async function spReview(S){
-  const G={id:S.id,v:5,t:Date.now(),d:today(),line:S.line?S.line.name:(S.startFen?'Own position':'Move 1'),lineId:S.lineId||null,
+  const G={id:S.id,v:6,t:Date.now(),d:today(),line:S.line?S.line.name:(S.startFen?'Own position':'Move 1'),lineId:S.lineId||null,
     variation:S.v?S.v.path.join(' '):null,lv:S.lv.id,lvName:S.lv.name,col:S.col,res:S.res,why:S.why,book:S.book,startFen:S.startFen||null,
-    clock:S.clock,rdelta:S.rdelta,rating:S.rating,devi:S.devi||null,sans:S.sans.slice(),ucis:S.ucis.slice(),think:S.think.slice(),ev:[],best:S.sans.map(()=>null),reply:S.sans.map(()=>null),cls:[],moms:[],partial:true};
+    clock:S.clock,unrated:S.unrated,rdelta:S.rdelta,rating:S.rating,devi:S.devi||null,sans:S.sans.slice(),ucis:S.ucis.slice(),think:S.think.slice(),ev:[],best:S.sans.map(()=>null),reply:S.sans.map(()=>null),cls:[],moms:[],partial:true};
   const tail=()=>S.why+(S.rdelta!=null?' Spar rating '+(S.rdelta>=0?'+':'')+S.rdelta+'.':''), tone=S.res==='win'?'good':(S.res==='loss'?'bad':'');
   let hist=null;
   const record=()=>{ G.pgn=spPgnOf(G); if(!hist){ hist={d:G.d,line:G.line,lv:G.lv,col:G.col,res:G.res,n:G.sans.length,id:G.id}; spHist.g.push(hist); spHist.g=spHist.g.slice(-200); }
@@ -1620,7 +1781,7 @@ function spPasted(P,col,text){
   if(spRunning[id]) return; // already on it
   if(old){ $('rvText').value=''; spOpen(old,false); return; }
   const h=P.headers, res=P.result;
-  const G={id,pasted:true,v:5,t:Date.now(),d:h.Date?String(h.Date).replace(/\./g,'-'):'',col,wn:h.White||'White',bn:h.Black||'Black',line:h.Opening||'Pasted game',
+  const G={id,pasted:true,v:6,t:Date.now(),d:h.Date?String(h.Date).replace(/\./g,'-'):'',col,wn:h.White||'White',bn:h.Black||'Black',line:h.Opening||'Pasted game',
     res:res==='1/2-1/2'?'draw':res?((res==='1-0')===(col==='w')?'win':'loss'):null,result:res,book:0,startFen:P.startFen,sans:P.sans,ucis:P.ucis,think:RV.times(P),ev:[],best:P.sans.map(()=>null),reply:P.sans.map(()=>null),cls:[],moms:[],pgn:text,partial:true};
   const tok=++spJob, t0=Date.now(); let opened=false;
   const bar=()=>spPasteMsg('Reviewing… '+(G.prog?G.prog.d+'/'+G.prog.t:'')+'<progress max="'+(G.prog&&G.prog.t||1)+'" value="'+(G.prog?G.prog.d:0)+'"></progress>');
@@ -1648,7 +1809,7 @@ function spSound(c){ if(spMute||(c!=='brill'&&c!=='great')) return; try{ spAC=sp
 function spRvClose(){ clearTimeout(spPlayT); sp.retry=null; sp.side=null; $('mSpar').classList.remove('reviewing'); $('spRev').classList.remove('show'); $('spRevBtns').hidden=true; $('spPgnMsg').textContent=''; }
 function spClose(){ const G=sp.rev; spRvClose(); sp.rev=null; sp.view=null; sp.orient=sp.col; if(G&&(G.pasted||!sp.sans.length||sp.fens.length!==sp.sans.length+1)){ sp.state='idle'; sp.game=new Chess(); sp.fens=[sp.game.fen()]; sp.sans=[]; sp.ucis=[]; sp.orient='w'; sp.think=[]; sp.book=0; sp.startFen=null; } spMovesDraw(); spDraw(); spButtons(); spHistDraw(); }
 function spOpen(G,fresh){
-  clearTimeout(spPlayT); sp.retry=null; sp.side=null; sp.rev=G; if(G.pasted&&G.pgn&&!(G.think&&G.think.length)){ const P=RV.parse(G.pgn); if(!P.error) G.think=RV.times(P); } if(!G.cls||!G.cls.length||G.accW===undefined||!spLabC.has(G)) spLabels(G);
+  clearTimeout(spPlayT); sp.retry=null; sp.side=null; sp.rev=G; if(G.pasted&&G.pgn&&!(G.think&&G.think.length)){ const P=RV.parse(G.pgn); if(!P.error) G.think=RV.times(P); } if((G.v||1)<6&&G.ev&&G.best){ G._oldMoms=G.moms; spClassify(G); } if(!G.cls||!G.cls.length||G.accW===undefined||!spLabC.has(G)) spLabels(G); if(G.pasted) spChessCom(G);
   sp.revFens=spData(G).R.fens; sp.orient=G.col; sp.view={}; spTab='sum';
   if(!fresh){ sp.state='idle'; sp.game=new Chess(sp.revFens[sp.revFens.length-1]); if(G.pasted){ sp.sans=[]; sp.fens=[sp.game.fen()]; sp.ucis=[]; } }
   $('mSpar').classList.add('reviewing'); $('spRev').classList.add('show'); sp.ply=G.sans.length;
@@ -1678,11 +1839,12 @@ function spSumDraw(){
   const cnt=(k,c)=>G.cls.filter((v,i)=>v===k&&spTurn(F[i])===c).length;
   const open=!!(el.querySelector('#rvMore')||{}).open;
   const dec=spDecided(G);
-  let h=spProg(G)+(dec?'<button class="rvdec"'+(dec.ply!=null?' data-p="'+dec.ply+'"':'')+'>'+dec.txt+'</button>':'')+
-    '<div class="rvacc">'+['w','b'].map(c=>'<div><span>'+esc(spName(G,c))+' · '+(c==='w'?'White':'Black')+'</span><b>'+f(c==='w'?G.accW:G.accB)+'</b></div>').join('')+'</div>'+
+  const gave=spGaveUp(G);
+  let h=spProg(G)+(gave?'<button class="rvdec rvgave" data-p="'+G.sans.length+'">'+gave+'</button>':'')+(dec?'<button class="rvdec"'+(dec.ply!=null?' data-p="'+dec.ply+'"':'')+'>'+dec.txt+'</button>':'')+
+    '<div class="rvacc">'+['w','b'].map(c=>'<div><span>'+esc(spName(G,c))+' · '+(c==='w'?'White':'Black')+'</span><b>'+(G.cc?G.cc[c]+'%':f(c==='w'?G.accW:G.accB))+'</b><span class="small">'+(G.cc?'Chess.com':'accuracy'+(RV.rough(G.sans.length)?' · rough: short game':''))+'</span></div>').join('')+'</div>'+
     spGraph(G)+'<button class="primary rvgo" id="rvStart">Start review</button><table class="rvcnt"><tr><th>White</th><th></th><th>Black</th></tr>'+
     RV.ORDER.map(k=>'<tr><td style="color:'+SP_ICON[k][0]+'">'+cnt(k,'w')+'</td><td>'+spIcon(k)+SP_CLS[k]+'</td><td style="color:'+SP_ICON[k][0]+'">'+cnt(k,'b')+'</td></tr>').join('')+
-    '</table><p class="small rvnote">Accuracy and labels are this app’s own, worked out with Stockfish. They are not Chess.com’s.</p>';
+    '</table><p class="small rvnote">'+(G.cc?'The accuracy is Chess.com’s own published figure. The move labels are this app’s, worked out with Stockfish.':'Accuracy and labels are worked out here with Stockfish. The accuracy is tuned to match Chess.com’s, usually within a few points.')+'</p>';
   const mine=G.sans.map((m,i)=>i).filter(i=>i>=G.book&&spIsMine(G,i,F)&&G.think&&G.think[i]!=null);
   const bad=mine.filter(i=>['inacc','mist','miss','blun'].includes(G.cls[i])), ok=mine.filter(i=>!bad.includes(i)), av=L=>L.length?Math.round(L.reduce((a,i)=>a+G.think[i],0)/L.length/1000):null;
   const right=G.moms.filter(m=>m.kind==='right'), wrong=G.moms.filter(m=>m.kind!=='right');
@@ -1702,6 +1864,30 @@ function spSumDraw(){
 const SP_KEY=['brill','great','inacc','mist','miss','blun'];
 // White's winning chances in the position after i moves
 const spWw=(G,i)=>{ const s=spWhite(G,i); return s?(s.mate===0?(spTurn(sp.revFens[i])==='w'?0:100):spWp(s)):null; };
+// Gave up or flagged while still in the game: say so first, with the move. (Scores are from my side.)
+function spGaveUp(G){
+  if(G.res!=='loss') return null;
+  const head=G.pasted&&G.pgn?((/\[Termination\s+"([^"]*)"/.exec(G.pgn)||[])[1]||''):'';
+  const why=G.pasted?head:(G.why||''), how=/resign/i.test(why)?'You resigned':/ran out of time|on time|time forfeit/i.test(why)?'You lost on time':/abandon/i.test(why)?'You left the game':null;
+  if(!how) return null; const n=G.sans.length, s=spDec(G.ev&&G.ev[n]); if(!s) return null;
+  if(s.mate!=null?s.mate<=0:s.cp<-150) return null;
+  const fen=sp.revFens[n], u=G.an&&G.an[n]&&G.an[n].b, mine=spTurn(fen)===G.col, best=mine&&u?RV.san(fen,u):null;
+  const winning=s.mate!=null||s.cp>=150;
+  return '<b>'+how+' at '+spCpTxt(s)+'.</b> '+(winning?(best?'<b>'+best+'</b> was winning.':'You were winning.'):'The game was still playable'+(best?': <b>'+best+'</b> was the move.':'.')); }
+// Chess.com's published accuracy for a pasted game of mine (GitHub page only; the copy inside Claude cannot reach Chess.com)
+async function spChessCom(G){
+  if(G.cc||!G.pasted||!G.pgn||window.CKD_STANDALONE===false||G.ccTried) return;
+  const h={}; G.pgn.replace(/\[(\w+)\s+"([^"]*)"\]/g,(a,k,v)=>{ h[k]=v; return a; });
+  const link=/chess\.com\/(?:analysis\/)?(?:game\/)?(?:live|daily)\/(\d+)/.exec((h.Link||'')+' '+(h.Site||''));
+  if(!link&&!/chess\.com/i.test(h.Site||'')) return;
+  const me=G.col==='w'?h.White:h.Black; if(!me||!RV.NAMES.some(x=>x.toLowerCase()===me.toLowerCase())) return;
+  const months=new Set(); [h.EndDate,h.UTCDate,h.Date].forEach(d=>{ const m=/^(\d{4})\.(\d\d)\.(\d\d)/.exec(d||''); if(m) for(const off of [0,86400000]){ const t=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])+off); months.add(t.getUTCFullYear()+'/'+String(t.getUTCMonth()+1).padStart(2,'0')); } });
+  G.ccTried=true;
+  for(const ym of months){ try{ const r=await fetch('https://api.chess.com/pub/player/'+me.toLowerCase()+'/games/'+ym); if(!r.ok) continue;
+      for(const g of ((await r.json()).games||[])){ let same=!!link&&String(g.url).split('/').pop()===link[1];
+        if(!same&&g.pgn){ const P=RV.parse(g.pgn.replace('[Result "*"]','')); same=!P.error&&P.ucis.join()===G.ucis.join(); }
+        if(same){ if(g.accuracies){ G.cc={w:g.accuracies.white,b:g.accuracies.black}; if(spReviews.some(x=>x.id===G.id)) spKeepReview(G); spRefresh(G); } return; } } }
+    catch(e){ G.ccTried=false; } } }
 // One line on what decided the game, from the engine scores only. {txt, ply}
 function spDecided(G){
   if(G.partial&&G.prog&&G.prog.ph==='quick') return null;
@@ -1860,15 +2046,17 @@ function spPgnOf(G){
   const off=G.startFen&&G.startFen.split(' ')[1]==='b'?1:0; let s='';
   G.sans.forEach((m,i)=>{ const j=i+off; if(j%2===0) s+=spMoveNo(G,i)+'. '; else if(i===0) s+=spMoveNo(G,i)+'... '; s+=m+' '; });
   return h+'\n'+s+res+'\n'; }
-function spEnter(){ spChips(); spHistDraw(); spButtons(); if(sp.rev) spRvUpdate(); spDraw(); spLoadCloud().then(spSync); SFR.init().catch(()=>{});
-  if(!sp.game){ spMsg('Loading Stockfish…'); sfInit().then(()=>{ if(!sp.game&&mode==='spar') spMsg('Stockfish is ready'+(SF.kind==='asm'?' (slower mode on this device: WebAssembly is blocked, so the game check runs at depth 16)':'')+'. Pick an opponent and press <b>New game</b>.'); })
-    .catch(()=>{ if(!sp.game) spMsg('Stockfish couldn’t load. Check your connection, then press New game to try again.','bad'); }); } }
+function spEnter(){ spLoadShares(); spLoadMaia().catch(()=>{}); spLiFetch(); spChips(); spHistDraw(); spButtons(); if(sp.rev) spRvUpdate(); spDraw(); spLoadCloud().then(spSync); SFR.init().catch(()=>{});
+  if(!sp.game){ spMsg('Loading Stockfish…'); sfInit().then(()=>{ if(!sp.game&&mode==='spar') spMsg('Ready'+(SF.kind==='asm'?' (slower mode on this device: WebAssembly is blocked, so the game check searches less deeply)':'')+'. Press <b>Start the game</b>.'); })
+    .catch(()=>{ if(!sp.game) spMsg('Stockfish couldn’t load. Check your connection, then press Start the game to try again.','bad'); }); } }
 
-$('spNew').addEventListener('click',()=>{ if(sp.state==='play'||sp.state==='book'){ sp.token++; sfStop(); clearInterval(spTimer); sp.state='idle'; } spNew(false); });
+$('spNew').addEventListener('click',spAbandonClick);
+$('spPause').addEventListener('click',spPause); $('spDraw').addEventListener('click',spOffer); $('spTake').addEventListener('click',spTakeback);
+$('spSnd').addEventListener('click',()=>{ spMute=!spMute; store.set('ckd-spmute',spMute); spButtons(); });
 $('spAgain').addEventListener('click',()=>spNew(true));
 
 $('spResign').addEventListener('click',()=>{ if(sp.state==='play') spEnd('loss','You resigned.'); });
-$('spFromHere').addEventListener('click',()=>{ if(!sp.rev||sp.ply>=sp.rev.sans.length) return; sp.col=sp.rev.col; sp.startFen=sp.revFens[sp.ply]; sp.v=null; sp.line=null; sp.lineId=null; spNew(true); });
+$('spFromHere').addEventListener('click',()=>{ if(!sp.rev||sp.ply>=sp.rev.sans.length) return; sp.wi=null; sp.col=sp.rev.col; sp.startFen=sp.revFens[sp.ply]; sp.v=null; sp.line=null; sp.lineId=null; spNew(true); });
 $('spPgn').addEventListener('click',()=>{ if(!sp.rev) return; const t=sp.rev.pgn||spPgnOf(sp.rev); const fb=()=>{ $('spPgnMsg').innerHTML=''; const ta=document.createElement('textarea'); ta.id='spPgnTxt'; ta.value=t; ta.rows=6; ta.style.cssText='width:100%;font:13px monospace;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px'; $('spPgnMsg').appendChild(document.createTextNode('Select all and copy:')); $('spPgnMsg').appendChild(ta); ta.select(); };
   try{ navigator.clipboard.writeText(t).then(()=>{ $('spPgnMsg').textContent='Copied. Paste it at lichess.org/paste for a full computer analysis.'; },fb); }catch(e){ fb(); } });
 
@@ -1883,6 +2071,8 @@ function spNumber(){ let m=spGames.reduce((a,x)=>Math.max(a,x.no||0),0), ch=fals
 spNumber(); spUpgrade(); spGames.forEach(spAddCalc);
 
 setMode('daily');
+// a game in progress comes straight back
+if(localStorage.getItem('ckd-spgame')){ setMode('spar'); spResume(); }
 
 // ---- Cloud sync: progress is saved to your Claude account (private to you) and merged across devices ----
 (function(){
