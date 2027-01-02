@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opening repertoire drill</title>
+<link rel="icon" href="data:,">
 <meta name="claude:search" content="A chess opening trainer. You play your own repertoire moves against realistic replies, with a move panel, eval bar, missed-move review, spaced repetition, calculation puzzles and endgame practice. Looks like a Chessreps-style drill board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +194,11 @@ label.opt{flex-wrap:wrap}label.opt .nm{flex:1}label.opt .dots{flex-basis:100%;di
 .clk span{font-size:13px;color:var(--muted)}.clk b{font-size:22px}
 .clk.run{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent)}
 .clk.low b{color:var(--bad)}
+.sppromo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:60;background:var(--bg);border:2px solid var(--brass);border-radius:10px;padding:12px;box-shadow:0 8px 30px #0008}
+.sppromo[hidden]{display:none}
+.sq.pre{box-shadow:inset 0 0 0 100px rgba(180,60,60,.45)}
+.sptc{padding:2px 10px;font-size:13px}.sptc.on{border-color:var(--brass);font-weight:700}
+.rvgave{border-color:var(--bad)}
 .spnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:6px 0 12px}
 .spnums div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel)}
 .spnums span{display:block;font-size:12px;color:var(--muted)}.spnums b{font-size:20px;font-variant-numeric:tabular-nums}
@@ -410,7 +416,7 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
   #mSpar.reviewing #rvSum .spgraph svg{height:44px}
 }
 @media (max-height:720px) and (max-width:860px){#rvSum .spgraph svg{height:36px}.rveval b{font-size:15px}}
-</style><link rel="preload" as="script" href="env.js?v=c3d58a12"><link rel="preload" as="script" href="js/12_book.js?v=c3d58a12"><link rel="preload" as="script" href="js/13_review.js?v=c3d58a12"><link rel="preload" as="script" href="js/01_app.js?v=c3d58a12"><link rel="preload" as="script" href="js/02_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/03_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/04_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/05_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/06_ckxJs.js?v=c3d58a12"><link rel="preload" as="script" href="js/07_sfxJs.js?v=c3d58a12"><link rel="preload" as="script" href="js/08_part.js?v=c3d58a12"><link rel="preload" as="script" href="js/09_evbarJs.js?v=c3d58a12"><link rel="preload" as="script" href="js/10_countMode.js?v=c3d58a12"><link rel="preload" as="script" href="e19.js?v=c3d58a12"><link rel="preload" as="script" href="t1.js?v=c3d58a12"><link rel="preload" as="script" href="egown.js?v=c3d58a12"><link rel="preload" as="script" href="eg_glue.js?v=c3d58a12"><link rel="preload" as="script" href="backup.js?v=c3d58a12"><link rel="preload" as="script" href="planlib.js?v=c3d58a12"><link rel="preload" as="script" href="plancore.js?v=c3d58a12"><link rel="preload" as="script" href="plan.js?v=c3d58a12"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=c3d58a12"><link rel="preload" as="fetch" href="predata.json?v=c3d58a12" crossorigin>
+</style><link rel="preload" as="script" href="env.js?v=d40201a7"><link rel="preload" as="script" href="js/12_book.js?v=d40201a7"><link rel="preload" as="script" href="js/13_review.js?v=d40201a7"><link rel="preload" as="script" href="js/14_maia.js?v=d40201a7"><link rel="preload" as="script" href="js/01_app.js?v=d40201a7"><link rel="preload" as="script" href="js/02_part.js?v=d40201a7"><link rel="preload" as="script" href="js/03_part.js?v=d40201a7"><link rel="preload" as="script" href="js/04_part.js?v=d40201a7"><link rel="preload" as="script" href="js/05_part.js?v=d40201a7"><link rel="preload" as="script" href="js/06_ckxJs.js?v=d40201a7"><link rel="preload" as="script" href="js/07_sfxJs.js?v=d40201a7"><link rel="preload" as="script" href="js/08_part.js?v=d40201a7"><link rel="preload" as="script" href="js/09_evbarJs.js?v=d40201a7"><link rel="preload" as="script" href="js/10_countMode.js?v=d40201a7"><link rel="preload" as="script" href="e19.js?v=d40201a7"><link rel="preload" as="script" href="t1.js?v=d40201a7"><link rel="preload" as="script" href="egown.js?v=d40201a7"><link rel="preload" as="script" href="eg_glue.js?v=d40201a7"><link rel="preload" as="script" href="backup.js?v=d40201a7"><link rel="preload" as="script" href="planlib.js?v=d40201a7"><link rel="preload" as="script" href="plancore.js?v=d40201a7"><link rel="preload" as="script" href="plan.js?v=d40201a7"><link rel="preload" as="script" href="js/11_mvPanelJs.js?v=d40201a7"><link rel="preload" as="fetch" href="predata.json?v=d40201a7" crossorigin>
 </head>
 <body>
 <nav class="modes" aria-label="Training modes">
@@ -508,8 +514,8 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
    <div id="mDaily">
     <div class="card">
       <h1>Daily set</h1>
-      <details class="help"><summary>How the Daily set works</summary><p class="sub">28 exercises, aimed at what your last 200 games show (checked 4 Dec 2026, rapid and classical): 58% of your 2+ pawn drops let them answer with a check or capture, and in 12 of 20 sampled drops where the best move was quiet, the threat was already on the board before you moved. Leak #1 fell again (41% of games where you got winning). So: 7 Their threats (including the exact positions from your own games), 2 from <b>What cost you games</b>, 4 Blind positions, 4 Scans, 2 Busy middlegames, 2 Caro middlegames (your Caro had more games that were fine at move 12 and then lost than any other opening, and it is where ...Qa5+ keeps being missed), 1 Early sac mate, then 2 opening variations, 2 endgame course positions and 2 endgame puzzles. Blind positions give no theme and no hints, and 1 in 5 has no tactic at all, like a real game. Press <b>Next</b>, solve it, then come back here. New positions are picked a little above your drill rating, so the set gets harder as you get better; positions you get wrong come back tomorrow, then after 3 and 7 days.</p></details>
-      <div class="leak"><b>What your last 200 games show:</b> the move that turned the game was usually not a missed tactic of yours. It was their threat, already on the board, or a piece of yours left loose (117 times they simply took an undefended piece). Today's Their threats positions are those moments from your own games.</div>
+      <details class="help"><summary>How the Daily set works</summary><p class="sub">10 exercises, threats first: 3 Their threats, 1 What cost you games, 1 Scan, 1 Blind, 2 Openings, 1 endgame (course one day, puzzle the next) and 1 that rotates (setup triggers, busy middlegames, Caro middlegames, early mates). Anything due for review fills its slot before a new item. Everything else stays in its own tab.</p></details>
+      <div class="leak"><b>What your last 200 games show:</b> the move that turned the game was usually their threat, already on the board, or a piece of yours left loose. That is why threats come first.</div>
       <div class="streak" id="dStreak"></div>
       <div class="small" id="dRates" style="margin:-6px 0 10px"></div>
       <div class="row" style="margin:4px 0 10px"><button class="primary" id="dNext">Next</button></div>
@@ -553,7 +559,7 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
     <div class="card">
       <h1>Spar</h1>
       <div class="rvpaste"><label for="rvText">Review a game</label><div><textarea id="rvText" rows="2" spellcheck="false" placeholder="Paste a PGN, a move list or a lichess.org link"></textarea><button id="rvGo" class="primary">Review</button></div><div id="rvMsg" class="rvmsg" role="status" aria-live="polite"></div><div id="rvRecent"></div></div>
-      <details class="help"><summary>How Spar works</summary><p class="sub">Your mentor sets up every game: the opponent’s strength, the line, the clock and what to focus on. You just play. Afterwards every move is checked at depth 22, and the mentor tells you where you went wrong, where you went right, and the one thing to fix next game.</p></details>
+      <details class="help"><summary>How Spar works</summary><p class="sub">Two full games from your setup lines, then one Win it position. The opponent plays your line’s replies as often as real players do, then moves like a person of about 1500 (Maia). The clock keeps running on other tabs and through a reload. Pausing makes the game unrated. Abandoning after move 5 is a loss. Afterwards every position is checked with Stockfish and the sharp ones are searched more deeply.</p></details>
       <p class="leak">Every move: <b>mate?</b> → <b>checks</b> → <b>captures</b> → then <b>their threats</b>. No hints during the game, same as Lichess.</p>
       <div class="clocks" id="spClocks" hidden><div class="clk" id="spClkThem"><span>Stockfish</span><b>10:00</b></div><div class="clk" id="spClkMe"><span>You</span><b>10:00</b></div></div>
       <div class="status" id="spStatus" role="status" aria-live="polite">Loading Stockfish…</div>
@@ -561,6 +567,12 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
         <button class="primary" id="spNew">Start the game</button>
         <button id="spAgain" disabled>Rematch this line</button>
         <button id="spResign" disabled>Resign</button>
+        <button id="spPause" hidden>Pause</button>
+        <button id="spDraw" hidden>Offer draw</button>
+        <button id="spTake" hidden>Take back</button>
+        <button id="spSnd">🔊 Sounds on</button>
+      </div>
+      <div class="sppromo" id="spPromo" hidden><span>Promote to</span><button data-p="q">Queen</button><button data-p="r">Rook</button><button data-p="b">Bishop</button><button data-p="n">Knight</button>
       </div>
       <div class="moves" id="spMoves"></div>
       <div class="mplan" id="spPlan"></div>
@@ -574,7 +586,7 @@ button.rvm.on,.rvpv button.on{background:color-mix(in srgb,var(--brass) 35%,tran
     <div class="card picker">
       <h2>Your spar record</h2>
       <div id="spHist"></div>
-      <details class="help"><summary>How the mentor sets games up</summary><p class="small" style="margin-top:10px">How the mentor sets games up: the opponent is Stockfish 19 at 50 Elo above your Spar rating (Stockfish’s own calibrated strength limit, 1320 to 3190). Your Spar rating started at your Lichess rapid rating (1355) and moves after every game, so the opponent always stays just above you. The engine scale is not identical to Lichess, which is why the rating corrects itself from your results. Lines come from your ticked lines (or your whole repertoire if none are ticked): variations you got wrong first, weighted by how often you meet them in real games. Clock is 10+5, like your rated games. The game check runs full-strength Stockfish 19 at depth 22 on every position after the book, in a second engine, so you can start your next game while it runs. Every mistake also goes into Calculate under <b>Spar mistakes</b>. For a deeper look, copy the game and paste it at <b>lichess.org/paste</b>.</p></details>
+      <details class="help"><summary>How games are set up</summary><p class="small" style="margin-top:10px">Lines rotate through your whole setup repertoire; ticked lines come round twice as often. The opponent is Maia 1500 (the Maia Chess project, GPL-3.0), a network trained on human games, so its mistakes are human ones. Your Spar rating carries on from your earlier games and moves after every rated game. The game check runs Stockfish 19 on one thread, so you can start your next game while it runs. Every mistake also goes into Calculate under <b>Spar mistakes</b>.</p></details>
     </div>
    </div>
 
@@ -747,6 +759,6 @@ window.addEventListener('error',function(e){ var b=document.getElementById('errB
 </html>
 <div id="bootMsg" style="position:fixed;left:0;right:0;bottom:0;padding:6px 10px;font:13px sans-serif;background:#ffd;color:#000;z-index:9999">Loading drill data…</div>
 <script id="bootJs">
-(function(){var V="c3d58a12",L=["env.js", "js/12_book.js", "js/13_review.js", "js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "oplay.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
+(function(){var V="d40201a7",L=["env.js", "js/12_book.js", "js/13_review.js", "js/14_maia.js", "js/01_app.js", "js/02_part.js", "js/03_part.js", "js/04_part.js", "js/05_part.js", "js/06_ckxJs.js", "js/07_sfxJs.js", "js/08_part.js", "js/09_evbarJs.js", "js/10_countMode.js", "e19.js", "t1.js", "egown.js", "eg_glue.js", "backup.js", "planlib.js", "plancore.js", "plan.js", "oplay.js", "js/11_mvPanelJs.js"],I=["", "", "", "", "", "", "", "", "", "ckxJs", "sfxJs", "", "evbarJs", "countMode", "e19Learn", "", "", "", "", "", "", "", "mvPanelJs"];function go(){for(var i=0;i<L.length;i++){var e=document.createElement('script');e.src=L[i]+'?v='+V;e.async=false;if(I[i])e.id=I[i];document.body.appendChild(e);}}var st=document.getElementById('bootMsg');fetch('predata.json?v='+V).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var p=document.createElement('script');p.type='application/json';p.id='preData';p.textContent=t;document.head.appendChild(p);if(st)st.remove();go();}).catch(function(e){if(st)st.textContent='Could not load the drill data ('+e.message+'). Reload the page.';});})();
 </script>
 </body></html>

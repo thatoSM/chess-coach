@@ -113,7 +113,7 @@
   function runOne() {
     const r = dueRows()[0]; if (!r) { if (window.srsItemDone) window.srsItemDone(true); return; }
     srsActive = true;
-    try { sp.nextWi = r; spKind = 'line'; } catch (e) {}
+    try { sp.nextWi = r; store.set('ckd-spfull', 2); } catch (e) {}
     if (typeof window.EGO_START === 'function') return window.EGO_START(r);
     // same start as the live egPlay(): Spar plays sp.nextWi next
     try { fromDaily = false; } catch (e) {}
