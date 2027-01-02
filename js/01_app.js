@@ -2114,7 +2114,7 @@ if(localStorage.getItem('ckd-spgame')){ setMode('spar'); spResume(); }
     selected=new Set(store.get('ckd-selected',['classical','advance']).filter(id=>byId[id]));
     mast=store.get('ckd-mastery',{}); rate=store.get('ckd-rate',{c:{r:1509,n:0},s:{r:1200,n:0}}); prat=store.get('ckd-prat',{});
     scBest=store.get('ckd-scanbest',null); dState=store.get('ckd-daily',{date:''}); dStreak=store.get('ckd-streak',{last:'',n:0});
-    ksStat=store.get('ckd-ks2',{}); cstate=store.get('ckd-cards',{}); calcStat=store.get('ckd-calc',{}); egStat=store.get('ckd-eg',{}); stStat=store.get('ckd-st',{}); spHist=store.get('ckd-spar',{g:[]}); spRate=store.get('ckd-sparrate',spRate); if(!spRate.n) spRate.r=1355;
+    ksStat=store.get('ckd-ks2',{}); cstate=store.get('ckd-cards',{}); calcStat=store.get('ckd-calc',{}); egStat=store.get('ckd-eg',{}); stStat=store.get('ckd-st',{}); spHist=store.get('ckd-spar',{g:[]}); spRate=store.get('ckd-sparrate',spRate); if(!spRate.n) spRate.r=spLi.rapid;
     try{ coreOn=store.get('ckd-core',true)!==false; applyCore(); migrateVars(); }catch(e){}
     try{ if(mode==='spar') spHistDraw(); }catch(e){} try{ buildPicker(); }catch(e){} try{ updBadges(); }catch(e){} try{ if(mode==='daily') dDraw(); }catch(e){} }
   async function pull(){ if(!col||pulling) return; pulling=true;
